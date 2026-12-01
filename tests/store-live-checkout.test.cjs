@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.join(__dirname, "..");
-const script = fs.readFileSync(path.join(root, "assets/store-live-checkout.js"), "utf8");
+const script = fs.readFileSync(path.join(root, "assets/store-catalog-checkout.js"), "utf8");
 const store = fs.readFileSync(path.join(root, "store.html"), "utf8");
 const samples = [
   ["networkAssessment","Network Security Assessment Toolkit 2026",14900,2900,3300],
@@ -48,9 +48,10 @@ async function start(enabled, data) {
   }
   const document = {
     documentElement:language,
-    querySelectorAll:selector=>selector==="[data-buy-key]"?[...links.values()]:
+    querySelectorAll:selector=>selector==="[data-buy-key]"?[...links.entries()].filter(([key])=>key!=="fieldGuide").map(([,link])=>link):
       selector===".lang-switch button"?buttons:[],
     querySelector:selector=>{
+      if(selector==="[data-field-guide-buy]") return links.get("fieldGuide");
       if(selector.startsWith('[data-buy-key="')) return links.get(selector.match(/^\[data-buy-key="([^"]+)"\]$/)?.[1])||null;
       if(selector==='[data-product-family="field-guide"]') return guideSection;
       if(selector==="#planned-catalog .catalog-intro p")return intro;
@@ -65,9 +66,10 @@ async function start(enabled, data) {
 }
 test("Store preview retains safe fallback links with launch flag disabled",async()=>{
   assert.equal((store.match(/data-offer-card="\d"/g)||[]).length,4);
-  assert.equal((store.match(/<a class="buy is-contact" data-buy-key="/g)||[]).length,10);
-  assert.match(store,/assets\/store-pricing\.js\?v=4/);
-  assert.match(store,/assets\/store-live-checkout\.js\?v=3/);
+  assert.equal((store.match(/<a class="buy is-contact" data-buy-key="/g)||[]).length,9);
+  assert.ok(store.includes("assets/store-catalog-pricing.js"));
+  assert.match(store, /data-field-guide-buy/);
+  assert.match(store,/assets\/store-catalog-checkout\.js/);
   assert.match(script,/const LIVE_STORE_CATALOG_UI_ENABLED = true;/);
   const f=await start(false,catalog());
   assert.equal(f.fetches,0);

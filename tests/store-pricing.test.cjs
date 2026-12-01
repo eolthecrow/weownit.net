@@ -7,7 +7,7 @@ const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const store = fs.readFileSync(path.join(root, "store.html"), "utf8");
-const code = fs.readFileSync(path.join(root, "assets/store-pricing.js"), "utf8");
+const code = fs.readFileSync(path.join(root, "assets/store-catalog-pricing.js"), "utf8");
 
 class Element {
   constructor(tag) {
@@ -73,9 +73,9 @@ function fixture() {
   return { archive, cards, window };
 }
 
-test("product catalog has ten standalone ZIP prices and no payment CTA", () => {
-  assert.equal((store.match(/class="buy is-contact" data-buy-key="/g) || []).length, 10);
-  assert.match(store, /<script src="assets\/store-pricing\.js\?v=4"><\/script>/);
+test("product catalog has the nine core ZIP links and a separate guide link and no payment CTA", () => {
+  assert.equal((store.match(/class="buy is-contact" data-buy-key="/g) || []).length, 9);
+  assert.match(store, /<script src="assets\/store-catalog-pricing\.js"><\/script>/);
   assert.match(store, /window\.WeOwnITStorePricing\.render\(lang\)/);
   assert.doesNotMatch(code, /checkout\.stripe\.com|payment_link|createCheckout|\/stripe\/webhook/);
   assert.doesNotMatch(store, /2026 v2\.1/);

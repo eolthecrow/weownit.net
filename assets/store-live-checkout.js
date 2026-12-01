@@ -1,4 +1,4 @@
-/* weownit.net — opt-in LIVE checkout for approved digital toolkits and the field guide.
+/* weownit.net — opt-in LIVE checkout for the nine approved digital toolkits.
  * Never enables payments on its own. Backend commercial, checkout, webhook,
  * delivery and catalog gates must all pass before a published catalog appears.
  * Keep this file separate from the static price-preview code.
@@ -20,21 +20,17 @@
     incidentResponse: ["Cybersecurity Incident Response Toolkit 2026",17900,3500,3900],
     incidentDiagnostics: ["Troubleshooting & Incident Diagnostics Toolkit 2026",14900,2900,3300]
   });
-  const FIELD_GUIDE_KEY = "fieldGuide";
-  const FIELD_GUIDE = ["Security Architecture & Engineering Field Guide",8900,1700,1900];
   const LABELS = Object.freeze({
-    en: { buy:"Buy securely with Stripe", note:"Private ZIP delivery after confirmed payment. Review license and download limits before paying.", available:"Available for secure purchase." },
-    ro: { buy:"Cumpără securizat prin Stripe", note:"Livrare ZIP privată după confirmarea plății. Verifică licența și limitele de descărcare înainte de plată.", available:"Disponibil pentru cumpărare securizată." },
-    fr: { buy:"Acheter avec Stripe", note:"Livraison ZIP privée après confirmation du paiement. Vérifiez la licence et les limites de téléchargement.", available:"Disponible à l'achat sécurisé." }
+    en: { buy:"Buy securely with Stripe", note:"Private ZIP delivery after confirmed payment. Review license and download limits before paying.", currency:"Choose RON, EUR or USD in secure checkout. Taxes and final total are shown before payment.", available:"Available for secure purchase." },
+    ro: { buy:"Cumpără securizat prin Stripe", note:"Livrare ZIP privată după confirmarea plății. Verifică licența și limitele de descărcare înainte de plată.", currency:"Alege RON, EUR sau USD în checkout. Taxele și totalul final sunt afișate înainte de plată.", available:"Disponibil pentru cumpărare securizată." },
+    fr: { buy:"Acheter avec Stripe", note:"Livraison ZIP privée après confirmation du paiement. Vérifiez la licence et les limites de téléchargement.", currency:"Choisissez RON, EUR ou USD au paiement sécurisé. Les taxes et le total sont indiqués avant de payer.", available:"Disponible à l'achat sécurisé." }
   });
   const UUID = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
   const expectedEntries = Object.entries(PRODUCTS);
   let accepted = null;
 
   function validatedCatalog(payload) {
-    if (!payload || !Array.isArray(payload.products)) return null;
-    const count = payload.products.length;
-    if (count < expectedEntries.length || count > expectedEntries.length + 1) return null;
+    if (!payload || !Array.isArray(payload.products) || payload.products.length !== expectedEntries.length) return null;
     const byTitle = new Map();
     const seenIDs = new Set();
     for (const p of payload.products) {
@@ -44,13 +40,8 @@
       byTitle.set(p.title, p);
       seenIDs.add(p.id);
     }
-    const entries = byTitle.has(FIELD_GUIDE[0])
-      ? [...expectedEntries, [FIELD_GUIDE_KEY, FIELD_GUIDE]]
-      : expectedEntries;
-    if (entries.length !== count) return null;
-
     const ids = new Map();
-    for (const [key, [title, ron, eur, usd]] of entries) {
+    for (const [key, [title, ron, eur, usd]] of expectedEntries) {
       const item = byTitle.get(title);
       if (!item || item.unit_amount !== ron) return null;
       const prices = new Map();
@@ -63,7 +54,7 @@
           prices.get("eur") !== eur || prices.get("usd") !== usd) return null;
       ids.set(key, item.id);
     }
-    return ids;
+    return ids.size === expectedEntries.length ? ids : null;
   }
 
   function language() {
@@ -75,6 +66,7 @@
     const lang = language(), labels = LABELS[lang];
     for (const [key, id] of accepted) {
       const link = document.querySelector('[data-buy-key="' + key + '"]');
+      if (!link) return; // all buttons must exist before the first update
       link.href = ORIGIN + "/buy/" + encodeURIComponent(id) + "?lang=" + lang;
       link.classList.remove("is-contact");
       link.textContent = labels.buy;
@@ -82,14 +74,15 @@
       const note = card && card.querySelector(".checkout-note");
       if (note) note.textContent = labels.note;
     }
-    window.WeOwnITStorePricing.setCheckoutAvailable(lang);
+    const preview = document.querySelector("#store-currency-picker .store-currency-notice");
+    if (preview) preview.textContent = labels.currency;
     const intro = document.querySelector("#planned-catalog .catalog-intro p");
     if (intro) intro.textContent = labels.available;
   }
 
   async function init() {
     if (!LIVE_STORE_CATALOG_UI_ENABLED) return;
-    if (document.querySelectorAll("[data-buy-key]").length !== expectedEntries.length + 1) return;
+    if (document.querySelectorAll("[data-buy-key]").length !== expectedEntries.length) return;
     try {
       const response = await fetch(ORIGIN + "/catalog", {
         method:"GET", mode:"cors", credentials:"omit", cache:"no-store"
@@ -97,18 +90,9 @@
       if (!response.ok) return;
       const data = await response.json();
       const ids = validatedCatalog(data);
-      if (!ids) return; // fail closed for a partial or mismatched catalog
-      if ([...ids.keys()].some(key => !document.querySelector('[data-buy-key="' + key + '"]'))) return;
+      if (!ids) return; // fail closed: never sell a partial/mismatched catalog
       accepted = ids;
       syncButtons();
-      if (accepted.has(FIELD_GUIDE_KEY)) {
-        const section = document.querySelector('[data-product-family="field-guide"]');
-        if (section) {
-          section.hidden = false;
-          const guide = section.querySelector(".product");
-          if (guide && window.location.hash === "#" + guide.id) guide.scrollIntoView({block:"start"});
-        }
-      }
       document.querySelectorAll(".lang-switch button").forEach(button =>
         button.addEventListener("click", syncButtons));
     } catch (_) {
