@@ -42,7 +42,7 @@ async function main(){
       assert.equal(await page.locator('.offer-intro h2').innerText(),labels[lang].intro);
       assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),false);
       assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),false);
-      assert.equal(await page.locator('[data-buy-key]').count(),10);
+      assert.equal(await page.locator('[data-buy-key]').count(),9);
       for(const link of await page.locator('[data-buy-key]').all()){
         assert.ok((await link.getAttribute('href')).endsWith('/contact.html?lang='+lang));
         assert.equal(await link.getAttribute('target'),null);

@@ -17,7 +17,8 @@ test('only four outcome-led offers appear before the collapsed legacy catalog',(
 test('static product links remain contact-only before catalog validation',()=>{
   assert.doesNotMatch(store,/lemonsqueezy|lemon\.js|LEMON_CHECKOUT_URLS/i);
   const contactLinks=[...store.matchAll(/<a class="buy is-contact" data-buy-key="([^"]+)" href="([^"]+)"[^>]*>/g)];
-  assert.equal(contactLinks.length,10);
+  assert.equal(contactLinks.length,9);
+  assert.match(store, /data-field-guide-buy href="contact\.html"/);
   assert.ok(contactLinks.every(([,key,url])=>key&&url==='contact.html'));
   assert.match(store,/Online checkout is not active\. No payment is taken on this page\./);
   assert.match(store,/Checkout-ul online nu este activ\./);

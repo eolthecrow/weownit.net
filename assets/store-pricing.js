@@ -1,5 +1,5 @@
 /* weownit.net — display-only Stripe LIVE catalog prices.
- * Source: owner-approved fixed Stripe prices.
+ * Source: verified owner-approved fixed Price amounts on 2026-11-12.
  * Intentionally NO checkout endpoint, Stripe secret, R2 key, or payment action.
  * Keep this map in sync with the default Price objects in Stripe LIVE.
  */
@@ -15,8 +15,7 @@
     "check-point-hardening-toolkit": { ron: 129, eur: 25, usd: 29 },
     "network-architecture-segmentation-toolkit": { ron: 199, eur: 39, usd: 45 },
     "incident-response-toolkit": { ron: 179, eur: 35, usd: 39 },
-    "troubleshooting-diagnostics-toolkit": { ron: 149, eur: 29, usd: 33 },
-    "security-architecture-engineering-field-guide": { ron: 89, eur: 17, usd: 19 }
+    "troubleshooting-diagnostics-toolkit": { ron: 149, eur: 29, usd: 33 }
   });
 
   const I18N = {
@@ -25,28 +24,24 @@
       pickerHint: "Currency preview",
       availability: "Listed prices only. Checkout and ZIP delivery are not active.",
       tax: "Tax treatment will be confirmed before sales begin.",
-      priceLabel: "Listed price",
-      liveNotice: "Choose RON, EUR or USD in secure checkout. Taxes and final total are shown before payment."
+      priceLabel: "Listed price"
     },
     ro: {
       pickerLabel: "Moneda prețului",
       pickerHint: "Previzualizare prețuri",
       availability: "Prețuri afișate pentru informare. Plata și livrarea ZIP nu sunt active.",
       tax: "Tratamentul TVA va fi confirmat înainte de începerea vânzărilor.",
-      priceLabel: "Preț afișat",
-      liveNotice: "Alege RON, EUR sau USD în checkout. Taxele și totalul final sunt afișate înainte de plată."
+      priceLabel: "Preț afișat"
     },
     fr: {
       pickerLabel: "Devise du prix",
       pickerHint: "Aperçu des prix",
       availability: "Prix affichés à titre informatif. Paiement et livraison ZIP inactifs.",
       tax: "Le traitement fiscal sera confirmé avant l'ouverture des ventes.",
-      priceLabel: "Prix affiché",
-      liveNotice: "Choisissez RON, EUR ou USD au paiement sécurisé. Les taxes et le total sont indiqués avant de payer."
+      priceLabel: "Prix affiché"
     }
   };
 
-  let checkoutAvailable = false;
   let chosenCurrency = null;
   let userSelectedCurrency = false;
 
@@ -96,7 +91,7 @@
       controls.appendChild(button);
     });
     toolbar.appendChild(controls);
-    const notice = create("p", "store-currency-notice", checkoutAvailable ? words.liveNotice : words.availability + " " + words.tax);
+    const notice = create("p", "store-currency-notice", words.availability + " " + words.tax);
     toolbar.appendChild(notice);
 
     Object.entries(CURRENCY_VALUES).forEach(function (entry) {
@@ -112,11 +107,5 @@
     });
   }
 
-  function setCheckoutAvailable(language) {
-    checkoutAvailable = true;
-    const notice = document.getElementById("store-currency-picker")?.querySelector(".store-currency-notice");
-    if (notice) notice.textContent = I18N[language].liveNotice;
-  }
-
-  window.WeOwnITStorePricing = Object.freeze({ render, setCheckoutAvailable });
+  window.WeOwnITStorePricing = Object.freeze({ render: render });
 })();
