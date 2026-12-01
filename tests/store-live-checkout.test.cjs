@@ -17,9 +17,10 @@ const samples = [
   ["checkPointHardening","Check Point Gateway & Management Security Hardening Toolkit 2026",12900,2500,2900],
   ["networkArchitecture","Network Architecture & Segmentation Toolkit 2026",19900,3900,4500],
   ["incidentResponse","Cybersecurity Incident Response Toolkit 2026",17900,3500,3900],
-  ["incidentDiagnostics","Troubleshooting & Incident Diagnostics Toolkit 2026",14900,2900,3300]
+  ["incidentDiagnostics","Troubleshooting & Incident Diagnostics Toolkit 2026",14900,2900,3300],
+  ["fieldGuide","Security Architecture & Engineering Field Guide",8900,1700,1900]
 ];
-const catalog = () => ({products:samples.map(([key,title,ron,eur,usd],index)=>({
+const catalog = (includeGuide = false) => ({products:(includeGuide ? samples : samples.slice(0,-1)).map(([key,title,ron,eur,usd],index)=>({
   id:"00000000-0000-4000-8000-"+String(index+1).padStart(12,"0"),
   title,currency:"ron",unit_amount:ron,
   prices:[{currency:"ron",unit_amount:ron},{currency:"eur",unit_amount:eur},{currency:"usd",unit_amount:usd}]
@@ -27,9 +28,10 @@ const catalog = () => ({products:samples.map(([key,title,ron,eur,usd],index)=>({
 
 async function start(enabled, data) {
   const links = new Map(), buttons = [];
-  const note = {textContent:"Checkout is not active"};
+  const noticeUpdates = [];
   const intro = {textContent:"In preparation"};
   const language = {lang:"en"};
+  const guideSection = { hidden: true, querySelector: () => null };
   let fetches=0;
   for(const [key] of samples) {
     const state = new Set(["is-contact"]);
@@ -50,21 +52,22 @@ async function start(enabled, data) {
       selector===".lang-switch button"?buttons:[],
     querySelector:selector=>{
       if(selector.startsWith('[data-buy-key="')) return links.get(selector.match(/^\[data-buy-key="([^"]+)"\]$/)?.[1])||null;
-      if(selector==="#store-currency-picker .store-currency-notice")return note;
+      if(selector==='[data-product-family="field-guide"]') return guideSection;
       if(selector==="#planned-catalog .catalog-intro p")return intro;
       return null;
     }
   };
   const active = script.replace(/const LIVE_STORE_CATALOG_UI_ENABLED = (?:true|false);/, "const LIVE_STORE_CATALOG_UI_ENABLED = "+enabled+";");
-  vm.runInNewContext(active,{document,fetch:async()=>{fetches++;return{ok:true,json:async()=>data};},encodeURIComponent});
+  const window = { WeOwnITStorePricing: { setCheckoutAvailable: lang => noticeUpdates.push(lang) } };
+  vm.runInNewContext(active,{document,window,fetch:async()=>{fetches++;return{ok:true,json:async()=>data};},encodeURIComponent});
   await new Promise(resolve=>setImmediate(resolve));
-  return {links,buttons,note,intro,fetches};
+  return {links,buttons,noticeUpdates,intro,fetches,guideSection};
 }
-test("current nine-product Store and price preview stay intact with launch flag disabled",async()=>{
+test("Store preview retains safe fallback links with launch flag disabled",async()=>{
   assert.equal((store.match(/data-offer-card="\d"/g)||[]).length,4);
-  assert.equal((store.match(/<a class="buy is-contact" data-buy-key="/g)||[]).length,9);
-  assert.match(store,/assets\/store-pricing\.js\?v=3/);
-  assert.match(store,/assets\/store-live-checkout\.js\?v=2/);
+  assert.equal((store.match(/<a class="buy is-contact" data-buy-key="/g)||[]).length,10);
+  assert.match(store,/assets\/store-pricing\.js\?v=4/);
+  assert.match(store,/assets\/store-live-checkout\.js\?v=3/);
   assert.match(script,/const LIVE_STORE_CATALOG_UI_ENABLED = true;/);
   const f=await start(false,catalog());
   assert.equal(f.fetches,0);
@@ -73,13 +76,16 @@ test("current nine-product Store and price preview stay intact with launch flag 
 test("exactly nine correct published prices enable securely routed product links",async()=>{
   const f=await start(true,catalog());
   assert.equal(f.fetches,1);
-  for(const link of f.links.values()){
+  assert.equal(f.guideSection.hidden,true);
+  assert.equal(f.links.get("fieldGuide").href,"contact.html");
+  for(const [key, link] of f.links){
+    if(key==="fieldGuide")continue;
     assert.match(link.href,/^https:\/\/checkout\.weownit\.net\/buy\/00000000-0000-4000-8000-\d{12}\?lang=en$/);
     assert.equal(link.classList.contains("is-contact"),false);
   }
-  assert.match(f.note.textContent,/RON, EUR or USD/);
+  assert.deepEqual(f.noticeUpdates,["en"]);
   f.buttons[1].click();
-  for(const link of f.links.values())assert.match(link.href,/\?lang=ro$/);
+  for(const [key,link] of f.links)if(key!=="fieldGuide")assert.match(link.href,/\?lang=ro$/);
 });
 test("partial, duplicate or modified-price catalog remains contact-only",async()=>{
   const variations=[
@@ -95,5 +101,24 @@ test("partial, duplicate or modified-price catalog remains contact-only",async()
     const f=await start(true,data);
     assert.equal(f.fetches,1);
     for(const link of f.links.values())assert.equal(link.href,"contact.html");
+  }
+});
+
+test("the field guide activates only for its approved three-currency price", async () => {
+  const valid = await start(true, catalog(true));
+  assert.equal(valid.guideSection.hidden, false);
+  assert.match(valid.links.get("fieldGuide").href, /000000000010\?lang=en$/);
+  valid.buttons[2].click();
+  assert.match(valid.links.get("fieldGuide").href, /000000000010\?lang=fr$/);
+
+  for (const change of [
+    guide => guide.prices[2].unit_amount = 2000,
+    guide => guide.title = "An unapproved field guide",
+  ]) {
+    const data = catalog(true);
+    change(data.products.at(-1));
+    const rejected = await start(true, data);
+    assert.equal(rejected.guideSection.hidden, true);
+    for (const link of rejected.links.values()) assert.equal(link.href, "contact.html");
   }
 });

@@ -42,12 +42,12 @@ async function main(){
       assert.equal(await page.locator('.offer-intro h2').innerText(),labels[lang].intro);
       assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),false);
       assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),false);
-      assert.equal(await page.locator('[data-buy-key]').count(),9);
+      assert.equal(await page.locator('[data-buy-key]').count(),10);
       for(const link of await page.locator('[data-buy-key]').all()){
         assert.ok((await link.getAttribute('href')).endsWith('/contact.html?lang='+lang));
         assert.equal(await link.getAttribute('target'),null);
       }
-      const notes=await page.locator('.catalog-archive .checkout-note').allTextContents();
+      const notes=await page.locator('.catalog-archive .checkout-note:not([data-catalog-text="fieldGuideNote"])').allTextContents();
       assert.equal(notes.length,9);
       assert.ok(notes.every(note=>note.includes(labels[lang].note)));
       assert.equal(await page.locator('#exposure-snapshot a[href$="tools.html?lang='+lang+'"]').count(),1);
@@ -55,6 +55,7 @@ async function main(){
       assert.ok(dims.scroll<=dims.width+1,JSON.stringify({width,lang,dims}));
       await page.locator('#planned-catalog > summary').click();
       assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),true);
+      assert.equal(await page.locator('#security-architecture-engineering-field-guide').isVisible(),false);
       assert.ok((await page.locator('#planned-catalog > summary').innerText()).includes(labels[lang].catalog));
       assert.equal(await page.locator('#store-currency-picker button').count(),3);
       assert.deepEqual(await page.locator('#store-currency-picker button').allTextContents(),['RON','USD','EUR']);
