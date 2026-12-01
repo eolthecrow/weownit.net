@@ -1,0 +1,50 @@
+name: Publish approved Security Briefing request
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Opaque request ID from the private editorial dashboard
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: approved-briefing-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'eolthecrow/weownit.net' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment: briefing-publication
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        id: app
+        with:
+          app-id: ${{ vars.BRIEFING_GITHUB_APP_ID }}
+          private-key: ${{ secrets.BRIEFING_GITHUB_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+      - name: Run publisher acceptance tests
+        run: python -m unittest discover -s tests -p 'test_briefing_publish*.py'
+      - name: Process private publication request
+        env:
+          BRIEFING_REQUEST_ID: ${{ inputs.request_id }}
+          BRIEFING_DASHBOARD_URL: ${{ vars.BRIEFING_DASHBOARD_URL }}
+          BRIEFING_OPENAI_MODEL: ${{ vars.BRIEFING_OPENAI_MODEL }}
+          BRIEFING_SITE_ACCESS_TOKEN: ${{ secrets.BRIEFING_SITE_ACCESS_TOKEN }}
+          BRIEFING_RUNNER_TOKEN: ${{ secrets.BRIEFING_RUNNER_TOKEN }}
+          BRIEFING_GITHUB_TOKEN: ${{ steps.app.outputs.token }}
+          OPENAI_API_KEY: ${{ secrets.BRIEFING_OPENAI_API_KEY }}
+        run: python tools/briefing_publish.py
