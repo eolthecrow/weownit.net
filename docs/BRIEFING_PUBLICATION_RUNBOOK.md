@@ -30,3 +30,36 @@
 - The legacy GitHub weekly workflow has been retired entirely to prevent redundant Sunday research and Monday PR preparation.
 - ChatGPT health notification: weekdays 10:15 Bucharest.
 - GitHub live public smoke: weekdays 10:05 Bucharest and after relevant main pushes (following Pages propagation).
+
+## On-demand dashboard publication (issue #120)
+
+The private dashboard submits an opaque request ID to `briefing-publish.yml`. The Site keeps article
+IDs, approvals and per-article results private. The workflow re-reads those approvals under a
+single publication lease. It validates primary-source evidence and generates French copy from
+the approved EN/RO text, then lets the existing builder produce EN/RO/FR pages and feeds.
+The runner waits for `verify` and `browser` on the generated PR head, merges that exact head,
+waits for the matching Pages build and deploy jobs, and verifies the live pages, public data and
+feeds before recording the articles. A failed pre-merge PR can be inspected and closed before
+retrying. A later request reconciles articles already present in main instead of duplicating them.
+
+### Configure before enabling
+
+1. Install a dedicated GitHub App only on this repository. Grant Contents and Pull requests
+   read/write permissions for the publisher. Grant Actions read/write for dispatch and checks.
+   The Actions workflow downscopes its installation token to Actions read. Use a separate
+   repository-scoped Actions-write credential for the Site's dispatch call.
+2. Create the `briefing-publication` GitHub Actions environment restricted to main. Add variables
+   `BRIEFING_GITHUB_APP_ID` and `BRIEFING_DASHBOARD_URL`. The optional
+   `BRIEFING_OPENAI_MODEL` variable defaults to `gpt-4.1-mini`. Add secrets
+   `BRIEFING_GITHUB_APP_PRIVATE_KEY`, `BRIEFING_OPENAI_API_KEY`, `BRIEFING_SITE_ACCESS_TOKEN`
+   (the dashboard's supported server-to-server credential) and `BRIEFING_RUNNER_TOKEN` (a dedicated
+   random secret shared only with the dashboard runner endpoint).
+3. Configure the dashboard runtime secrets `BRIEFING_GITHUB_DISPATCH_TOKEN` and
+   `BRIEFING_RUNNER_TOKEN`. Use a separate owner-private fixture Site and test credentials to
+   verify hosted dispatch, callback and status while production is disabled. Run the synthetic tests
+   with `python -m unittest discover -s tests -p 'test_briefing_publish*.py'`.
+4. Keep the existing 09:00 Europe/Bucharest schedule. At cutover, switch its publication step to
+   the Site's `editorial_request_publication` operation so scheduled and manual requests share the
+   lease. Set `BRIEFING_PUBLICATION_ENABLED=1` on the production dashboard only after the cutover
+   is ready. Remove or clear that switch to stop new on-demand runs, wait for the in-flight run to
+   finish when feasible, and restore the prior 09:00 procedure if rolling back the dispatcher.

@@ -1,0 +1,130 @@
+"""Fixture acceptance for the owner-only publisher. No external writes or live articles."""
+from datetime import date
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from briefing_publish import Publisher, PublishFailure
+from briefing_publish_content import COPY_FIELDS, SourceUnverified, prepare_article
+
+TODAY = date(2026, 12, 1)
+CLAIM = "The vendor confirms affected builds and provides fixed releases."
+DATE = "November 29, 2026"
+STORY = {
+    "id": "test-item", "cat": "Vendor", "url": "https://vendor.example/advisory",
+    "en": ["Test title", "Test summary", "Test scope", "Install update", "Verify build"],
+    "ro": ["Titlu test", "Rezumat test", "Scop test", "Instalați actualizarea", "Verificați versiunea"],
+    "guidance": {
+        "en": {"official": "Install the fixed release", "weownit": "Verify in staging"},
+        "ro": {"official": "Instalați versiunea corectată", "weownit": "Verificați în etapa de test"},
+    },
+}
+EVIDENCE = {"verified": True, "date": "2026-11-29", "date_quote": DATE, "claim_quote": CLAIM,
+            "fr": {**dict.fromkeys(COPY_FIELDS, "Conseil de test"), "checks": ["Vérifier la version"]}}
+
+
+def article(story=STORY, evidence=EVIDENCE):
+    return prepare_article(story, TODAY, lambda url: (url, DATE + " " + CLAIM), lambda row, text: evidence)
+
+
+class PublishTests(unittest.TestCase):
+    def make_publisher(self):
+        publisher = Publisher.__new__(Publisher)
+        publisher.results = {}
+        publisher.job = "1" * 32
+        return publisher
+
+    def test_date_quote_claim_quote_and_cves_must_appear_in_primary_source(self):
+        self.assertEqual(article()["date"], "2026-11-29")
+        for evidence in (
+            {**EVIDENCE, "date": "2026-11-30"},
+            {**EVIDENCE, "claim_quote": "False claim with enough characters to meet the length check"},
+            {**EVIDENCE, "verified": False},
+            {**EVIDENCE, "fr": {**EVIDENCE["fr"], "facts": "CVE-2026-1234"}},
+        ):
+            with self.assertRaises(SourceUnverified):
+                article(evidence=evidence)
+        with self.assertRaises(SourceUnverified):
+            article({**STORY, "en": ["Unverified CVE-2026-123456", *STORY["en"][1:]]})
+
+    def test_mixed_batch_publishes_only_independently_valid_articles(self):
+        publisher = self.make_publisher()
+        publisher.review = lambda row, _: article(row)
+        duplicate = {**STORY, "id": "dup"}
+        blocked = {**STORY, "id": "blocked", "url": STORY["url"] + "-blocked", "guidance": {}}
+        second = {**STORY, "id": "another", "url": STORY["url"] + "-another"}
+        selected = publisher.stage([STORY, duplicate, blocked, second], [], [], TODAY)
+        self.assertEqual([row["id"] for row in selected], ["test-item", "another"])
+        self.assertEqual(publisher.results, {"dup": "duplicate", "blocked": "source_unverified"})
+
+    def test_pages_accepts_exact_run_path_and_both_jobs(self):
+        publisher = self.make_publisher()
+        sha = "a" * 40
+        run = {"head_sha": sha, "path": "dynamic/pages/pages-build-deployment",
+               "id": 123, "status": "completed", "conclusion": "success"}
+        publisher.github = Mock(side_effect=[
+            {"workflow_runs": [run]}, {"jobs": [
+                {"name": "build", "conclusion": "success"},
+                {"name": "deploy", "conclusion": "success"},
+            ]},
+        ])
+        with patch("briefing_publish.time.monotonic", return_value=0):
+            publisher.required_jobs(None, sha, "dynamic", ("build", "deploy"), "deploy_failed", 1, "main")
+        publisher.github = Mock(side_effect=[
+            {"workflow_runs": [run]}, {"jobs": [{"name": "build", "conclusion": "success"}]},
+        ])
+        with patch("briefing_publish.time.monotonic", return_value=0), self.assertRaisesRegex(PublishFailure, "deploy_failed"):
+            publisher.required_jobs(None, sha, "dynamic", ("build", "deploy"), "deploy_failed", 1, "main")
+
+    def test_git_checks_fail_before_merge(self):
+        publisher = self.make_publisher()
+        base, generated = "a" * 40, "b" * 40
+        prepared = article()
+        publisher.update = Mock()
+        publisher.document = Mock(return_value=({"articles": [prepared]}, "f" * 40))
+        publisher.required_jobs = Mock(side_effect=[None, PublishFailure("ci_failed")])
+        publisher.github = Mock(side_effect=[{}, {"commit": {"sha": "c" * 40}},
+                                            {"object": {"sha": generated}}, {"number": 123}])
+        with self.assertRaisesRegex(PublishFailure, "ci_failed"):
+            publisher.build_and_merge({"articles": []}, "d" * 40, base, [prepared], {STORY["id"]: STORY}, 1)
+        self.assertEqual(publisher.github.call_count, 4)
+        self.assertEqual(publisher.required_jobs.call_args.args[1:4], (generated, "pull_request", ("verify", "browser")))
+
+    def test_live_requires_matching_content_and_three_language_feeds(self):
+        prepared = article()
+        slug = prepared["slug"]
+        files = {
+            "briefing.html": '<script src="assets/security-briefing-data.js?v=a"></script>' + slug + ".html",
+            "assets/security-briefing-data.js?v=a": "window.SecurityBriefingData=" + json.dumps({"articles": [prepared]}) + ";",
+        }
+        for lang in ("en", "ro", "fr"):
+            path = f"briefing/{slug}.html?lang={lang}"
+            files[path] = f'<body data-sb-slug="{slug}">'
+            files[f"briefing/feed-{lang}.xml"] = "<rss><channel><item><link>https://weownit.net/" + path + "</link></item></channel></rss>"
+        Publisher.verify_public([prepared], [prepared], fetch=files.__getitem__)
+        files["briefing/feed-fr.xml"] = "<rss/>"
+        with self.assertRaisesRegex(PublishFailure, "live_failed"):
+            Publisher.verify_public([prepared], [prepared], fetch=files.__getitem__)
+
+    def test_failure_after_merge_keeps_article_unpublished_in_dashboard(self):
+        publisher = self.make_publisher()
+        publisher.runner = Mock(return_value={"ids": [STORY["id"]], "stories": [STORY]})
+        publisher.update = Mock()
+        publisher.main_sha = Mock(return_value="a" * 40)
+        publisher.document = Mock(return_value=({"articles": []}, "d" * 40))
+        publisher.stage = Mock(return_value=[article()])
+        publisher.open_publication_records = Mock(return_value=[])
+        publisher.build_and_merge = Mock(return_value="b" * 40)
+        publisher.required_jobs = Mock(side_effect=PublishFailure("deploy_failed"))
+        with self.assertRaisesRegex(PublishFailure, "deploy_failed"):
+            publisher.execute()
+        self.assertEqual([call.args[0] for call in publisher.update.call_args_list], ["deploying", "failed"])
+        self.assertEqual(publisher.results, {STORY["id"]: "deploy_failed"})
+
+
+if __name__ == "__main__":
+    unittest.main()
