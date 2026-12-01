@@ -24,6 +24,7 @@ class Element {
   setAttribute(name, value) { this.attributes[name] = value; }
   addEventListener(name, handler) { this.listeners[name] = handler; }
   querySelector(selector) {
+    if (selector === ".store-currency-notice") return this.children.find(child => child.className === "store-currency-notice");
     if (selector === ".price") return this.price || null;
     if (selector === ".catalog-intro") return this.intro || null;
     return null;
@@ -53,7 +54,8 @@ function fixture() {
     "check-point-hardening-toolkit",
     "network-architecture-segmentation-toolkit",
     "incident-response-toolkit",
-    "troubleshooting-diagnostics-toolkit"
+    "troubleshooting-diagnostics-toolkit",
+    "security-architecture-engineering-field-guide"
   ];
   for (const id of ids) {
     const product = new Element("article");
@@ -71,16 +73,16 @@ function fixture() {
   return { archive, cards, window };
 }
 
-test("product catalog has exactly nine standalone ZIP prices and no payment CTA", () => {
-  assert.equal((store.match(/class="buy is-contact" data-buy-key="/g) || []).length, 9);
-  assert.match(store, /<script src="assets\/store-pricing\.js\?v=3"><\/script>/);
+test("product catalog has ten standalone ZIP prices and no payment CTA", () => {
+  assert.equal((store.match(/class="buy is-contact" data-buy-key="/g) || []).length, 10);
+  assert.match(store, /<script src="assets\/store-pricing\.js\?v=4"><\/script>/);
   assert.match(store, /window\.WeOwnITStorePricing\.render\(lang\)/);
   assert.doesNotMatch(code, /checkout\.stripe\.com|payment_link|createCheckout|\/stripe\/webhook/);
   assert.doesNotMatch(store, /2026 v2\.1/);
-  assert.match(store, /href="#network-security-assessment-toolkit">Browse nine toolkit prices/);
+  assert.match(store, /href="#network-security-assessment-toolkit">Browse toolkit prices/);
 });
 
-test("RON, EUR and USD values agree with the approved 2026-11-12 grid", () => {
+test("RON, EUR and USD values agree with the approved fixed price grid", () => {
   const { cards, window, archive } = fixture();
   const checks = {
     "network-security-assessment-toolkit": ["149 RON", "€29", "$33"],
@@ -91,9 +93,10 @@ test("RON, EUR and USD values agree with the approved 2026-11-12 grid", () => {
     "check-point-hardening-toolkit": ["129 RON", "€25", "$29"],
     "network-architecture-segmentation-toolkit": ["199 RON", "€39", "$45"],
     "incident-response-toolkit": ["179 RON", "€35", "$39"],
-    "troubleshooting-diagnostics-toolkit": ["149 RON", "€29", "$33"]
+    "troubleshooting-diagnostics-toolkit": ["149 RON", "€29", "$33"],
+    "security-architecture-engineering-field-guide": ["89 RON", "€17", "$19"]
   };
-  assert.equal(cards.size, 9);
+  assert.equal(cards.size, 10);
   window.WeOwnITStorePricing.render("ro");
   for (const lang of ["ro", "en", "fr"]) {
     window.WeOwnITStorePricing.render(lang);
@@ -129,4 +132,16 @@ test("zero-decimal display is a preview, not a tax or delivery claim", () => {
   assert.match(store, /\.store-currency-button\[aria-pressed="true"\]\{[^}]*border-bottom-color:var\(--accent\)/s);
   assert.doesNotMatch(store, /\.store-currency-button\{min-width:70px/);
   assert.match(store, /\.store-currency-picker\{border:0;background:transparent/);
+});
+
+test("changing currencies preserves the live checkout notice", () => {
+  const { archive, window } = fixture();
+  window.WeOwnITStorePricing.render("en");
+  window.WeOwnITStorePricing.setCheckoutAvailable("en");
+  const toolbar = archive.intro.children[0];
+  assert.match(toolbar.children[2].textContent,/Choose RON, EUR or USD/);
+  toolbar.children[1].children[2].listeners.click();
+  assert.match(toolbar.children[2].textContent,/Choose RON, EUR or USD/);
+  window.WeOwnITStorePricing.render("fr");
+  assert.match(toolbar.children[2].textContent,/Choisissez RON, EUR ou USD/);
 });
