@@ -1981,6 +1981,76 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Appliquer une liste d’applications autorisées et corréler les événements des postes avec ceux du réseau."
       }
+    },
+    {
+      "id": "20261129-mitel-micollab",
+      "slug": "20261129-mitel-micollab",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-11-16",
+      "reviewedAt": "2026-12-02",
+      "publishedAt": "2026-12-02",
+      "archive": false,
+      "cves": [
+        "CVE-2026-133323"
+      ],
+      "sources": [
+        [
+          "www.mitel.com",
+          "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012"
+        ]
+      ],
+      "en": {
+        "title": "Mitel MiCollab advisory updated with five CVEs",
+        "desc": "Mitel identifies five AWV component flaws including critical command injection CVE-2026-133323 (CVSS 10.0); supported releases through 10.3.0.18 are affected.",
+        "status": "Source verified",
+        "tech": "Inventory MiCollab builds, patch status and AWV exposure.",
+        "step": "Mitel recommends the patch or later release; restrict external AWV access if remediation is delayed.",
+        "facts": "Mitel recommends the patch or later release; restrict external AWV access if remediation is delayed.",
+        "context": "Mitel identifies five AWV component flaws including critical command injection CVE-2026-133323 (CVSS 10.0); supported releases through 10.3.0.18 are affected.",
+        "checks": [
+          "Inventory MiCollab builds, patch status and AWV exposure.",
+          "Upgrade to 10.3.0.18 and apply the vendor patch, or a later fixed release.",
+          "Confirm patch installation and conferencing functionality."
+        ],
+        "take": "Confirm patch installation and conferencing functionality.",
+        "help": "Independent weownit.net guidance",
+        "support": "Restrict network exposure and review historical access logs."
+      },
+      "ro": {
+        "title": "Mitel actualizează advisory-ul MiCollab cu cinci CVE-uri",
+        "desc": "Mitel identifică cinci vulnerabilități AWV, inclusiv injecția critică de comenzi CVE-2026-133323 (CVSS 10,0); versiunile suportate până la 10.3.0.18 sunt afectate.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază versiunile, patch-urile și expunerea AWV.",
+        "step": "Mitel recomandă patch-ul sau o versiune ulterioară; restricționează accesul extern AWV dacă remedierea întârzie.",
+        "facts": "Mitel recomandă patch-ul sau o versiune ulterioară; restricționează accesul extern AWV dacă remedierea întârzie.",
+        "context": "Mitel identifică cinci vulnerabilități AWV, inclusiv injecția critică de comenzi CVE-2026-133323 (CVSS 10,0); versiunile suportate până la 10.3.0.18 sunt afectate.",
+        "checks": [
+          "Inventariază versiunile, patch-urile și expunerea AWV.",
+          "Actualizează la 10.3.0.18 și aplică patch-ul sau o versiune ulterioară corectată.",
+          "Confirmă patch-ul și funcționarea conferințelor."
+        ],
+        "take": "Confirmă patch-ul și funcționarea conferințelor.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Limitează expunerea și analizează logurile istorice."
+      },
+      "fr": {
+        "title": "Mitel met à jour son avis MiCollab portant sur cinq CVE",
+        "desc": "Mitel décrit cinq failles du composant AWV, dont l’injection de commandes critique CVE-2026-133323 (CVSS 10,0). Les versions prises en charge jusqu’à 10.3.0.18 sont concernées.",
+        "status": "Source vérifiée",
+        "tech": "Recenser les versions de MiCollab, les correctifs installés et l’exposition du composant AWV.",
+        "step": "Mitel recommande d’appliquer le correctif ou d’installer une version ultérieure. Si la remédiation est différée, limiter l’accès externe au composant AWV.",
+        "facts": "Mitel recommande d’appliquer le correctif ou d’installer une version ultérieure. Si la remédiation est différée, limiter l’accès externe au composant AWV.",
+        "context": "Mitel décrit cinq failles du composant AWV, dont l’injection de commandes critique CVE-2026-133323 (CVSS 10,0). Les versions prises en charge jusqu’à 10.3.0.18 sont concernées.",
+        "checks": [
+          "Recenser les versions de MiCollab, les correctifs installés et l’exposition du composant AWV.",
+          "Passer à la version 10.3.0.18 et appliquer le correctif Mitel, ou installer une version ultérieure corrigée.",
+          "Confirmer l’installation du correctif et vérifier le fonctionnement des conférences."
+        ],
+        "take": "Confirmer l’installation du correctif et vérifier le fonctionnement des conférences.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Réduire l’exposition réseau et examiner les journaux d’accès historiques."
+      }
     }
   ]
 }
