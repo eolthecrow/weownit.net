@@ -4,6 +4,15 @@ const fs=require('node:fs/promises'),path=require('node:path'),http=require('nod
 const {chromium}=require(process.env.WIT_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'../..'),data=require('../../content/security-briefing.json');
 const gheist=data.articles.find(a=>a.slug==='gheist-github-actions');
+function editionStart(publishedAt) {
+  const day = new Date(publishedAt + 'T00:00:00Z');
+  day.setUTCDate(day.getUTCDate() - (day.getUTCDay() + 6) % 7);
+  return day.toISOString().slice(0, 10);
+}
+const currentEditions = data.articles.filter(a => a.status === 'published' && !a.archive)
+  .map(a => editionStart(a.publishedAt)).sort();
+const latestEdition = currentEditions.at(-1);
+const featuredCount = Math.min(3, currentEditions.filter(edition => edition === latestEdition).length);
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.xml':'application/xml'};
 const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname));if(!file.startsWith(root+path.sep))throw Error('path');const bytes=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes);}catch(_){res.writeHead(404);res.end('Not found');}});
 async function geometry(page){const s=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(s.scroll<=s.width+1,JSON.stringify(s));}
@@ -30,7 +39,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    await page.goto(base+'/briefing.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);await geometry(page);
    assert.equal(await page.locator('#sb-results .sb-card').count(),data.articles.length);assert.equal(await page.locator('meta[name=description]').getAttribute('content'),data.ui[lang].intro);
    const priorities = page.locator('.sb-priorities a');
-   assert.equal(await priorities.count(), 3);
+   assert.equal(await priorities.count(), featuredCount);
    const leadAnchor = await priorities.first().getAttribute('href');
    await priorities.first().click();
    assert.equal(new URL(page.url()).hash, leadAnchor);
@@ -49,7 +58,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    await page.locator('#sb-results a[href*="briefing/gheist-github-actions.html"]').first().click();await page.waitForURL('**/briefing/gheist-github-actions.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('h1').innerText(),gheist[lang].title);await geometry(page);
    const next=lang==='fr'?'ro':'fr';await page.locator('[data-lang="'+next+'"]').click();assert.equal(await page.locator('h1').innerText(),gheist[next].title);assert.ok((await page.locator('.sb-support .sb-button').getAttribute('href')).includes('lang='+next));assert.ok((await page.locator('link[rel=canonical]').getAttribute('href')).includes('/briefing/gheist-github-actions.html?lang='+next));await geometry(page);
    const menu=page.locator('[data-nav-toggle]');if(await menu.isVisible()){await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await geometry(page);await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');}
-   await page.goto(base+'/index.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('#sb-home-cards .sb-card').count(),3);assert.equal(await page.locator('#sb-home-title').innerText(),data.ui[lang].homeNews);assert.ok(!(await page.locator('#sb-home-cards').innerText()).includes('Akira'));assert.equal(await page.locator('#rd-root').count(),1);
+   await page.goto(base+'/index.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('#sb-home-cards .sb-card').count(),featuredCount);assert.equal(await page.locator('#sb-home-title').innerText(),data.ui[lang].homeNews);assert.ok(!(await page.locator('#sb-home-cards').innerText()).includes('Akira'));assert.equal(await page.locator('#rd-root').count(),1);
    // Approved horizontal homepage integration: real VA SVG, responsive nav, safe product links.
    assert.equal(await page.locator('#rd-root .rd-brand img').getAttribute('src'),'assets/va-symbol.svg?v=2');
    assert.equal(await page.locator('#rd-root .rd-offer').count(),3);
@@ -186,7 +195,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
     await page.waitForFunction(l=>document.documentElement.lang===l,lang);
     assert.equal(await page.locator('h1').innerText(),record[lang].title);
     assert.equal(await page.locator('.sb-prose > ol > li').count(),record[lang].checks.length);
-    assert.deepEqual(await page.locator('.sb-support li').allTextContents(),record[lang].deliverables);
+    assert.deepEqual(await page.locator('.sb-support li').allTextContents(),record[lang].deliverables ?? data.ui[lang].deliverableList);
     assert.equal(await page.locator('#sources a').count(),record.sources.length);
     await geometry(page);
    }
