@@ -2187,6 +2187,74 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Isoler les postes suspects et préserver les éléments de preuve avant la remédiation."
       }
+    },
+    {
+      "id": "20261129-hex-incident",
+      "slug": "20261129-hex-incident",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-11-24",
+      "reviewedAt": "2026-12-02",
+      "publishedAt": "2026-12-02",
+      "archive": false,
+      "cves": [],
+      "sources": [
+        [
+          "hex.pm",
+          "https://hex.pm/blog/security-incident-on-hexpm"
+        ]
+      ],
+      "en": {
+        "title": "Hex.pm confirms exploited server vulnerability",
+        "desc": "Hex reports command execution on its web servers on 23 November; no evidence of package tampering was found, but database reads cannot be ruled out.",
+        "status": "Source verified",
+        "tech": "Identify Hex accounts, CI dependencies and registry clients.",
+        "step": "Hex recommends checking suspicious emails, renewing 2FA secrets and updating clients when the new signing release is available.",
+        "facts": "Hex recommends checking suspicious emails, renewing 2FA secrets and updating clients when the new signing release is available.",
+        "context": "Hex reports command execution on its web servers on 23 November; no evidence of package tampering was found, but database reads cannot be ruled out.",
+        "checks": [
+          "Identify Hex accounts, CI dependencies and registry clients.",
+          "Follow Hex account-security and client-update guidance; use the official registry pending the signing update.",
+          "Verify account security and package integrity."
+        ],
+        "take": "Verify account security and package integrity.",
+        "help": "Independent weownit.net guidance",
+        "support": "Review CI credentials and dependency integrity; retain audit evidence."
+      },
+      "ro": {
+        "title": "Hex.pm confirmă exploatarea unei vulnerabilități pe servere",
+        "desc": "Hex raportează execuție de comenzi pe servere la 23 noiembrie; nu a găsit dovezi de modificare a pachetelor, dar citirea bazei de date nu poate fi exclusă.",
+        "status": "Sursă verificată",
+        "tech": "Identifică conturile Hex, dependențele CI și clienții registrului.",
+        "step": "Hex recomandă verificarea mesajelor suspecte, reînnoirea secretelor 2FA și actualizarea clienților când noua semnare este disponibilă.",
+        "facts": "Hex recomandă verificarea mesajelor suspecte, reînnoirea secretelor 2FA și actualizarea clienților când noua semnare este disponibilă.",
+        "context": "Hex raportează execuție de comenzi pe servere la 23 noiembrie; nu a găsit dovezi de modificare a pachetelor, dar citirea bazei de date nu poate fi exclusă.",
+        "checks": [
+          "Identifică conturile Hex, dependențele CI și clienții registrului.",
+          "Urmează recomandările Hex pentru conturi și actualizarea clienților; folosește registrul oficial până la actualizarea semnării.",
+          "Verifică securitatea conturilor și integritatea pachetelor."
+        ],
+        "take": "Verifică securitatea conturilor și integritatea pachetelor.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Verifică credențialele CI și integritatea dependențelor; păstrează dovezile."
+      },
+      "fr": {
+        "title": "Hex.pm confirme l’exploitation d’une vulnérabilité côté serveur",
+        "desc": "Hex indique que des commandes ont été exécutées sur ses serveurs web le 23 novembre. Aucun élément ne montre une modification des paquets, mais la lecture de la base de données reste possible.",
+        "status": "Source vérifiée",
+        "tech": "Recenser les comptes Hex, les dépendances CI et les clients du registre.",
+        "step": "Hex recommande de vérifier les e-mails suspects, de renouveler les secrets 2FA et de mettre à jour les clients dès la disponibilité de la nouvelle version du système de signature.",
+        "facts": "Hex recommande de vérifier les e-mails suspects, de renouveler les secrets 2FA et de mettre à jour les clients dès la disponibilité de la nouvelle version du système de signature.",
+        "context": "Hex indique que des commandes ont été exécutées sur ses serveurs web le 23 novembre. Aucun élément ne montre une modification des paquets, mais la lecture de la base de données reste possible.",
+        "checks": [
+          "Recenser les comptes Hex, les dépendances CI et les clients du registre.",
+          "Suivre les consignes Hex pour sécuriser les comptes et mettre à jour les clients. Utiliser le registre officiel en attendant la mise à jour des signatures.",
+          "Vérifier la sécurité des comptes et l’intégrité des paquets."
+        ],
+        "take": "Vérifier la sécurité des comptes et l’intégrité des paquets.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Examiner les identifiants CI et l’intégrité des dépendances, puis conserver les éléments d’audit."
+      }
     }
   ]
 }
