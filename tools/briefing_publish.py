@@ -26,9 +26,10 @@ PATHS = {"index.html", "briefing.html", "assets/security-briefing-data.js", "sit
 
 
 class PublishFailure(Exception):
-    def __init__(self, reason):
+    def __init__(self, reason, detail=None):
         super().__init__(reason)
         self.reason = reason
+        self.detail = detail
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -147,15 +148,22 @@ class Publisher:
                     continue
                 if workflow is None and run.get("path") != "dynamic/pages/pages-build-deployment":
                     continue
-                jobs = self.github("actions/runs/" + str(run["id"]) + "/jobs?per_page=100")["jobs"]
-                by_name = {job["name"]: job.get("conclusion") for job in jobs}
                 if run.get("status") != "completed":
                     break
-                if run.get("conclusion") == "success" and all(by_name.get(name) == "success" for name in names):
+                label = workflow or "GitHub Pages"
+                if run.get("conclusion") != "success":
+                    raise PublishFailure(reason, f"{label} run {run['id']} did not pass")
+                jobs = self.github("actions/runs/" + str(run["id"]) + "/jobs?per_page=100")["jobs"]
+                by_name = {job["name"]: job.get("conclusion") for job in jobs}
+                if all(by_name.get(name) == "success" for name in names):
                     return
-                raise PublishFailure(reason)
+                # GitHub can expose the completed run before its job results
+                # are visible through the separate jobs endpoint.
+                if any(by_name.get(name) not in (None, "success") for name in names):
+                    raise PublishFailure(reason, f"{label} run {run['id']} has a non-passing required job")
+                break
             time.sleep(10)
-        raise PublishFailure(reason)
+        raise PublishFailure(reason, f"Timed out confirming {workflow or 'GitHub Pages'}")
 
     def build_and_merge(self, document, file_sha, base_sha, articles, original_stories, deadline):
         self.update("building")
@@ -179,25 +187,66 @@ class Publisher:
         })
         number = str(pr["number"])
         self.update("checking")
-        self.required_jobs("verify-tools.yml", head_sha, "pull_request", ("verify", "browser"), "ci_failed", deadline, branch)
+        try:
+            self.required_jobs("verify-tools.yml", head_sha, "pull_request", ("verify", "browser"),
+                               "ci_failed", deadline, branch)
+            self.confirm_publication_diff(base_sha, head_sha, articles)
+        except PublishFailure:
+            self.close_unmerged_pr(number, head_sha)
+            raise
+        for attempt in range(4):
+            current_pr = self.github("pulls/" + number)
+            if (current_pr.get("merged") and current_pr["head"]["sha"] == head_sha
+                    and READY_SHA.fullmatch(current_pr.get("merge_commit_sha") or "")):
+                return current_pr["merge_commit_sha"]
+            if current_pr["head"]["sha"] != head_sha or self.main_sha() != base_sha:
+                self.close_unmerged_pr(number, head_sha)
+                raise PublishFailure("ci_failed", "Publication base or PR head changed")
+            fresh = {row["id"]: row for row in self.runner("check")["stories"]}
+            if any(fresh.get(a["id"]) != original_stories[a["id"]] for a in articles):
+                self.close_unmerged_pr(number, head_sha)
+                raise PublishFailure("approval_changed")
+            try:
+                merged = self.github("pulls/" + number + "/merge",
+                                     {"sha": head_sha, "merge_method": "squash"}, "PUT")
+            except HTTPError as exc:
+                if exc.code not in (405, 409):
+                    raise
+            else:
+                if merged.get("merged") is True and READY_SHA.fullmatch(merged.get("sha", "")):
+                    return merged["sha"]
+            if attempt < 3 and time.monotonic() < deadline:
+                time.sleep(10)
+            else:
+                break
+        # Resolve the current PR state before closing a PR after an ambiguous merge response.
         current_pr = self.github("pulls/" + number)
+        if (current_pr.get("merged") and current_pr["head"]["sha"] == head_sha
+                and READY_SHA.fullmatch(current_pr.get("merge_commit_sha") or "")):
+            return current_pr["merge_commit_sha"]
+        self.close_unmerged_pr(number, head_sha)
+        raise PublishFailure("ci_failed", "GitHub did not accept the checked publication merge")
+
+    def confirm_publication_diff(self, base_sha, head_sha, articles):
         comparison = self.github("compare/" + base_sha + "..." + head_sha + "?per_page=100")
         files = {item["filename"] for item in comparison.get("files", [])}
-        if (current_pr["head"]["sha"] != head_sha or self.main_sha() != base_sha or not files
+        if (comparison.get("status") != "ahead" or not files
                 or not {CONTENT, "assets/security-briefing-data.js", "briefing/feed-en.xml",
                         "briefing/feed-ro.xml", "briefing/feed-fr.xml"}.issubset(files)
                 or any(name not in PATHS and not re.fullmatch(r"briefing/[a-z0-9-]+\.html", name)
                        for name in files)
                 or any("briefing/" + article["slug"] + ".html" not in files for article in articles)):
-            raise PublishFailure("ci_failed")
-        fresh = {row["id"]: row for row in self.runner("check")["stories"]}
-        if any(fresh.get(a["id"]) != original_stories[a["id"]] for a in articles):
-            raise PublishFailure("approval_changed")
-        merged = self.github("pulls/" + number + "/merge",
-                             {"sha": head_sha, "merge_method": "squash"}, "PUT")
-        if merged.get("merged") is not True or not READY_SHA.fullmatch(merged.get("sha", "")):
-            raise PublishFailure("ci_failed")
-        return merged["sha"]
+            raise PublishFailure("ci_failed", "Publication PR did not have the expected file changes")
+
+    def close_unmerged_pr(self, number, head_sha):
+        # A failed open PR would otherwise shield its article from future
+        # approved batches. Keep the branch and logs for investigation.
+        try:
+            pr = self.github("pulls/" + number)
+            if pr.get("state") == "open" and pr["head"]["sha"] == head_sha:
+                self.github("pulls/" + number, {"state": "closed"}, "PATCH")
+        except (HTTPError, URLError, TimeoutError):
+            print("Could not close the failed publication PR.", file=sys.stderr)
 
     @staticmethod
     def verify_public(articles, require_rss, fetch=public_get):
@@ -252,7 +301,7 @@ class Publisher:
                 raise PublishFailure("deploy_failed")
             for attempt in range(4):
                 try:
-                    self.verify_public(articles, new)
+                    self.verify_public(articles, articles)
                     break
                 except (PublishFailure, URLError, TimeoutError, ValueError, ET.ParseError):
                     if attempt == 3:
@@ -264,7 +313,8 @@ class Publisher:
             reason = exc.reason if isinstance(exc, PublishFailure) else "runner_failed"
             self.results.update((story_id, self.results.get(story_id, reason)) for story_id in rows)
             self.update("failed")
-            raise PublishFailure(reason) from None
+            detail = exc.detail if isinstance(exc, PublishFailure) else None
+            raise PublishFailure(reason, detail) from None
 
 
 def main():
@@ -273,7 +323,8 @@ def main():
     except Exception as exc:
         # The repository and Actions logs are public. Keep private details in the dashboard.
         reason = exc.reason if isinstance(exc, PublishFailure) else "runner_failed"
-        print("Publication stopped: " + reason, file=sys.stderr)
+        detail = exc.detail if isinstance(exc, PublishFailure) else None
+        print("Publication stopped: " + reason + (f" ({detail})" if detail else ""), file=sys.stderr)
         return 1
     print("Publication workflow finished. See the private dashboard for per-article results.")
     return 0
