@@ -35,8 +35,13 @@
 
 The private dashboard submits an opaque request ID to `briefing-publish.yml`. The Site keeps article
 IDs, approvals and per-article results private. The workflow re-reads those approvals under a
-single publication lease. It validates primary-source evidence and generates French copy from
-the approved EN/RO text, then lets the existing builder produce EN/RO/FR pages and feeds.
+single publication lease. The editorial researcher checks the original source, its date, CVEs, material claims and official
+guidance, and prepares faithful French copy alongside EN/RO. Use `editorial_prepare_story` with
+the exact revision from `editorial_list` or `editorial_approved`, verbatim date and claim excerpts,
+five French story fields and separate French official and independent guidance. This also works for
+manual and archived articles. The runner retrieves the primary source again and checks the quoted
+evidence and CVEs before rendering the three languages. Missing or stale preparation blocks that
+article and the runner continues the batch. Publication makes no model API call.
 The runner waits for `verify` and `browser` on the generated PR head, merges that exact head,
 waits for the matching Pages build and deploy jobs, and verifies the live pages, public data and
 feeds before recording the articles. A failed pre-merge PR can be inspected and closed before
@@ -45,13 +50,11 @@ retrying. A later request reconciles articles already present in main instead of
 ### Configure before enabling
 
 1. Install a dedicated GitHub App only on this repository. Grant Contents and Pull requests
-   read/write permissions for the publisher. Grant Actions read/write for dispatch and checks.
-   The Actions workflow downscopes its installation token to Actions read. Use a separate
+   read/write and Actions read permission for the publisher. Use a separate
    repository-scoped Actions-write credential for the Site's dispatch call.
 2. Create the `briefing-publication` GitHub Actions environment restricted to main. Add variables
-   `BRIEFING_GITHUB_APP_ID` and `BRIEFING_DASHBOARD_URL`. The optional
-   `BRIEFING_OPENAI_MODEL` variable defaults to `gpt-4.1-mini`. Add secrets
-   `BRIEFING_GITHUB_APP_PRIVATE_KEY`, `BRIEFING_OPENAI_API_KEY`, `BRIEFING_SITE_ACCESS_TOKEN`
+   `BRIEFING_GITHUB_APP_ID` and `BRIEFING_DASHBOARD_URL`. Add secrets
+   `BRIEFING_GITHUB_APP_PRIVATE_KEY`, `BRIEFING_SITE_ACCESS_TOKEN`
    (the dashboard's supported server-to-server credential) and `BRIEFING_RUNNER_TOKEN` (a dedicated
    random secret shared only with the dashboard runner endpoint).
 3. Configure the dashboard runtime secrets `BRIEFING_GITHUB_DISPATCH_TOKEN` and

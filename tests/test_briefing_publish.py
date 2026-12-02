@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from briefing_publish import Publisher, PublishFailure
-from briefing_publish_content import COPY_FIELDS, SourceUnverified, prepare_article
+from briefing_publish_content import PreparationMissing, SourceUnverified, prepare_article
 
 TODAY = date(2026, 12, 1)
 CLAIM = "The vendor confirms affected builds and provides fixed releases."
@@ -23,12 +23,13 @@ STORY = {
         "ro": {"official": "Instalați versiunea corectată", "weownit": "Verificați în etapa de test"},
     },
 }
-EVIDENCE = {"verified": True, "date": "2026-11-29", "date_quote": DATE, "claim_quote": CLAIM,
-            "fr": {**dict.fromkeys(COPY_FIELDS, "Conseil de test"), "checks": ["Vérifier la version"]}}
+EVIDENCE = {"verified": True, "date": "2026-11-29", "date_quote": DATE, "claim_quotes": [CLAIM],
+            "fr": ["Titre", "Résumé", "Portée", "Installer", "Vérifier"],
+            "guidance": {"official": "Installer le correctif", "weownit": "Tester en préproduction"}}
 
 
 def article(story=STORY, evidence=EVIDENCE):
-    return prepare_article(story, TODAY, lambda url: (url, DATE + " " + CLAIM), lambda row, text: evidence)
+    return prepare_article({**story, "preparation": evidence}, TODAY, lambda url: (url, DATE + " " + CLAIM))
 
 
 class PublishTests(unittest.TestCase):
@@ -42,22 +43,31 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(article()["date"], "2026-11-29")
         for evidence in (
             {**EVIDENCE, "date": "2026-11-30"},
-            {**EVIDENCE, "claim_quote": "False claim with enough characters to meet the length check"},
+            {**EVIDENCE, "claim_quotes": ["False claim with enough characters to meet the length check"]},
             {**EVIDENCE, "verified": False},
-            {**EVIDENCE, "fr": {**EVIDENCE["fr"], "facts": "CVE-2026-1234"}},
+            {**EVIDENCE, "fr": ["CVE-2026-1234", *EVIDENCE["fr"][1:]]},
         ):
             with self.assertRaises(SourceUnverified):
                 article(evidence=evidence)
         with self.assertRaises(SourceUnverified):
             article({**STORY, "en": ["Unverified CVE-2026-123456", *STORY["en"][1:]]})
 
+    def test_missing_preparation_blocks_before_network(self):
+        fetch = Mock()
+        with self.assertRaises(PreparationMissing):
+            prepare_article(STORY, TODAY, fetch)
+        fetch.assert_not_called()
+        publisher = self.make_publisher()
+        self.assertEqual(publisher.stage([STORY], [], [], TODAY), [])
+        self.assertEqual(publisher.results[STORY["id"]], "preparation_missing")
+
     def test_mixed_batch_publishes_only_independently_valid_articles(self):
         publisher = self.make_publisher()
-        publisher.review = lambda row, _: article(row)
         duplicate = {**STORY, "id": "dup"}
         blocked = {**STORY, "id": "blocked", "url": STORY["url"] + "-blocked", "guidance": {}}
         second = {**STORY, "id": "another", "url": STORY["url"] + "-another"}
-        selected = publisher.stage([STORY, duplicate, blocked, second], [], [], TODAY)
+        with patch("briefing_publish.prepare_article", side_effect=lambda row, today: article(row)):
+            selected = publisher.stage([STORY, duplicate, blocked, second], [], [], TODAY)
         self.assertEqual([row["id"] for row in selected], ["test-item", "another"])
         self.assertEqual(publisher.results, {"dup": "duplicate", "blocked": "source_unverified"})
 
