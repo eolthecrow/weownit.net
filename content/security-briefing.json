@@ -2119,6 +2119,74 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Restreindre l’accès à l’administration, conserver les journaux et examiner toute activité administrative non autorisée."
       }
+    },
+    {
+      "id": "20261129-softwareok",
+      "slug": "20261129-softwareok",
+      "cat": 4,
+      "status": "published",
+      "date": "2026-11-26",
+      "reviewedAt": "2026-12-02",
+      "publishedAt": "2026-12-02",
+      "archive": false,
+      "cves": [],
+      "sources": [
+        [
+          "asec.ahnlab.com",
+          "https://asec.ahnlab.com/en/96827/"
+        ]
+      ],
+      "en": {
+        "title": "Q-Dir and DesktopOK installers compromised",
+        "desc": "AhnLab confirmed tampered installers from official distribution and update channels that delivered remote-control malware.",
+        "status": "Source verified",
+        "tech": "Identify installations, suspicious Python processes and scheduled tasks.",
+        "step": "AhnLab recommends verified reinstall, SHA-256 comparison and full scans, noting reinstall alone may not remove malware.",
+        "facts": "AhnLab recommends verified reinstall, SHA-256 comparison and full scans, noting reinstall alone may not remove malware.",
+        "context": "AhnLab confirmed tampered installers from official distribution and update channels that delivered remote-control malware.",
+        "checks": [
+          "Identify installations, suspicious Python processes and scheduled tasks.",
+          "Reinstall verified safe releases, check hashes and perform full malware scans.",
+          "Confirm clean endpoint telemetry and investigate persistence."
+        ],
+        "take": "Confirm clean endpoint telemetry and investigate persistence.",
+        "help": "Independent weownit.net guidance",
+        "support": "Isolate suspected endpoints and preserve evidence before remediation."
+      },
+      "ro": {
+        "title": "Instalatoarele Q-Dir și DesktopOK compromise",
+        "desc": "AhnLab confirmă modificarea unor instalatoare distribuite oficial și prin actualizări, care livrează malware de control la distanță.",
+        "status": "Sursă verificată",
+        "tech": "Identifică instalările, procesele Python suspecte și sarcinile programate.",
+        "step": "AhnLab recomandă reinstalarea verificată, compararea SHA-256 și scanarea integrală; reinstalarea singură poate fi insuficientă.",
+        "facts": "AhnLab recomandă reinstalarea verificată, compararea SHA-256 și scanarea integrală; reinstalarea singură poate fi insuficientă.",
+        "context": "AhnLab confirmă modificarea unor instalatoare distribuite oficial și prin actualizări, care livrează malware de control la distanță.",
+        "checks": [
+          "Identifică instalările, procesele Python suspecte și sarcinile programate.",
+          "Reinstalează versiuni sigure verificate, compară hash-urile și scanează integral.",
+          "Confirmă telemetria curată și investighează persistența."
+        ],
+        "take": "Confirmă telemetria curată și investighează persistența.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Izolează endpoint-urile suspecte și conservă dovezile înainte de remediere."
+      },
+      "fr": {
+        "title": "Installateurs de Q-Dir et DesktopOK compromis",
+        "desc": "AhnLab a confirmé que certains installateurs diffusés par le canal officiel et lors des mises à jour ont été modifiés pour distribuer un logiciel malveillant de contrôle à distance.",
+        "status": "Source vérifiée",
+        "tech": "Recenser les installations et rechercher des processus Python et des tâches planifiées suspects.",
+        "step": "AhnLab recommande une réinstallation à partir d’une version vérifiée, la comparaison des empreintes SHA-256 et une analyse complète. Une réinstallation seule peut être insuffisante.",
+        "facts": "AhnLab recommande une réinstallation à partir d’une version vérifiée, la comparaison des empreintes SHA-256 et une analyse complète. Une réinstallation seule peut être insuffisante.",
+        "context": "AhnLab a confirmé que certains installateurs diffusés par le canal officiel et lors des mises à jour ont été modifiés pour distribuer un logiciel malveillant de contrôle à distance.",
+        "checks": [
+          "Recenser les installations et rechercher des processus Python et des tâches planifiées suspects.",
+          "Réinstaller une version vérifiée, comparer les empreintes des fichiers et effectuer une analyse complète.",
+          "Confirmer l’absence d’activité suspecte dans la télémétrie et rechercher toute persistance."
+        ],
+        "take": "Confirmer l’absence d’activité suspecte dans la télémétrie et rechercher toute persistance.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Isoler les postes suspects et préserver les éléments de preuve avant la remédiation."
+      }
     }
   ]
 }
