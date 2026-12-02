@@ -2051,6 +2051,74 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Réduire l’exposition réseau et examiner les journaux d’accès historiques."
       }
+    },
+    {
+      "id": "20261129-checkpoint-gt13",
+      "slug": "20261129-checkpoint-gt13",
+      "cat": 4,
+      "status": "published",
+      "date": "2026-11-23",
+      "reviewedAt": "2026-12-02",
+      "publishedAt": "2026-12-02",
+      "archive": false,
+      "cves": [],
+      "sources": [
+        [
+          "www.greynoise.io",
+          "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"
+        ]
+      ],
+      "en": {
+        "title": "Check Point management servers targeted in GT13 campaign",
+        "desc": "GreyNoise reports intrusion activity affecting at least 22 organizations and data collected from 24 management servers; AI assistance is assessed, not proven.",
+        "status": "Source verified",
+        "tech": "Inventory management servers, administrative access and relevant indicators.",
+        "step": "GreyNoise reports sharing intelligence with CERTs and notifying victims; its research is not a product patch advisory.",
+        "facts": "GreyNoise reports sharing intelligence with CERTs and notifying victims; its research is not a product patch advisory.",
+        "context": "GreyNoise reports intrusion activity affecting at least 22 organizations and data collected from 24 management servers; AI assistance is assessed, not proven.",
+        "checks": [
+          "Inventory management servers, administrative access and relevant indicators.",
+          "Review the original campaign indicators; no product-specific fix is established by this research alone.",
+          "Inspect management audit logs and validate restricted access."
+        ],
+        "take": "Inspect management audit logs and validate restricted access.",
+        "help": "Independent weownit.net guidance",
+        "support": "Restrict management access, preserve logs and investigate unauthorized administrative activity."
+      },
+      "ro": {
+        "title": "Campania GT13 vizează serverele de management Check Point",
+        "desc": "GreyNoise raportează activitate ostilă la cel puțin 22 de organizații și date colectate de la 24 de servere; utilizarea AI este estimată, nu demonstrată.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază serverele de management, accesul administrativ și indicatorii relevanți.",
+        "step": "GreyNoise comunică informații către CERT-uri și victime; cercetarea nu este un advisory de patch.",
+        "facts": "GreyNoise comunică informații către CERT-uri și victime; cercetarea nu este un advisory de patch.",
+        "context": "GreyNoise raportează activitate ostilă la cel puțin 22 de organizații și date colectate de la 24 de servere; utilizarea AI este estimată, nu demonstrată.",
+        "checks": [
+          "Inventariază serverele de management, accesul administrativ și indicatorii relevanți.",
+          "Consultă indicatorii cercetării; aceasta nu stabilește singură un patch specific.",
+          "Verifică logurile administrative și restricțiile de acces."
+        ],
+        "take": "Verifică logurile administrative și restricțiile de acces.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Restricționează managementul, conservă logurile și investighează activitatea administrativă neautorizată."
+      },
+      "fr": {
+        "title": "La campagne GT13 a ciblé des serveurs de gestion Check Point",
+        "desc": "GreyNoise rapporte une intrusion touchant au moins 22 organisations et des données collectées sur 24 serveurs de gestion. L’hypothèse d’une assistance par l’IA reste à confirmer.",
+        "status": "Source vérifiée",
+        "tech": "Recenser les serveurs de gestion, les accès administratifs et les indicateurs pertinents.",
+        "step": "GreyNoise indique avoir partagé des renseignements avec les CERT et averti les victimes. La publication ne constitue pas un avis de correctif produit.",
+        "facts": "GreyNoise indique avoir partagé des renseignements avec les CERT et averti les victimes. La publication ne constitue pas un avis de correctif produit.",
+        "context": "GreyNoise rapporte une intrusion touchant au moins 22 organisations et des données collectées sur 24 serveurs de gestion. L’hypothèse d’une assistance par l’IA reste à confirmer.",
+        "checks": [
+          "Recenser les serveurs de gestion, les accès administratifs et les indicateurs pertinents.",
+          "Examiner les indicateurs publiés sur la campagne. Cette recherche seule ne permet pas d’établir un correctif spécifique au produit.",
+          "Examiner les journaux d’audit de la gestion et vérifier les restrictions d’accès."
+        ],
+        "take": "Examiner les journaux d’audit de la gestion et vérifier les restrictions d’accès.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Restreindre l’accès à l’administration, conserver les journaux et examiner toute activité administrative non autorisée."
+      }
     }
   ]
 }
