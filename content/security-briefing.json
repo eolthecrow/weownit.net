@@ -1913,6 +1913,74 @@
           "Preuves des vérifications après changement"
         ]
       }
+    },
+    {
+      "id": "20261129-vinci-rat",
+      "slug": "20261129-vinci-rat",
+      "cat": 2,
+      "status": "published",
+      "date": "2026-11-23",
+      "reviewedAt": "2026-12-02",
+      "publishedAt": "2026-12-02",
+      "archive": false,
+      "cves": [],
+      "sources": [
+        [
+          "www.esentire.com",
+          "https://www.esentire.com/blog/vinci-rat-lives-in-the-microsoft-store"
+        ]
+      ],
+      "en": {
+        "title": "Vinci RAT delivered through Microsoft Store app",
+        "desc": "eSentire investigated an intrusion involving Setup Assistant, an application distributed through the Microsoft Store that enabled malicious remote activity.",
+        "status": "Source verified",
+        "tech": "Review installed applications and unusual scripting or network activity.",
+        "step": "eSentire documents the intrusion and associated indicators; no single vendor fix is established.",
+        "facts": "eSentire documents the intrusion and associated indicators; no single vendor fix is established.",
+        "context": "eSentire investigated an intrusion involving Setup Assistant, an application distributed through the Microsoft Store that enabled malicious remote activity.",
+        "checks": [
+          "Review installed applications and unusual scripting or network activity.",
+          "Investigate the published indicators; no product-specific patch is established by the report.",
+          "Confirm removal and absence of suspicious persistence."
+        ],
+        "take": "Confirm removal and absence of suspicious persistence.",
+        "help": "Independent weownit.net guidance",
+        "support": "Apply application allowlisting and correlate endpoint and network events."
+      },
+      "ro": {
+        "title": "Vinci RAT distribuit printr-o aplicație Microsoft Store",
+        "desc": "eSentire a investigat o intruziune prin Setup Assistant, aplicație distribuită prin Microsoft Store care permitea activitate malițioasă la distanță.",
+        "status": "Sursă verificată",
+        "tech": "Verifică aplicațiile instalate și activitatea neobișnuită de scripting sau rețea.",
+        "step": "eSentire documentează intruziunea și indicatorii; nu stabilește un patch unic.",
+        "facts": "eSentire documentează intruziunea și indicatorii; nu stabilește un patch unic.",
+        "context": "eSentire a investigat o intruziune prin Setup Assistant, aplicație distribuită prin Microsoft Store care permitea activitate malițioasă la distanță.",
+        "checks": [
+          "Verifică aplicațiile instalate și activitatea neobișnuită de scripting sau rețea.",
+          "Investighează indicatorii publicați; raportul nu stabilește un patch specific.",
+          "Confirmă eliminarea și absența persistenței suspecte."
+        ],
+        "take": "Confirmă eliminarea și absența persistenței suspecte.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Aplică liste de aplicații permise și corelează evenimentele endpoint și rețea."
+      },
+      "fr": {
+        "title": "Le RAT Vinci a été distribué via une application du Microsoft Store",
+        "desc": "eSentire a enquêté sur une intrusion impliquant Setup Assistant, une application distribuée via le Microsoft Store qui a permis une activité malveillante à distance.",
+        "status": "Source vérifiée",
+        "tech": "Examiner les applications installées ainsi que les activités de script ou de réseau inhabituelles.",
+        "step": "eSentire documente l’intrusion et les indicateurs associés. Le rapport ne présente aucun correctif unique fourni par un éditeur.",
+        "facts": "eSentire documente l’intrusion et les indicateurs associés. Le rapport ne présente aucun correctif unique fourni par un éditeur.",
+        "context": "eSentire a enquêté sur une intrusion impliquant Setup Assistant, une application distribuée via le Microsoft Store qui a permis une activité malveillante à distance.",
+        "checks": [
+          "Examiner les applications installées ainsi que les activités de script ou de réseau inhabituelles.",
+          "Examiner les indicateurs publiés. Le rapport ne fait état d’aucun correctif spécifique à un produit.",
+          "Confirmer la suppression du logiciel malveillant et vérifier l’absence de persistance suspecte."
+        ],
+        "take": "Confirmer la suppression du logiciel malveillant et vérifier l’absence de persistance suspecte.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Appliquer une liste d’applications autorisées et corréler les événements des postes avec ceux du réseau."
+      }
     }
   ]
 }
