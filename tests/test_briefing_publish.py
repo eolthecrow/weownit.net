@@ -84,6 +84,7 @@ class PublishTests(unittest.TestCase):
         publisher = self.make_publisher()
         sha = "a" * 40
         run = {"head_sha": sha, "path": "dynamic/pages/pages-build-deployment",
+               "event": "dynamic", "head_branch": "main",
                "id": 123, "status": "completed", "conclusion": "success"}
         publisher.github = Mock(side_effect=[
             {"workflow_runs": [run]}, {"jobs": [
@@ -104,7 +105,8 @@ class PublishTests(unittest.TestCase):
     def test_completed_workflow_waits_for_required_job_results(self):
         publisher = self.make_publisher()
         sha = "a" * 40
-        result = {"workflow_runs": [{"head_sha": sha, "id": 123, "status": "completed", "conclusion": "success"}]}
+        result = {"workflow_runs": [{"head_sha": sha, "id": 123, "event": "pull_request",
+                                     "status": "completed", "conclusion": "success"}]}
         verify = {"name": "verify", "conclusion": "success"}
         publisher.github = Mock(side_effect=[
             result, {"jobs": [verify, {"name": "browser", "conclusion": None}]},
@@ -113,6 +115,28 @@ class PublishTests(unittest.TestCase):
         with patch("briefing_publish.time.monotonic", return_value=0), patch("briefing_publish.time.sleep") as delay:
             publisher.required_jobs("verify-tools.yml", sha, "pull_request", ("verify", "browser"), "ci_failed", 1)
         delay.assert_called_once_with(10)
+
+    def test_build_uses_recent_runs_and_matches_commit_event_and_branch_locally(self):
+        publisher = self.make_publisher()
+        sha = "a" * 40
+        branch = "briefing/auto-fixture"
+        matching = {"head_sha": sha, "head_branch": branch, "event": "push", "id": 123,
+                    "status": "completed", "conclusion": "success"}
+        publisher.github = Mock(side_effect=[
+            {"workflow_runs": [
+                {**matching, "head_sha": "b" * 40, "id": 456},
+                {**matching, "event": "pull_request", "id": 457},
+                {**matching, "head_branch": "main", "id": 458},
+                matching,
+            ]},
+            {"jobs": [{"name": "generate", "conclusion": "success"}]},
+        ])
+        with patch("briefing_publish.time.monotonic", return_value=0):
+            publisher.required_jobs("briefing-autobuild.yml", sha, "push", ("generate",), "ci_failed", 1, branch)
+        self.assertEqual(publisher.github.call_args_list[0].args[0],
+                         "actions/workflows/briefing-autobuild.yml/runs?per_page=100")
+        self.assertEqual(publisher.github.call_args_list[1].args[0],
+                         "actions/runs/123/jobs?per_page=100")
 
     def test_git_checks_fail_before_merge(self):
         publisher = self.make_publisher()
@@ -167,6 +191,37 @@ class PublishTests(unittest.TestCase):
         files["briefing/feed-fr.xml"] = "<rss/>"
         with self.assertRaisesRegex(PublishFailure, "live_failed"):
             Publisher.verify_public([prepared], [prepared], fetch=files.__getitem__)
+
+    def test_bulk_publishes_verified_subset_and_keeps_blocked_and_duplicates(self):
+        publisher = self.make_publisher()
+        second = {**STORY, "id": "test-item-two", "url": STORY["url"] + "-two"}
+        blocked = {**STORY, "id": "missing-preparation", "url": STORY["url"] + "-missing"}
+        duplicate = {**STORY, "id": "duplicate"}
+        rows = [STORY, second, blocked, duplicate]
+        publisher.runner = Mock(return_value={"ids": [row["id"] for row in rows], "stories": rows})
+        publisher.update = Mock()
+        publisher.main_sha = Mock(return_value="a" * 40)
+        released = [article(STORY), article(second)]
+        publisher.document = Mock(side_effect=[
+            ({"articles": []}, "d" * 40), ({"articles": released}, "e" * 40),
+        ])
+        publisher.open_publication_records = Mock(return_value=[])
+        publisher.build_and_merge = Mock(return_value="b" * 40)
+        publisher.required_jobs = Mock()
+        publisher.verify_public = Mock()
+
+        def prepare(row, today):
+            if row["id"] == blocked["id"]:
+                raise PreparationMissing
+            return article(row)
+
+        with patch("briefing_publish.prepare_article", side_effect=prepare):
+            publisher.execute()
+        publisher.verify_public.assert_called_once_with(released, released)
+        publisher.update.assert_called_with("completed", commitSha="b" * 40, articles=[
+            {"id": row["id"], "slug": row["slug"]} for row in released
+        ])
+        self.assertEqual(publisher.results, {blocked["id"]: "preparation_missing", duplicate["id"]: "duplicate"})
 
     def test_failure_after_merge_keeps_article_unpublished_in_dashboard(self):
         publisher = self.make_publisher()
