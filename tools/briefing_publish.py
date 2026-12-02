@@ -137,14 +137,14 @@ class Publisher:
         return ready
 
     def required_jobs(self, workflow, sha, event, names, reason, deadline, branch=None):
-        params = {"head_sha": sha, "event": event, "per_page": 50}
-        if branch:
-            params["branch"] = branch
         target = "actions/" if workflow is None else "actions/workflows/" + workflow + "/"
         while time.monotonic() < deadline:
-            runs = self.github(target + "runs?" + urlencode(params))["workflow_runs"]
+            # Recently finished runs can be missing from GitHub's filtered
+            # index even when present in the workflow's recent runs.
+            runs = self.github(target + "runs?per_page=100")["workflow_runs"]
             for run in runs:
-                if run["head_sha"] != sha:
+                if (run["head_sha"] != sha or run.get("event") != event
+                        or (branch and run.get("head_branch") != branch)):
                     continue
                 if workflow is None and run.get("path") != "dynamic/pages/pages-build-deployment":
                     continue
