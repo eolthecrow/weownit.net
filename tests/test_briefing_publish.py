@@ -96,8 +96,23 @@ class PublishTests(unittest.TestCase):
         publisher.github = Mock(side_effect=[
             {"workflow_runs": [run]}, {"jobs": [{"name": "build", "conclusion": "success"}]},
         ])
-        with patch("briefing_publish.time.monotonic", return_value=0), self.assertRaisesRegex(PublishFailure, "deploy_failed"):
+        with (patch("briefing_publish.time.monotonic", side_effect=[0, 2]),
+              patch("briefing_publish.time.sleep"),
+              self.assertRaisesRegex(PublishFailure, "deploy_failed")):
             publisher.required_jobs(None, sha, "dynamic", ("build", "deploy"), "deploy_failed", 1, "main")
+
+    def test_completed_workflow_waits_for_required_job_results(self):
+        publisher = self.make_publisher()
+        sha = "a" * 40
+        result = {"workflow_runs": [{"head_sha": sha, "id": 123, "status": "completed", "conclusion": "success"}]}
+        verify = {"name": "verify", "conclusion": "success"}
+        publisher.github = Mock(side_effect=[
+            result, {"jobs": [verify, {"name": "browser", "conclusion": None}]},
+            result, {"jobs": [verify, {"name": "browser", "conclusion": "success"}]},
+        ])
+        with patch("briefing_publish.time.monotonic", return_value=0), patch("briefing_publish.time.sleep") as delay:
+            publisher.required_jobs("verify-tools.yml", sha, "pull_request", ("verify", "browser"), "ci_failed", 1)
+        delay.assert_called_once_with(10)
 
     def test_git_checks_fail_before_merge(self):
         publisher = self.make_publisher()
@@ -106,12 +121,36 @@ class PublishTests(unittest.TestCase):
         publisher.update = Mock()
         publisher.document = Mock(return_value=({"articles": [prepared]}, "f" * 40))
         publisher.required_jobs = Mock(side_effect=[None, PublishFailure("ci_failed")])
+        publisher.close_unmerged_pr = Mock()
         publisher.github = Mock(side_effect=[{}, {"commit": {"sha": "c" * 40}},
                                             {"object": {"sha": generated}}, {"number": 123}])
         with self.assertRaisesRegex(PublishFailure, "ci_failed"):
             publisher.build_and_merge({"articles": []}, "d" * 40, base, [prepared], {STORY["id"]: STORY}, 1)
         self.assertEqual(publisher.github.call_count, 4)
         self.assertEqual(publisher.required_jobs.call_args.args[1:4], (generated, "pull_request", ("verify", "browser")))
+        publisher.close_unmerged_pr.assert_called_once_with("123", generated)
+
+    def test_merge_rechecks_approvals_after_transient_rejection(self):
+        publisher = self.make_publisher()
+        base, generated = "a" * 40, "b" * 40
+        prepared = article()
+        publisher.update = Mock()
+        publisher.document = Mock(return_value=({"articles": [prepared]}, "f" * 40))
+        publisher.required_jobs = Mock()
+        publisher.confirm_publication_diff = Mock()
+        publisher.main_sha = Mock(return_value=base)
+        publisher.runner = Mock(side_effect=[{"stories": [STORY]}, {"stories": []}])
+        publisher.close_unmerged_pr = Mock()
+        pr = {"head": {"sha": generated}}
+        publisher.github = Mock(side_effect=[{}, {"commit": {"sha": "c" * 40}},
+            {"object": {"sha": generated}}, {"number": 123}, pr, {"merged": False}, pr])
+        with (patch("briefing_publish.time.monotonic", return_value=0), patch("briefing_publish.time.sleep"),
+              self.assertRaisesRegex(PublishFailure, "approval_changed")):
+            publisher.build_and_merge({"articles": []}, "d" * 40, base, [prepared], {STORY["id"]: STORY}, 1)
+        publisher.close_unmerged_pr.assert_called_once_with("123", generated)
+        writes = [call for call in publisher.github.call_args_list if call.args[0].endswith("/merge")]
+        self.assertEqual(len(writes), 1)
+        self.assertEqual(writes[0].args[1]["sha"], generated)
 
     def test_live_requires_matching_content_and_three_language_feeds(self):
         prepared = article()
