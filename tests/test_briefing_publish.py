@@ -52,6 +52,15 @@ class PublishTests(unittest.TestCase):
         with self.assertRaises(SourceUnverified):
             article({**STORY, "en": ["Unverified CVE-2026-123456", *STORY["en"][1:]]})
 
+    def test_supported_source_date_formats_and_editorial_categories(self):
+        for quote in ("November 29 2026", "Nov 29 2026", "29 Nov 2026", DATE):
+            row = {**STORY, "preparation": {**EVIDENCE, "date_quote": quote}}
+            result = prepare_article(row, TODAY, lambda url: (url, quote + " " + CLAIM))
+            self.assertEqual(result["date"], "2026-11-29")
+        for category, expected in (("Vulnerabilities", 1), ("Threat intel", 2),
+                                   ("Ransomware", 3), ("Hacking", 4), ("Incident", 4)):
+            self.assertEqual(article({**STORY, "cat": category})["cat"], expected)
+
     def test_missing_preparation_blocks_before_network(self):
         fetch = Mock()
         with self.assertRaises(PreparationMissing):

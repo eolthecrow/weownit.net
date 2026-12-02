@@ -100,8 +100,8 @@ def normalize(value):
 def date_supported(value, quote):
     if value.isoformat() in quote:
         return True
-    for template in ("%B %d, %Y", "%b %d, %Y", "%d %B %Y", "%d %b %Y"):
-        if value.strftime(template).replace(" 0", " ").casefold() in quote.replace(" 0", " ").casefold():
+    for template in ("%B %d %Y", "%b %d %Y", "%d %B %Y", "%d %b %Y"):
+        if value.strftime(template).replace(" 0", " ").casefold() in quote.replace(",", "").replace(" 0", " ").casefold():
             return True
     try:
         return parsedate_to_datetime(quote).date() == value
@@ -141,8 +141,15 @@ def prepare_article(story, today, fetch_source=primary_source):
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SourceUnverified("Invalid source evidence") from exc
 
-    category = story["cat"].lower()
-    cat = 1 if cves or "vendor" in category else 2 if "incident" in category or "ransom" in category else 3
+    category = story["cat"].casefold()
+    if "vendor" in category or "vulnerabilit" in category:
+        cat = 1
+    elif "ransom" in category:
+        cat = 3
+    elif "hack" in category or "incident" in category:
+        cat = 4
+    else:
+        cat = 1 if cves else 2
     slug = re.sub(r"[^a-z0-9]+", "-", story["id"].lower()).strip("-")
     if not slug:
         raise SourceUnverified("Invalid article slug")
