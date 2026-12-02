@@ -42,9 +42,7 @@ jobs:
         env:
           BRIEFING_REQUEST_ID: ${{ inputs.request_id }}
           BRIEFING_DASHBOARD_URL: ${{ vars.BRIEFING_DASHBOARD_URL }}
-          BRIEFING_OPENAI_MODEL: ${{ vars.BRIEFING_OPENAI_MODEL }}
           BRIEFING_SITE_ACCESS_TOKEN: ${{ secrets.BRIEFING_SITE_ACCESS_TOKEN }}
           BRIEFING_RUNNER_TOKEN: ${{ secrets.BRIEFING_RUNNER_TOKEN }}
           BRIEFING_GITHUB_TOKEN: ${{ steps.app.outputs.token }}
-          OPENAI_API_KEY: ${{ secrets.BRIEFING_OPENAI_API_KEY }}
         run: python tools/briefing_publish.py

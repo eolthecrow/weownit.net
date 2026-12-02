@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
 from briefing_publication_gate import _https, plan_publication
-from briefing_publish_content import SourceUnavailable, SourceUnverified, assess_source, prepare_article, primary_source
+from briefing_publish_content import PreparationMissing, SourceUnavailable, SourceUnverified, prepare_article
 from check_briefing_live import public_get
 
 REPO = "eolthecrow/weownit.net"
@@ -59,12 +59,10 @@ class Publisher:
         self.site_token = os.environ["BRIEFING_SITE_ACCESS_TOKEN"]
         self.runner_token = os.environ["BRIEFING_RUNNER_TOKEN"]
         self.github_token = os.environ["BRIEFING_GITHUB_TOKEN"]
-        self.model_key = os.environ["OPENAI_API_KEY"]
-        self.model = os.environ.get("BRIEFING_OPENAI_MODEL") or "gpt-4.1-mini"
         self.job = os.environ["BRIEFING_REQUEST_ID"]
         self.run_id = os.environ["GITHUB_RUN_ID"] + ":" + os.environ["GITHUB_RUN_ATTEMPT"]
         if not (re.fullmatch("[a-f0-9]{32}", self.job)
-                and all((self.site_token, self.runner_token, self.github_token, self.model_key))):
+                and all((self.site_token, self.runner_token, self.github_token))):
             raise PublishFailure("runner_failed")
         self.results = {}
 
@@ -89,12 +87,6 @@ class Publisher:
     def document(self, ref):
         record = self.github("contents/" + CONTENT + "?" + urlencode({"ref": ref}))
         return json.loads(base64.b64decode(record["content"])), record["sha"]
-
-    def review(self, story, today):
-        def model_request(body):
-            return api("https://api.openai.com/v1/responses", self.model_key, body)
-        return prepare_article(story, today, primary_source,
-                               lambda row, text: assess_source(row, text, model_request, self.model))
 
     def open_publication_records(self):
         matched = []
@@ -122,7 +114,7 @@ class Publisher:
                 self.results[story_id] = "source_unverified"
                 continue
             try:
-                article = self.review(story, today)
+                article = prepare_article(story, today)
                 url = article["sources"][0][1]
                 row = plan_publication([dict(story, slug=article["slug"])], [story_id], occupied, {
                     story_id: {"verified": True, "date_verified": True, "claims_verified": True, "verified_url": url},
@@ -135,6 +127,8 @@ class Publisher:
                     occupied.append(article)
                 else:
                     self.results[story_id] = "source_unverified"
+            except PreparationMissing:
+                self.results[story_id] = "preparation_missing"
             except SourceUnavailable:
                 self.results[story_id] = "source_unavailable"
             except (SourceUnverified, HTTPError, URLError, TimeoutError, ValueError):
