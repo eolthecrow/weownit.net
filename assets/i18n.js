@@ -8,9 +8,9 @@
   const publicBase = "https://weownit.net/";
   const descriptions = {
   "index": [
-    "Practical guidance for incident response, network security assessment, firewall hardening, segmentation, troubleshooting, automation, and compliance from Vladimir Arjoca.",
-    "Ghiduri practice de la Vladimir Arjoca pentru răspuns la incidente, evaluarea securității rețelelor, securizarea firewallurilor, segmentare și automatizare.",
-    "Conseils pratiques de Vladimir Arjoca pour la réponse aux incidents, la sécurité réseau, le durcissement des pare-feu, la segmentation et l’automatisation."
+    "Network security consulting, practical tools and digital toolkits for assessing exposure, hardening firewalls and designing secure networks.",
+    "Consultanță, instrumente și kituri digitale pentru evaluarea expunerii, securizarea firewallurilor și proiectarea rețelelor.",
+    "Conseil, outils et kits numériques pour évaluer l’exposition, durcir les pare-feu et concevoir des réseaux sécurisés."
   ],
   "about": [
     "About Vladimir Arjoca — network and security engineer with 10+ years of experience across enterprise and service-provider networks.",
@@ -93,7 +93,7 @@
       setMeta("property", "og:description", description);
       setMeta("property", "og:url", url);
       setMeta("property", "og:type", "website");
-      setMeta("property", "og:site_name", document.querySelector("[data-brand]")?.textContent || document.title.split(" — ")[0]);
+      setMeta("property", "og:site_name", "weownit.net");
       setMeta("property", "og:locale", {en:"en_GB",ro:"ro_RO",fr:"fr_FR"}[lang]);
       setMeta("name", "twitter:title", document.title);
       setMeta("name", "twitter:description", description);
