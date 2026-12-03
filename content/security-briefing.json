@@ -2255,6 +2255,74 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Examiner les identifiants CI et l’intégrité des dépendances, puis conserver les éléments d’audit."
       }
+    },
+    {
+      "id": "20261203-nsa-post-quantum",
+      "slug": "20261203-nsa-post-quantum",
+      "cat": 2,
+      "status": "published",
+      "date": "2026-12-02",
+      "reviewedAt": "2026-12-03",
+      "publishedAt": "2026-12-03",
+      "archive": false,
+      "cves": [],
+      "sources": [
+        [
+          "www.nsa.gov",
+          "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        ]
+      ],
+      "en": {
+        "title": "NSA urges immediate post-quantum migration for national security systems",
+        "desc": "The NSA calls for accelerated migration following privately disclosed cryptographic discoveries. The announcement does not identify affected algorithms or establish a practical break; delayed migration risks long-lived sensitive data.",
+        "status": "Source verified",
+        "tech": "Inventory public-key cryptography, TLS, VPNs, PKI, code and firmware signing, and hardware trust anchors; identify data with long confidentiality lifetimes.",
+        "step": "NSA advises US national security system owners to prioritize CNSA 2.0, inventory dependencies, verify vendor readiness, plan equipment modernization and ensure crypto-agility.",
+        "facts": "NSA advises US national security system owners to prioritize CNSA 2.0, inventory dependencies, verify vendor readiness, plan equipment modernization and ensure crypto-agility.",
+        "context": "The NSA calls for accelerated migration following privately disclosed cryptographic discoveries. The announcement does not identify affected algorithms or establish a practical break; delayed migration risks long-lived sensitive data.",
+        "checks": [
+          "Inventory public-key cryptography, TLS, VPNs, PKI, code and firmware signing, and hardware trust anchors; identify data with long confidentiality lifetimes.",
+          "For US national security systems, prioritize CNSA 2.0 and verify vendor readiness. Other organizations should plan a risk-based transition using applicable NIST PQC standards and validated implementations.",
+          "Test interoperability, certificate chains, performance, fallback and rollback in staging; document residual exposure and migration milestones."
+        ],
+        "take": "Test interoperability, certificate chains, performance, fallback and rollback in staging; document residual exposure and migration milestones.",
+        "help": "Independent weownit.net guidance",
+        "support": "Build a cryptographic asset register and prioritize internet-facing TLS, VPN gateways, enterprise PKI and long-lived sensitive data. Pilot supported PQC configurations in isolation before production; do not assume that existing encryption has been broken."
+      },
+      "ro": {
+        "title": "NSA solicită accelerarea imediată a migrării post-cuantice pentru sistemele de securitate națională",
+        "desc": "NSA cere accelerarea migrării în urma unor descoperiri criptografice comunicate confidențial. Anunțul nu identifică algoritmii afectați și nu demonstrează compromiterea practică a criptografiei; întârzierea pune în pericol datele sensibile cu durată lungă de confidențialitate.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază criptografia cu cheie publică, TLS, VPN, PKI, semnarea codului și firmware-ului și rădăcinile hardware de încredere; identifică datele care necesită confidențialitate pe termen lung.",
+        "step": "NSA recomandă administratorilor sistemelor de securitate națională ale SUA să prioritizeze CNSA 2.0, să inventarieze dependențele, să verifice pregătirea furnizorilor, să planifice modernizarea și să asigure agilitatea criptografică.",
+        "facts": "NSA recomandă administratorilor sistemelor de securitate națională ale SUA să prioritizeze CNSA 2.0, să inventarieze dependențele, să verifice pregătirea furnizorilor, să planifice modernizarea și să asigure agilitatea criptografică.",
+        "context": "NSA cere accelerarea migrării în urma unor descoperiri criptografice comunicate confidențial. Anunțul nu identifică algoritmii afectați și nu demonstrează compromiterea practică a criptografiei; întârzierea pune în pericol datele sensibile cu durată lungă de confidențialitate.",
+        "checks": [
+          "Inventariază criptografia cu cheie publică, TLS, VPN, PKI, semnarea codului și firmware-ului și rădăcinile hardware de încredere; identifică datele care necesită confidențialitate pe termen lung.",
+          "Pentru sistemele de securitate națională ale SUA, prioritizează CNSA 2.0 și verifică pregătirea furnizorilor. Celelalte organizații ar trebui să planifice o tranziție bazată pe risc, folosind standardele NIST PQC aplicabile și implementări validate.",
+          "Testează interoperabilitatea, lanțurile de certificate, performanța, mecanismele de fallback și revenire în staging; documentează expunerea reziduală și etapele migrării."
+        ],
+        "take": "Testează interoperabilitatea, lanțurile de certificate, performanța, mecanismele de fallback și revenire în staging; documentează expunerea reziduală și etapele migrării.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Construiește un registru al activelor criptografice și prioritizează TLS expus la internet, gateway-urile VPN, PKI enterprise și datele sensibile pe termen lung. Testează configurațiile PQC suportate într-un mediu izolat înainte de producție; nu presupune că criptografia existentă a fost compromisă."
+      },
+      "fr": {
+        "title": "La NSA demande d'accélérer immédiatement la migration post-quantique des systèmes de sécurité nationale",
+        "desc": "La NSA appelle à accélérer la migration après la divulgation confidentielle de découvertes cryptographiques. Le communiqué ne précise pas les algorithmes concernés et ne démontre pas de rupture pratique de la cryptographie ; un retard menace les données sensibles à longue durée de confidentialité.",
+        "status": "Source vérifiée",
+        "tech": "Inventorier la cryptographie à clé publique, TLS, les VPN, les PKI, la signature du code et des micrologiciels ainsi que les racines matérielles de confiance ; identifier les données nécessitant une confidentialité à long terme.",
+        "step": "La NSA recommande aux responsables des systèmes de sécurité nationale américains de privilégier CNSA 2.0, d'inventorier les dépendances, de vérifier la préparation des fournisseurs, de planifier la modernisation et d'assurer l'agilité cryptographique.",
+        "facts": "La NSA recommande aux responsables des systèmes de sécurité nationale américains de privilégier CNSA 2.0, d'inventorier les dépendances, de vérifier la préparation des fournisseurs, de planifier la modernisation et d'assurer l'agilité cryptographique.",
+        "context": "La NSA appelle à accélérer la migration après la divulgation confidentielle de découvertes cryptographiques. Le communiqué ne précise pas les algorithmes concernés et ne démontre pas de rupture pratique de la cryptographie ; un retard menace les données sensibles à longue durée de confidentialité.",
+        "checks": [
+          "Inventorier la cryptographie à clé publique, TLS, les VPN, les PKI, la signature du code et des micrologiciels ainsi que les racines matérielles de confiance ; identifier les données nécessitant une confidentialité à long terme.",
+          "Pour les systèmes de sécurité nationale américains, privilégier CNSA 2.0 et vérifier la préparation des fournisseurs. Les autres organisations devraient planifier une transition fondée sur les risques, selon les normes PQC du NIST applicables et les implémentations validées.",
+          "Tester en préproduction l'interopérabilité, les chaînes de certificats, les performances, les mécanismes de repli et de retour arrière ; documenter les risques résiduels et les jalons de migration."
+        ],
+        "take": "Tester en préproduction l'interopérabilité, les chaînes de certificats, les performances, les mécanismes de repli et de retour arrière ; documenter les risques résiduels et les jalons de migration.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Établir un registre des actifs cryptographiques et prioriser TLS exposé à Internet, les passerelles VPN, les PKI d'entreprise et les données sensibles à long terme. Tester les configurations PQC prises en charge dans un environnement isolé avant la production ; ne pas supposer que la cryptographie actuelle a été compromise."
+      }
     }
   ]
 }
