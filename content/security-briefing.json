@@ -2330,8 +2330,8 @@
       "cat": 2,
       "status": "published",
       "date": "2026-12-05",
-      "reviewedAt": "2026-12-06",
-      "publishedAt": "2026-12-06",
+      "reviewedAt": "2026-12-05",
+      "publishedAt": "2026-12-05",
       "archive": false,
       "cves": [],
       "sources": [
