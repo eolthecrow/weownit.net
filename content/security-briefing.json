@@ -2323,6 +2323,74 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Établir un registre des actifs cryptographiques et prioriser TLS exposé à Internet, les passerelles VPN, les PKI d'entreprise et les données sensibles à long terme. Tester les configurations PQC prises en charge dans un environnement isolé avant la production ; ne pas supposer que la cryptographie actuelle a été compromise."
       }
+    },
+    {
+      "id": "20261205-state-of-cybersecurity-in-the-age-of-ai",
+      "slug": "20261205-state-of-cybersecurity-in-the-age-of-ai",
+      "cat": 2,
+      "status": "published",
+      "date": "2026-12-05",
+      "reviewedAt": "2026-12-06",
+      "publishedAt": "2026-12-06",
+      "archive": false,
+      "cves": [],
+      "sources": [
+        [
+          "thehackernews.com",
+          "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html"
+        ]
+      ],
+      "en": {
+        "title": "The State of Cybersecurity in the Age of AI",
+        "desc": "When an AI agent changes a record, can the security team tell which identity it used and who authorized the change? A vendor roundup from The Hacker News explores this question alongside cloud security, identity and threat detection.",
+        "status": "Source verified",
+        "tech": "Start with agents that can read customer data or write to a business application through an API.",
+        "step": "The report presents vendor perspectives. Salt Security discusses discovering agents and their API connections. Geordie AI describes mapping each agent’s identity, tools and permissions.",
+        "facts": "The report presents vendor perspectives. Salt Security discusses discovering agents and their API connections. Geordie AI describes mapping each agent’s identity, tools and permissions.",
+        "context": "When an AI agent changes a record, can the security team tell which identity it used and who authorized the change? A vendor roundup from The Hacker News explores this question alongside cloud security, identity and threat detection.",
+        "checks": [
+          "Start with agents that can read customer data or write to a business application through an API.",
+          "Record the owner, service identity and permitted actions for one production agent. Require human approval for high-impact changes.",
+          "Trace one approved action from the agent log to the application audit log. Check that both identify the same account, action and target."
+        ],
+        "take": "Trace one approved action from the agent log to the application audit log. Check that both identify the same account, action and target.",
+        "help": "Independent weownit.net guidance",
+        "support": "Pick one agent with write access. Verify that its owner can explain an actual change and show the approval and matching audit event."
+      },
+      "ro": {
+        "title": "Starea securității cibernetice în era inteligenței artificiale",
+        "desc": "Când un agent AI modifică o înregistrare, poate echipa de securitate să afle ce identitate a folosit și cine a autorizat modificarea? The Hacker News prezintă perspectivele mai multor furnizori asupra acestei întrebări, a securității cloud, a identității și a detectării amenințărilor.",
+        "status": "Sursă verificată",
+        "tech": "Începe cu agenții care pot citi datele clienților sau modifica date într-o aplicație de business printr-un API.",
+        "step": "Raportul prezintă perspectivele furnizorilor. Salt Security discută identificarea agenților și a conexiunilor lor API. Geordie AI descrie asocierea fiecărui agent cu identitatea, instrumentele și permisiunile sale.",
+        "facts": "Raportul prezintă perspectivele furnizorilor. Salt Security discută identificarea agenților și a conexiunilor lor API. Geordie AI descrie asocierea fiecărui agent cu identitatea, instrumentele și permisiunile sale.",
+        "context": "Când un agent AI modifică o înregistrare, poate echipa de securitate să afle ce identitate a folosit și cine a autorizat modificarea? The Hacker News prezintă perspectivele mai multor furnizori asupra acestei întrebări, a securității cloud, a identității și a detectării amenințărilor.",
+        "checks": [
+          "Începe cu agenții care pot citi datele clienților sau modifica date într-o aplicație de business printr-un API.",
+          "Documentează responsabilul, identitatea de serviciu și acțiunile permise pentru un agent din producție. Cere aprobare umană pentru modificările cu impact major.",
+          "Urmărește o acțiune aprobată din jurnalul agentului până în jurnalul de audit al aplicației. Verifică dacă ambele indică același cont, aceeași acțiune și aceeași resursă."
+        ],
+        "take": "Urmărește o acțiune aprobată din jurnalul agentului până în jurnalul de audit al aplicației. Verifică dacă ambele indică același cont, aceeași acțiune și aceeași resursă.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Alege un agent cu drept de scriere. Verifică dacă responsabilul poate explica o modificare reală și poate prezenta aprobarea și evenimentul de audit corespunzător."
+      },
+      "fr": {
+        "title": "L’état de la cybersécurité à l’ère de l’intelligence artificielle",
+        "desc": "Lorsqu’un agent d’IA modifie un enregistrement, l’équipe de sécurité peut-elle déterminer quelle identité il a utilisée et qui a autorisé la modification ? The Hacker News présente les points de vue de plusieurs fournisseurs sur cette question, la sécurité du cloud, les identités et la détection des menaces.",
+        "status": "Source vérifiée",
+        "tech": "Commencez par les agents capables de lire des données clients ou de modifier des données dans une application métier via une API.",
+        "step": "Le rapport présente le point de vue des fournisseurs. Salt Security aborde le recensement des agents et de leurs connexions API. Geordie AI décrit la cartographie des identités, des outils et des autorisations de chaque agent.",
+        "facts": "Le rapport présente le point de vue des fournisseurs. Salt Security aborde le recensement des agents et de leurs connexions API. Geordie AI décrit la cartographie des identités, des outils et des autorisations de chaque agent.",
+        "context": "Lorsqu’un agent d’IA modifie un enregistrement, l’équipe de sécurité peut-elle déterminer quelle identité il a utilisée et qui a autorisé la modification ? The Hacker News présente les points de vue de plusieurs fournisseurs sur cette question, la sécurité du cloud, les identités et la détection des menaces.",
+        "checks": [
+          "Commencez par les agents capables de lire des données clients ou de modifier des données dans une application métier via une API.",
+          "Pour un agent en production, consignez le nom du responsable, l’identité de service et les actions autorisées. Exigez une validation humaine pour les changements à fort impact.",
+          "Suivez une action approuvée depuis le journal de l’agent jusqu’au journal d’audit de l’application. Vérifiez que le compte, l’action et la ressource correspondent."
+        ],
+        "take": "Suivez une action approuvée depuis le journal de l’agent jusqu’au journal d’audit de l’application. Vérifiez que le compte, l’action et la ressource correspondent.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Choisissez un agent disposant d’un accès en écriture. Vérifiez que son responsable peut expliquer une modification réelle et présenter l’approbation ainsi que l’événement d’audit correspondant."
+      }
     }
   ]
 }
