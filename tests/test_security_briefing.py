@@ -124,6 +124,10 @@ class BriefingTests(unittest.TestCase):
         second = cache_key(revised['briefing.html'])
         self.assertNotEqual(first, second)
         self.assertIn('assets/security-briefing-data.js?v=' + second, revised['briefing/' + changed['articles'][0]['slug'] + '.html'])
+        self.assertEqual(cache_key(original['index.html']), first)
+        self.assertEqual(cache_key(revised['index.html']), second)
+        # The homepage must load the same newly generated edition data as the listing.
+        self.assertNotEqual(cache_key(original['index.html']), cache_key(revised['index.html']))
 
     def test_archive_is_disclosed_on_the_same_briefing_page(self):
         generated=builder.outputs(self.data,self.today)
