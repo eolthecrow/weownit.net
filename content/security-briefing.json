@@ -2391,6 +2391,147 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Choisissez un agent disposant d’un accès en écriture. Vérifiez que son responsable peut expliquer une modification réelle et présenter l’approbation ainsi que l’événement d’audit correspondant."
       }
+    },
+    {
+      "id": "20261206-teamcity-cve-2026-136858",
+      "slug": "20261206-teamcity-cve-2026-136858",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-03",
+      "reviewedAt": "2026-12-07",
+      "publishedAt": "2026-12-07",
+      "archive": false,
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "sources": [
+        [
+          "www.cyber.gc.ca",
+          "https://www.cyber.gc.ca/en/alerts-advisories/jetbrains-security-advisory-av26-1224"
+        ]
+      ],
+      "en": {
+        "title": "TeamCity CVE-2026-136858: exploitation reported",
+        "desc": "The Canadian Cyber Centre's December 4 update cites public exploitation reports concerning TeamCity CVE-2026-136858.",
+        "status": "Source verified",
+        "tech": "Inventory TeamCity servers and build agents, especially externally reachable systems.",
+        "step": "The Canadian Cyber Centre recommends reviewing JetBrains guidance and applying necessary updates.",
+        "facts": "The Canadian Cyber Centre recommends reviewing JetBrains guidance and applying necessary updates.",
+        "context": "The Canadian Cyber Centre's December 4 update cites public exploitation reports concerning TeamCity CVE-2026-136858.",
+        "checks": [
+          "Inventory TeamCity servers and build agents, especially externally reachable systems.",
+          "Apply the applicable fixed release: 2026.3, 2026.2.3 or 2026.1.7, or a later supported fixed version.",
+          "Verify the update and review build-agent identities, secrets and artifact integrity."
+        ],
+        "take": "Verify the update and review build-agent identities, secrets and artifact integrity.",
+        "help": "Independent weownit.net guidance",
+        "support": "Review CI/CD access paths, rotate potentially exposed build credentials and validate artifact provenance."
+      },
+      "ro": {
+        "title": "TeamCity CVE-2026-136858: exploatare raportată",
+        "desc": "Actualizarea din 4 decembrie a Centrului canadian citează rapoarte publice de exploatare a vulnerabilității TeamCity CVE-2026-136858.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază serverele TeamCity și agenții de build, în special sistemele accesibile extern.",
+        "step": "Centrul canadian recomandă consultarea indicațiilor JetBrains și aplicarea actualizărilor necesare.",
+        "facts": "Centrul canadian recomandă consultarea indicațiilor JetBrains și aplicarea actualizărilor necesare.",
+        "context": "Actualizarea din 4 decembrie a Centrului canadian citează rapoarte publice de exploatare a vulnerabilității TeamCity CVE-2026-136858.",
+        "checks": [
+          "Inventariază serverele TeamCity și agenții de build, în special sistemele accesibile extern.",
+          "Aplică versiunea corectată corespunzătoare: 2026.3, 2026.2.3 sau 2026.1.7, ori o versiune suportată ulterioară corectată.",
+          "Verifică actualizarea și analizează identitățile agenților, secretele și integritatea artefactelor."
+        ],
+        "take": "Verifică actualizarea și analizează identitățile agenților, secretele și integritatea artefactelor.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Verifică accesul CI/CD, rotește credențialele de build posibil expuse și validează proveniența artefactelor."
+      },
+      "fr": {
+        "title": "TeamCity CVE-2026-136858 : exploitation signalée",
+        "desc": "La mise à jour du 4 décembre du Centre canadien cite des rapports publics d’exploitation de la vulnérabilité TeamCity CVE-2026-136858.",
+        "status": "Source vérifiée",
+        "tech": "Recenser les serveurs TeamCity et agents de compilation, notamment les systèmes accessibles depuis l’extérieur.",
+        "step": "Le Centre canadien recommande de consulter les indications de JetBrains et d’appliquer les mises à jour nécessaires.",
+        "facts": "Le Centre canadien recommande de consulter les indications de JetBrains et d’appliquer les mises à jour nécessaires.",
+        "context": "La mise à jour du 4 décembre du Centre canadien cite des rapports publics d’exploitation de la vulnérabilité TeamCity CVE-2026-136858.",
+        "checks": [
+          "Recenser les serveurs TeamCity et agents de compilation, notamment les systèmes accessibles depuis l’extérieur.",
+          "Installer la version corrigée applicable : 2026.3, 2026.2.3 ou 2026.1.7, ou une version corrigée ultérieure prise en charge.",
+          "Vérifier la mise à jour et examiner les identités des agents, les secrets et l’intégrité des artefacts."
+        ],
+        "take": "Vérifier la mise à jour et examiner les identités des agents, les secrets et l’intégrité des artefacts.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Examiner les accès CI/CD, renouveler les identifiants de compilation potentiellement exposés et valider la provenance des artefacts."
+      }
+    },
+    {
+      "id": "20261206-veeam-exploitation-update",
+      "slug": "20261206-veeam-exploitation-update",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-08-04",
+      "reviewedAt": "2026-12-07",
+      "publishedAt": "2026-12-07",
+      "archive": false,
+      "cves": [
+        "CVE-2026-58072",
+        "CVE-2026-58073"
+      ],
+      "sources": [
+        [
+          "www.cyber.gc.ca",
+          "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+        ]
+      ],
+      "en": {
+        "title": "Canadian Cyber Centre updates Veeam advisory after exploitation reports",
+        "desc": "The December 2 update cites public reports of exploitation of CVE-2026-58072 and CVE-2026-58073 in the context of Veeam ONE and Service Provider Console vulnerabilities.",
+        "status": "Source verified",
+        "tech": "Inventory Veeam ONE and Service Provider Console versions and management exposure.",
+        "step": "The Canadian Cyber Centre directs administrators to Veeam's advisories and applicable updates.",
+        "facts": "The Canadian Cyber Centre directs administrators to Veeam's advisories and applicable updates.",
+        "context": "The December 2 update cites public reports of exploitation of CVE-2026-58072 and CVE-2026-58073 in the context of Veeam ONE and Service Provider Console vulnerabilities.",
+        "checks": [
+          "Inventory Veeam ONE and Service Provider Console versions and management exposure.",
+          "Consult Veeam KB4892 and KB4893 for applicable updates and apply required fixes.",
+          "Validate installed versions, review management access logs and test backup recovery."
+        ],
+        "take": "Validate installed versions, review management access logs and test backup recovery.",
+        "help": "Independent weownit.net guidance",
+        "support": "Restrict backup management reachability and validate isolated recovery."
+      },
+      "ro": {
+        "title": "Centrul canadian de securitate actualizează advisory-ul Veeam după rapoarte de exploatare",
+        "desc": "Actualizarea din 2 decembrie citează rapoarte publice de exploatare a CVE-2026-58072 și CVE-2026-58073 în contextul vulnerabilităților Veeam ONE și Service Provider Console.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază versiunile Veeam ONE și Service Provider Console și expunerea managementului.",
+        "step": "Centrul canadian recomandă consultarea advisory-urilor Veeam și aplicarea actualizărilor.",
+        "facts": "Centrul canadian recomandă consultarea advisory-urilor Veeam și aplicarea actualizărilor.",
+        "context": "Actualizarea din 2 decembrie citează rapoarte publice de exploatare a CVE-2026-58072 și CVE-2026-58073 în contextul vulnerabilităților Veeam ONE și Service Provider Console.",
+        "checks": [
+          "Inventariază versiunile Veeam ONE și Service Provider Console și expunerea managementului.",
+          "Consultă Veeam KB4892 și KB4893 și aplică actualizările necesare.",
+          "Validează versiunile instalate, analizează logurile de management și testează recuperarea."
+        ],
+        "take": "Validează versiunile instalate, analizează logurile de management și testează recuperarea.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Restricționează accesul la managementul backup și validează recuperarea izolată."
+      },
+      "fr": {
+        "title": "Le Centre canadien actualise son avis Veeam après des signalements d’exploitation",
+        "desc": "La mise à jour du 2 décembre cite des rapports publics d’exploitation de CVE-2026-58072 et CVE-2026-58073 dans le contexte des vulnérabilités de Veeam ONE et Service Provider Console.",
+        "status": "Source vérifiée",
+        "tech": "Recenser les versions de Veeam ONE et Service Provider Console et l’exposition des interfaces de gestion.",
+        "step": "Le Centre canadien recommande de consulter les avis Veeam et d’appliquer les mises à jour nécessaires.",
+        "facts": "Le Centre canadien recommande de consulter les avis Veeam et d’appliquer les mises à jour nécessaires.",
+        "context": "La mise à jour du 2 décembre cite des rapports publics d’exploitation de CVE-2026-58072 et CVE-2026-58073 dans le contexte des vulnérabilités de Veeam ONE et Service Provider Console.",
+        "checks": [
+          "Recenser les versions de Veeam ONE et Service Provider Console et l’exposition des interfaces de gestion.",
+          "Consulter les avis Veeam KB4892 et KB4893 et appliquer les mises à jour requises.",
+          "Valider les versions installées, examiner les journaux de gestion et tester la restauration des sauvegardes."
+        ],
+        "take": "Valider les versions installées, examiner les journaux de gestion et tester la restauration des sauvegardes.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Restreindre l’accès aux interfaces de gestion des sauvegardes et valider la restauration en environnement isolé."
+      }
     }
   ]
 }
