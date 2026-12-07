@@ -267,7 +267,7 @@
   .rd-mini strong, .rd-service strong { font-size: 14px; line-height: 1.2; }
   .rd-mini small, .rd-service small { font-size: 12px; }
   .rd-mini-grid { gap: 13px; }
-  .rd-service { min-height: 55px; padding-block: 8px; gap: 20px; }
+  .rd-service { min-height: 62px; gap: 20px; }
   .rd-service svg { width: 33px; height: 33px; }
   .rd-paths { margin-top: 5px; }
   .rd-path i { width: 54px; height: 54px; }
