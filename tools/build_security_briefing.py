@@ -214,6 +214,8 @@ def outputs(data, today=None):
         index=re.sub(r'<!-- security-briefing:start -->.*?<!-- security-briefing:end -->',lambda _:home,index,flags=re.S)
     else:
         index=index.replace('<section id="about"',home+'\n      <section id="about"',1)
+    # Keep the homepage banner and listing on the same content-addressed edition.
+    index=re.sub(r'(assets/security-briefing-data\.js\?v=)[^"\s]+', lambda m:m[1]+data_cache_key(), index)
     out['index.html']=index
     # Preserve unrelated sitemap entries verbatim.
     sitemap=(ROOT/'sitemap.xml').read_text()
