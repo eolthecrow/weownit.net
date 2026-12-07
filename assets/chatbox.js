@@ -50,6 +50,13 @@
     }
   };
 
+  const voiceCopy={
+    en:{mic:"Dictate question",stopMic:"Stop dictation",voice:"Spoken replies",hint:"Dictation may send audio to your browser's speech service. Review the text before sending.",listening:"Listening… speak now.",ready:"Review the dictated text before sending.",failed:"Dictation unavailable or permission denied. You can still type.",speechFailed:"Audio playback unavailable. Read the reply instead."},
+    ro:{mic:"Dictează întrebarea",stopMic:"Oprește dictarea",voice:"Răspunsuri vocale",hint:"Dictarea poate trimite audio către serviciul vocal al browserului. Verifică textul înainte de trimitere.",listening:"Ascult… vorbește acum.",ready:"Verifică textul dictat înainte de trimitere.",failed:"Dictarea nu este disponibilă sau permisiunea a fost refuzată. Poți scrie în continuare.",speechFailed:"Redarea audio nu este disponibilă. Citește răspunsul."},
+    fr:{mic:"Dicter la question",stopMic:"Arrêter la dictée",voice:"Réponses vocales",hint:"La dictée peut transmettre l’audio au service vocal du navigateur. Vérifiez le texte avant l’envoi.",listening:"Écoute… parlez maintenant.",ready:"Vérifiez le texte dicté avant l’envoi.",failed:"Dictée indisponible ou autorisation refusée. Vous pouvez toujours écrire.",speechFailed:"Lecture audio indisponible. Lisez la réponse."}
+  };
+  const voiceLocales={en:"en-US",ro:"ro-RO",fr:"fr-FR"};
+
   const demoAnswer = (q,lang) => {
     const s=q.toLowerCase();
     const answers={
@@ -142,12 +149,15 @@
     <div class="va-chat-head">
       <div class="va-chat-avatar" aria-hidden="true"><img src="assets/va-symbol.svg?v=2" alt=""></div>
       <div class="va-chat-title"><strong></strong><span></span></div>
+      <button class="va-chat-voice" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="va-chat-close" type="button" aria-label="Close chat">×</button>
     </div>
     <div class="va-chat-messages" aria-live="polite"></div>
     <form class="va-chat-form">
       <textarea rows="1" maxlength="1200"></textarea>
+      <button class="va-chat-mic" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       <button class="va-chat-send" type="submit" aria-label="Send message">↑</button>
+      <div class="va-chat-voice-status" role="status" hidden></div>
     </form>`;
 
   document.body.append(launcher,panel);
@@ -169,6 +179,94 @@
   const history=[];
 
   const lang=()=>["en","ro","fr"].includes(document.documentElement.lang)?document.documentElement.lang:"en";
+  const form=panel.querySelector("form");
+  const mic=panel.querySelector(".va-chat-mic");
+  const voice=panel.querySelector(".va-chat-voice");
+  const voiceStatus=panel.querySelector(".va-chat-voice-status");
+  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const synthesis=window.speechSynthesis;
+  const canSpeak=Boolean(synthesis&&window.SpeechSynthesisUtterance);
+  const canDictate=Boolean(Recognition&&window.isSecureContext);
+  let recognition=null, voiceEnabled=false, lastReply=null, utterance=null;
+  const vc=()=>voiceCopy[lang()]||voiceCopy.en;
+  const status=(key)=>{voiceStatus.hidden=!key;voiceStatus.textContent=key?vc()[key]:"";};
+  const refreshVoice=()=>{
+    mic.hidden=!canDictate;
+    voice.hidden=!canSpeak;
+    form.classList.toggle("has-mic",canDictate);
+    mic.setAttribute("aria-label",recognition?vc().stopMic:vc().mic);
+    mic.title=recognition?vc().stopMic:vc().mic;
+    mic.setAttribute("aria-pressed",String(Boolean(recognition)));
+    voice.setAttribute("aria-label",vc().voice);
+    voice.title=vc().voice;
+    voice.setAttribute("aria-pressed",String(voiceEnabled));
+  };
+  const stopSpeech=()=>{
+    const active=utterance;utterance=null;
+    if(active&&canSpeak)synthesis.cancel();
+  };
+  const abortDictation=()=>{
+    const active=recognition;recognition=null;
+    if(active){try{active.abort();}catch(_){}}
+    refreshVoice();status(canDictate?"hint":null);
+  };
+  const speak=(reply)=>{
+    if(!canSpeak||!voiceEnabled||recognition||!panel.classList.contains("is-open")||!reply?.text)return;
+    stopSpeech();
+    try{
+      const message=new window.SpeechSynthesisUtterance(reply.text);
+      message.lang=voiceLocales[reply.language]||voiceLocales.en;
+      const voices=synthesis.getVoices();
+      const matching=voices.filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===message.lang.toLowerCase().split("-")[0]);
+      const selected=matching.find(v=>v.localService&&v.lang.toLowerCase()===message.lang.toLowerCase())||matching.find(v=>v.localService)||matching.find(v=>v.lang.toLowerCase()===message.lang.toLowerCase())||matching[0];
+      if(selected)message.voice=selected;
+      utterance=message;
+      message.onend=()=>{if(utterance===message)utterance=null;};
+      message.onerror=()=>{if(utterance===message){utterance=null;status("speechFailed");}};
+      synthesis.speak(message);
+    }catch(_){utterance=null;status("speechFailed");}
+  };
+  const completedReply=(text,language)=>{
+    if(typeof text!=="string")return;
+    lastReply={text,language};
+    if(language===lang())speak(lastReply);
+  };
+  voice.addEventListener("click",()=>{
+    if(!canSpeak)return;
+    voiceEnabled=!voiceEnabled;
+    refreshVoice();
+    if(voiceEnabled&&lastReply?.language===lang())speak(lastReply);
+    if(!voiceEnabled)stopSpeech();
+  });
+  mic.addEventListener("click",()=>{
+    if(!canDictate||send.disabled)return;
+    if(recognition){try{recognition.stop();}catch(_){abortDictation();}return;}
+    stopSpeech();
+    const prefix=input.value.trim();
+    let active;
+    try{
+      active=new Recognition();
+      active.lang=voiceLocales[lang()];
+      active.continuous=false;
+      active.interimResults=false;
+      active.maxAlternatives=1;
+      recognition=active;
+      let outcome="hint";
+      active.onresult=event=>{
+        if(recognition!==active)return;
+        const words=Array.from(event.results).filter(result=>result.isFinal).map(result=>result[0].transcript).join(" ").trim();
+        if(words){input.value=[prefix,words].filter(Boolean).join(" ").slice(0,input.maxLength);outcome="ready";}
+      };
+      active.onerror=()=>{if(recognition===active){recognition=null;refreshVoice();status("failed");}};
+      active.onend=()=>{if(recognition===active){recognition=null;refreshVoice();status(outcome);input.focus();}};
+      active.start();refreshVoice();status("listening");
+    }catch(_){recognition=null;refreshVoice();status("failed");}
+  });
+  input.addEventListener("input",()=>{if(recognition)abortDictation();});
+  const stopVoice=()=>{abortDictation();stopSpeech();voiceEnabled=false;refreshVoice();};
+  window.addEventListener("pagehide",stopVoice);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopVoice();});
+
   const add=(text,role,note)=>{
     const el=document.createElement("div");
     el.className=`va-msg ${role}`;
@@ -198,6 +296,8 @@
     panel.querySelector(".va-chat-title strong").textContent=t.title;
     panel.querySelector(".va-chat-title span").textContent=t.status;
     input.placeholder=t.placeholder;
+    refreshVoice();
+    if(!recognition)status(canDictate?"hint":null);
     if(!suggestions){
       openingGreeting=add(t.greetingReply,"bot");
       quickLabel=document.createElement("div");
@@ -221,35 +321,36 @@
     privacyHint.textContent=t.privacyHint;
     [...suggestions.children].forEach((button,index)=>button.textContent=t.quickActions[index]);
   };
-  const close=()=>{panel.classList.remove("is-open");launcher.setAttribute("aria-expanded","false");launcher.focus();};
+  const close=()=>{stopVoice();panel.classList.remove("is-open");launcher.setAttribute("aria-expanded","false");launcher.focus();};
   launcher.onclick=()=>{
     const open=panel.classList.toggle("is-open");
     launcher.setAttribute("aria-expanded",String(open));refresh();
-    if(open) input.focus();
+    if(open) input.focus();else stopVoice();
   };
   panel.querySelector(".va-chat-close").onclick=close;
   panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();close();}});
-  document.addEventListener("site:languagechange",refresh);
+  document.addEventListener("site:languagechange",()=>{stopVoice();lastReply=null;refresh();});
 
   panel.querySelector("form").addEventListener("submit",async e=>{
     e.preventDefault();
     const q=input.value.trim();if(!q || send.disabled)return;
+    abortDictation();stopSpeech();
     const language=lang();
     const greeting=greetingReply(q,language);
     if(greeting){
       input.value="";
       add(q,"user");
-      add(greeting,"bot");
+      add(greeting,"bot");completedReply(greeting,language);
       return;
     }
     const siteAnswer=window.WeownitSiteFacts?.answer(q,language);
-    if(siteAnswer){input.value="";add(q,"user");add(siteAnswer,"bot");return;}
+    if(siteAnswer){input.value="";add(q,"user");add(siteAnswer,"bot");completedReply(siteAnswer,language);return;}
     const localTarget=localIntentTarget(q,language);
     if(localTarget){
       window.location.href=localTarget;
       return;
     }
-    input.value="";add(q,"user");send.disabled=true;
+    input.value="";add(q,"user");send.disabled=true;mic.disabled=true;
     const t=copy[language]||copy.en;
     const pending=add(t.thinking,"bot");
     try{
@@ -258,7 +359,7 @@
         const res=await fetch(API_ENDPOINT,{
           method:"POST",
           headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({message:q,language:lang(),history:history.slice(-6)})
+          body:JSON.stringify({message:q,language,history:history.slice(-6)})
         });
         let data={};
         try{data=await res.json();}catch(_){}
@@ -270,9 +371,9 @@
         answer=data.answer||data.response||t.error;
       }else{
         await new Promise(r=>setTimeout(r,300));
-        answer=demoAnswer(q,lang());
+        answer=demoAnswer(q,language);
       }
-      pending.textContent=answer;
+      pending.textContent=answer;pending.lang=language;completedReply(answer,language);
       history.push({role:"user",content:q},{role:"assistant",content:answer});
     }catch(error){
       console.error("Network & Security Assistant request failed",{
@@ -282,7 +383,7 @@
       });
       pending.textContent=(error?.status===429||error?.status===503)?t.unavailable:t.error;
     }finally{
-      send.disabled=false;messages.scrollTop=messages.scrollHeight;input.focus();
+      send.disabled=false;mic.disabled=false;messages.scrollTop=messages.scrollHeight;if(panel.classList.contains("is-open"))input.focus();
     }
   });
 
