@@ -109,7 +109,7 @@
   const routeWithLanguage=(path,language=lang())=>{
     const [base,hash=""]=path.split("#");
     const separator=base.includes("?")?"&":"?";
-    return base+separator+"lang="+encodeURIComponent(language)+(hash?"#"+hash:"");
+    return (base.startsWith("/")?base:"/"+base)+separator+"lang="+encodeURIComponent(language)+(hash?"#"+hash:"");
   };
 
   const quickTargets=["index.html#services","tools.html","store.html","about.html","contact.html"];
@@ -133,12 +133,27 @@
     return null;
   };
 
-  const launcher=document.createElement("button");
-  launcher.className="va-chat-launcher";
-  launcher.type="button";
-  launcher.setAttribute("aria-label","Open Network & Security Assistant");
-  launcher.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.75 5.75A2.75 2.75 0 0 1 7.5 3h9A2.75 2.75 0 0 1 19.25 5.75v7.5A2.75 2.75 0 0 1 16.5 16h-5.2l-4.42 3.68a.75.75 0 0 1-1.23-.58V16.9A2.75 2.75 0 0 1 4.75 14V5.75Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8.5h8M8 11.75h5.25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-
+  const dockCopy={
+    en:{ask:"Ask Me Anything",book:"Book",bookLabel:"Book a consultation",question:"Ask a question...",name:"weownit AI Assistant",idle:"Ready to help",speaking:"Speaking…",voiceHint:"Voice uses your browser’s speech service. Review before sending.",unsupported:"Voice input is unavailable in this browser. You can still type."},
+    ro:{ask:"Întreabă-mă",book:"Programare",bookLabel:"Programează o consultație",question:"Pune o întrebare...",name:"Asistent AI weownit",idle:"Gata să te ajut",speaking:"Vorbesc…",voiceHint:"Vocea folosește serviciul vocal al browserului. Verifică textul înainte de trimitere.",unsupported:"Dictarea nu este disponibilă în acest browser. Poți scrie în continuare."},
+    fr:{ask:"Posez vos questions",book:"Réserver",bookLabel:"Réserver une consultation",question:"Posez une question...",name:"Assistant IA weownit",idle:"Prêt à vous aider",speaking:"Je parle…",voiceHint:"La voix utilise le service vocal du navigateur. Vérifiez le texte avant l’envoi.",unsupported:"La dictée est indisponible dans ce navigateur. Vous pouvez écrire."}
+  };
+  const dock=document.createElement("aside");
+  dock.className="va-assistant-dock";
+  dock.innerHTML=`
+    <div class="va-dock-top">
+      <button class="va-chat-launcher" type="button" aria-expanded="false">
+        <span class="va-dock-orb" aria-hidden="true"><span class="va-wave"><i></i><i></i><i></i><i></i><i></i></span></span><span class="va-dock-dot" aria-hidden="true"></span><span class="va-dock-label"></span>
+      </button>
+      <a class="va-dock-book" href="/contact.html#book"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2m-8 3h2m4 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span></span></a>
+    </div>
+    <form class="va-dock-form"><input type="text" maxlength="1200" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+  `;
+  const launcher=dock.querySelector(".va-chat-launcher");
+  const dockInput=dock.querySelector("input");
+  const dockForm=dock.querySelector("form");
+  const book=dock.querySelector(".va-dock-book");
+  /* The primary action opens voice mode, while the lower field is always text-first. */
   const panel=document.createElement("section");
   panel.className="va-chat";
   panel.id="va-chat-panel";
@@ -147,10 +162,14 @@
   panel.setAttribute("aria-label","Network & Security Assistant");
   panel.innerHTML=`
     <div class="va-chat-head">
-      <div class="va-chat-avatar" aria-hidden="true"><img src="assets/va-symbol.svg?v=2" alt=""></div>
+      <div class="va-chat-avatar" aria-hidden="true"><img src="/assets/va-symbol.svg?v=2" alt=""></div>
       <div class="va-chat-title"><strong></strong><span></span></div>
       <button class="va-chat-voice" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="va-chat-close" type="button" aria-label="Close chat">×</button>
+    </div>
+    <div class="va-voice-stage" hidden>
+      <div class="va-stage-orb" aria-hidden="true"><span class="va-wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <strong class="va-stage-label"></strong><small class="va-stage-hint"></small>
     </div>
     <div class="va-chat-messages" aria-live="polite"></div>
     <form class="va-chat-form">
@@ -160,7 +179,7 @@
       <div class="va-chat-voice-status" role="status" hidden></div>
     </form>`;
 
-  document.body.append(launcher,panel);
+  document.body.append(panel,dock);
 
   const backToTop=document.createElement("button");
   backToTop.className="site-back-to-top";
@@ -186,7 +205,19 @@
   const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
   const synthesis=window.speechSynthesis;
   const canSpeak=Boolean(synthesis&&window.SpeechSynthesisUtterance);
-  const canDictate=Boolean(Recognition&&window.isSecureContext);
+  const policy=document.permissionsPolicy||document.featurePolicy;
+  const canDictate=Boolean(Recognition&&window.isSecureContext&&(!policy?.allowsFeature||policy.allowsFeature("microphone")));
+  const stage=panel.querySelector(".va-voice-stage");
+  let voiceMode=false;
+  const dc=()=>dockCopy[lang()]||dockCopy.en;
+  const refreshStage=()=>{
+    stage.hidden=!voiceMode;
+    panel.classList.toggle("is-voice-mode",voiceMode);
+    const state=recognition?"listening":utterance?"speaking":send.disabled?"thinking":"idle";
+    stage.setAttribute("data-state",state);
+    stage.querySelector(".va-stage-label").textContent=state==="listening"?vc().listening:state==="speaking"?dc().speaking:state==="thinking"?copy[lang()].thinking:dc().idle;
+    stage.querySelector(".va-stage-hint").textContent=canDictate?dc().voiceHint:dc().unsupported;
+  };
   let recognition=null, voiceEnabled=false, lastReply=null, utterance=null;
   const vc=()=>voiceCopy[lang()]||voiceCopy.en;
   const status=(key)=>{voiceStatus.hidden=!key;voiceStatus.textContent=key?vc()[key]:"";};
@@ -200,10 +231,12 @@
     voice.setAttribute("aria-label",vc().voice);
     voice.title=vc().voice;
     voice.setAttribute("aria-pressed",String(voiceEnabled));
+    refreshStage();
   };
   const stopSpeech=()=>{
     const active=utterance;utterance=null;
     if(active&&canSpeak)synthesis.cancel();
+    refreshStage();
   };
   const abortDictation=()=>{
     const active=recognition;recognition=null;
@@ -221,9 +254,9 @@
       const selected=matching.find(v=>v.localService&&v.lang.toLowerCase()===message.lang.toLowerCase())||matching.find(v=>v.localService)||matching.find(v=>v.lang.toLowerCase()===message.lang.toLowerCase())||matching[0];
       if(selected)message.voice=selected;
       utterance=message;
-      message.onend=()=>{if(utterance===message)utterance=null;};
-      message.onerror=()=>{if(utterance===message){utterance=null;status("speechFailed");}};
-      synthesis.speak(message);
+      message.onend=()=>{if(utterance===message){utterance=null;refreshStage();}};
+      message.onerror=()=>{if(utterance===message){utterance=null;status("speechFailed");refreshStage();}};
+      synthesis.speak(message);refreshStage();
     }catch(_){utterance=null;status("speechFailed");}
   };
   const completedReply=(text,language)=>{
@@ -238,7 +271,7 @@
     if(voiceEnabled&&lastReply?.language===lang())speak(lastReply);
     if(!voiceEnabled)stopSpeech();
   });
-  mic.addEventListener("click",()=>{
+  const startDictation=()=>{
     if(!canDictate||send.disabled)return;
     if(recognition){try{recognition.stop();}catch(_){abortDictation();}return;}
     stopSpeech();
@@ -261,7 +294,8 @@
       active.onend=()=>{if(recognition===active){recognition=null;refreshVoice();status(outcome);input.focus();}};
       active.start();refreshVoice();status("listening");
     }catch(_){recognition=null;refreshVoice();status("failed");}
-  });
+  };
+  mic.addEventListener("click",startDictation);
   input.addEventListener("input",()=>{if(recognition)abortDictation();});
   const stopVoice=()=>{abortDictation();stopSpeech();voiceEnabled=false;refreshVoice();};
   window.addEventListener("pagehide",stopVoice);
@@ -288,12 +322,19 @@
   const refresh=()=>{
     const t=copy[lang()]||copy.en;
     backToTop.setAttribute("aria-label",t.backToTop);
-    panel.setAttribute("aria-label",t.title);
-    launcher.setAttribute("aria-label",t.open);
+    panel.setAttribute("aria-label",dc().name);
+    launcher.setAttribute("aria-label",dc().ask+" — "+(canDictate?dc().voiceHint:dc().unsupported));
+    dock.querySelector(".va-dock-label").textContent=dc().ask;
+    book.querySelector("span").textContent=dc().book;
+    book.setAttribute("aria-label",dc().bookLabel);
+    book.setAttribute("href",routeWithLanguage("/contact.html#book"));
+    dockInput.placeholder=dc().question;
+    dockInput.setAttribute("aria-label",t.input);
+    dockForm.querySelector("button").setAttribute("aria-label",t.send);
     panel.querySelector(".va-chat-close").setAttribute("aria-label",t.close);
     send.setAttribute("aria-label",t.send);
     input.setAttribute("aria-label",t.input);
-    panel.querySelector(".va-chat-title strong").textContent=t.title;
+    panel.querySelector(".va-chat-title strong").textContent=dc().name;
     panel.querySelector(".va-chat-title span").textContent=t.status;
     input.placeholder=t.placeholder;
     refreshVoice();
@@ -321,12 +362,25 @@
     privacyHint.textContent=t.privacyHint;
     [...suggestions.children].forEach((button,index)=>button.textContent=t.quickActions[index]);
   };
-  const close=()=>{stopVoice();panel.classList.remove("is-open");launcher.setAttribute("aria-expanded","false");launcher.focus();};
-  launcher.onclick=()=>{
-    const open=panel.classList.toggle("is-open");
-    launcher.setAttribute("aria-expanded",String(open));refresh();
-    if(open) input.focus();else stopVoice();
+  const close=()=>{
+    stopVoice();voiceMode=false;panel.classList.remove("is-open");dock.hidden=false;
+    launcher.setAttribute("aria-expanded","false");refreshStage();launcher.focus();
   };
+  const openChat=(mode)=>{
+    voiceMode=mode;panel.classList.add("is-open");dock.hidden=true;
+    launcher.setAttribute("aria-expanded","true");refresh();
+    if(mode){
+      voiceEnabled=canSpeak;refreshVoice();
+      if(canDictate)startDictation();else input.focus();
+    }else input.focus();
+  };
+  launcher.addEventListener("click",()=>openChat(true));
+  dockForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    const question=dockInput.value.trim();if(!question)return;
+    openChat(false);input.value=question;dockInput.value="";
+    form.requestSubmit();
+  });
   panel.querySelector(".va-chat-close").onclick=close;
   panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();close();}});
   document.addEventListener("site:languagechange",()=>{stopVoice();lastReply=null;refresh();});
@@ -350,7 +404,7 @@
       window.location.href=localTarget;
       return;
     }
-    input.value="";add(q,"user");send.disabled=true;mic.disabled=true;
+    input.value="";add(q,"user");send.disabled=true;mic.disabled=true;refreshStage();
     const t=copy[language]||copy.en;
     const pending=add(t.thinking,"bot");
     try{
@@ -383,7 +437,7 @@
       });
       pending.textContent=(error?.status===429||error?.status===503)?t.unavailable:t.error;
     }finally{
-      send.disabled=false;mic.disabled=false;messages.scrollTop=messages.scrollHeight;if(panel.classList.contains("is-open"))input.focus();
+      send.disabled=false;mic.disabled=false;refreshStage();messages.scrollTop=messages.scrollHeight;if(panel.classList.contains("is-open"))input.focus();
     }
   });
 
