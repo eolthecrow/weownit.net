@@ -16,6 +16,7 @@
     "network-architecture-segmentation-toolkit": { ron: 199, eur: 39, usd: 45 },
     "incident-response-toolkit": { ron: 179, eur: 35, usd: 39 },
     "troubleshooting-diagnostics-toolkit": { ron: 149, eur: 29, usd: 33 },
+    "nis2-ro": { ron: 129, eur: 25, usd: 29 },
     "security-architecture-engineering-field-guide": { ron: 89, eur: 17, usd: 19 }
   });
 

@@ -20,8 +20,10 @@
     incidentResponse: ["Cybersecurity Incident Response Toolkit 2026",17900,3500,3900],
     incidentDiagnostics: ["Troubleshooting & Incident Diagnostics Toolkit 2026",14900,2900,3300]
   });
-  const FIELD_GUIDE_KEY = "fieldGuide";
-  const FIELD_GUIDE = ["Security Architecture & Engineering Field Guide",8900,1700,1900];
+  const optionalProducts = [
+    { key: "fieldGuide", offer: ["Security Architecture & Engineering Field Guide",8900,1700,1900], selector: "[data-field-guide-buy]", family: "field-guide" },
+    { key: "nis2", offer: ["NIS2 Self-Assessment Toolkit Romania",12900,2500,2900], selector: "[data-nis2-buy]", family: "nis2" }
+  ];
   const LABELS = Object.freeze({
     en: { buy:"Buy securely with Stripe", note:"Private ZIP delivery after confirmed payment. Review license and download limits before paying.", available:"Available for secure purchase." },
     ro: { buy:"Cumpără securizat prin Stripe", note:"Livrare ZIP privată după confirmarea plății. Verifică licența și limitele de descărcare înainte de plată.", available:"Disponibil pentru cumpărare securizată." },
@@ -34,7 +36,7 @@
   function validatedCatalog(payload) {
     if (!payload || !Array.isArray(payload.products)) return null;
     const count = payload.products.length;
-    if (count < expectedEntries.length || count > expectedEntries.length + 1) return null;
+    if (count < expectedEntries.length || count > expectedEntries.length + optionalProducts.length) return null;
     const byTitle = new Map();
     const seenIDs = new Set();
     for (const p of payload.products) {
@@ -44,9 +46,10 @@
       byTitle.set(p.title, p);
       seenIDs.add(p.id);
     }
-    const entries = byTitle.has(FIELD_GUIDE[0])
-      ? [...expectedEntries, [FIELD_GUIDE_KEY, FIELD_GUIDE]]
-      : expectedEntries;
+    const entries = [...expectedEntries];
+    for (const {key, offer} of optionalProducts) {
+      if (byTitle.has(offer[0])) entries.push([key, offer]);
+    }
     if (entries.length !== count) return null;
 
     const ids = new Map();
@@ -71,7 +74,8 @@
     return LABELS[code] ? code : "en";
   }
   function buyLink(key) {
-    return document.querySelector(key === FIELD_GUIDE_KEY ? "[data-field-guide-buy]" : '[data-buy-key="' + key + '"]');
+    const optional = optionalProducts.find(product => product.key === key);
+    return document.querySelector(optional ? optional.selector : '[data-buy-key="' + key + '"]');
   }
 
   function syncButtons() {
@@ -105,8 +109,9 @@
       if ([...ids.keys()].some(key => !buyLink(key))) return;
       accepted = ids;
       syncButtons();
-      if (accepted.has(FIELD_GUIDE_KEY)) {
-        const section = document.querySelector('[data-product-family="field-guide"]');
+      for (const {key, family} of optionalProducts) {
+        if (!accepted.has(key)) continue;
+        const section = document.querySelector('[data-product-family="' + family + '"]');
         if (section) {
           section.hidden = false;
           const guide = section.querySelector(".product");

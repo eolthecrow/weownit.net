@@ -55,6 +55,7 @@ function fixture() {
     "network-architecture-segmentation-toolkit",
     "incident-response-toolkit",
     "troubleshooting-diagnostics-toolkit",
+    "nis2-ro",
     "security-architecture-engineering-field-guide"
   ];
   for (const id of ids) {
@@ -94,9 +95,10 @@ test("RON, EUR and USD values agree with the approved fixed price grid", () => {
     "network-architecture-segmentation-toolkit": ["199 RON", "€39", "$45"],
     "incident-response-toolkit": ["179 RON", "€35", "$39"],
     "troubleshooting-diagnostics-toolkit": ["149 RON", "€29", "$33"],
+    "nis2-ro": ["129 RON", "€25", "$29"],
     "security-architecture-engineering-field-guide": ["89 RON", "€17", "$19"]
   };
-  assert.equal(cards.size, 10);
+  assert.equal(cards.size, 11);
   window.WeOwnITStorePricing.render("ro");
   for (const lang of ["ro", "en", "fr"]) {
     window.WeOwnITStorePricing.render(lang);
