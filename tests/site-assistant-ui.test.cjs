@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const {Document}=require('./security-canvas-dom.cjs');
-function setup(language,voiceMocks={}){
- const document=new Document('<html><head></head><body></body></html>');document.body=document.querySelector('body');document.documentElement.lang=language;let requests=[];
+function setup(language,voiceMocks={},policy){
+ const document=new Document('<html><head></head><body></body></html>');document.body=document.querySelector('body');document.documentElement.lang=language;if(policy)document.featurePolicy=policy;let requests=[];
  const context=vm.createContext({document,console,URL,NETWORK_SECURITY_CHAT_ENDPOINT:'https://assistant.example.test/chat',scrollY:0,addEventListener(){},matchMedia:()=>({matches:true}),AbortController,setTimeout,clearTimeout,fetch:async(url,options)=>{requests.push(JSON.parse(options.body));return {ok:true,json:async()=>({answer:'Synthetic technical answer'})};}});Object.assign(context,voiceMocks);context.window=context;
  for(const file of ['site-assistant-facts.js','chatbox.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../assets',file),'utf8'),context);
  return {document,requests,context,async ask(question){document.querySelector('.va-chat-form textarea').value=question;await document.querySelector('.va-chat-form').dispatch('submit');return document.querySelectorAll('.va-msg.bot').at(-1).textContent;}};
@@ -47,4 +47,31 @@ test('permission denial leaves keyboard input usable',async()=>{
  assert.equal(mic.getAttribute('aria-pressed'),'false');
  assert.match(h.document.querySelector('.va-chat-voice-status').textContent,/permission denied/);
  assert.equal(await h.ask('How does BGP work?'),'Synthetic technical answer');
+});
+
+test('compact text field submits through the original chat without voice opt-in',async()=>{
+ const h=setup('en');const d=h.document;const dock=d.querySelector('.va-assistant-dock');
+ const form=d.querySelector('.va-chat-form');let submitted;
+ form.requestSubmit=()=>{submitted=form.dispatch('submit');};
+ dock.querySelector('input').value='How does BGP work?';
+ await dock.querySelector('form').dispatch('submit');await submitted;
+ assert.equal(h.requests[0].message,'How does BGP work?');
+ assert.equal(dock.hidden,true);assert.equal(d.querySelector('.va-voice-stage').hidden,true);
+ d.querySelector('.va-chat-close').onclick();assert.equal(dock.hidden,false);
+});
+test('primary dock opens voice mode and localized booking uses the root route',async()=>{
+ let active;class Recognition{constructor(){active=this;}start(){}abort(){}}
+ const h=setup('ro',{SpeechRecognition:Recognition,isSecureContext:true});const d=h.document;
+ assert.equal(d.querySelector('.va-dock-book').getAttribute('href'),'/contact.html?lang=ro#book');
+ await d.querySelector('.va-chat-launcher').click();
+ assert.equal(d.querySelector('.va-voice-stage').hidden,false);
+ assert.equal(d.querySelector('.va-voice-stage').getAttribute('data-state'),'listening');
+ assert.equal(active.lang,'ro-RO');assert.equal(h.requests.length,0);
+});
+test('blocked microphone policy falls back without requesting microphone',async()=>{
+ let requested=0;class Recognition{constructor(){requested++;}}
+ const blocked=setup('en',{SpeechRecognition:Recognition,isSecureContext:true},{allowsFeature:()=>false});
+ await blocked.document.querySelector('.va-chat-launcher').click();
+ assert.equal(requested,0);assert.equal(blocked.document.querySelector('.va-chat-mic').hidden,true);
+ assert.match(blocked.document.querySelector('.va-stage-hint').textContent,/unavailable/);
 });
