@@ -32,8 +32,9 @@ async function start(enabled, data) {
   const intro = {textContent:"In preparation"};
   const language = {lang:"en"};
   const guideSection = { hidden: true, querySelector: () => null };
+  const nisSection = { hidden: true, querySelector: () => null };
   let fetches=0;
-  for(const [key] of samples) {
+  for(const [key] of [...samples, ["nis2"]]) {
     const state = new Set(["is-contact"]);
     const link = {
       href:"contact.html",textContent:"Request early access",
@@ -48,9 +49,11 @@ async function start(enabled, data) {
   }
   const document = {
     documentElement:language,
-    querySelectorAll:selector=>selector==="[data-buy-key]"?[...links.entries()].filter(([key])=>key!=="fieldGuide").map(([,link])=>link):
+    querySelectorAll:selector=>selector==="[data-buy-key]"?[...links.entries()].filter(([key])=>key!=="fieldGuide" && key!=="nis2").map(([,link])=>link):
       selector===".lang-switch button"?buttons:[],
     querySelector:selector=>{
+      if(selector==="[data-nis2-buy]") return links.get("nis2");
+      if(selector==='[data-product-family="nis2"]') return nisSection;
       if(selector==="[data-field-guide-buy]") return links.get("fieldGuide");
       if(selector.startsWith('[data-buy-key="')) return links.get(selector.match(/^\[data-buy-key="([^"]+)"\]$/)?.[1])||null;
       if(selector==='[data-product-family="field-guide"]') return guideSection;
@@ -62,7 +65,7 @@ async function start(enabled, data) {
   const window = { WeOwnITStorePricing: { setCheckoutAvailable: lang => noticeUpdates.push(lang) } };
   vm.runInNewContext(active,{document,window,fetch:async()=>{fetches++;return{ok:true,json:async()=>data};},encodeURIComponent});
   await new Promise(resolve=>setImmediate(resolve));
-  return {links,buttons,noticeUpdates,intro,fetches,guideSection};
+  return {links,buttons,noticeUpdates,intro,fetches,guideSection,nisSection};
 }
 test("Store preview retains safe fallback links with launch flag disabled",async()=>{
   assert.equal((store.match(/data-offer-card="\d"/g)||[]).length,4);
@@ -81,13 +84,13 @@ test("exactly nine correct published prices enable securely routed product links
   assert.equal(f.guideSection.hidden,true);
   assert.equal(f.links.get("fieldGuide").href,"contact.html");
   for(const [key, link] of f.links){
-    if(key==="fieldGuide")continue;
+    if(key==="fieldGuide" || key==="nis2")continue;
     assert.match(link.href,/^https:\/\/checkout\.weownit\.net\/buy\/00000000-0000-4000-8000-\d{12}\?lang=en$/);
     assert.equal(link.classList.contains("is-contact"),false);
   }
   assert.deepEqual(f.noticeUpdates,["en"]);
   f.buttons[1].click();
-  for(const [key,link] of f.links)if(key!=="fieldGuide")assert.match(link.href,/\?lang=ro$/);
+  for(const [key,link] of f.links)if(key!=="fieldGuide" && key!=="nis2")assert.match(link.href,/\?lang=ro$/);
 });
 test("partial, duplicate or modified-price catalog remains contact-only",async()=>{
   const variations=[
@@ -121,6 +124,27 @@ test("the field guide activates only for its approved three-currency price", asy
     change(data.products.at(-1));
     const rejected = await start(true, data);
     assert.equal(rejected.guideSection.hidden, true);
+    for (const link of rejected.links.values()) assert.equal(link.href, "contact.html");
+  }
+});
+
+test("Romanian NIS2 toolkit can launch independently of the field guide", async () => {
+  for (const includeGuide of [false, true]) {
+    const data = catalog(includeGuide);
+    const item = {
+      ...data.products[4],
+      id: "00000000-0000-4000-8000-000000000011",
+      title: "NIS2 Self-Assessment Toolkit Romania",
+    };
+    data.products.push(item);
+    const valid = await start(true, data);
+    assert.equal(valid.nisSection.hidden, false);
+    assert.equal(valid.guideSection.hidden, !includeGuide);
+    valid.buttons[1].click();
+    assert.match(valid.links.get("nis2").href, /000000000011\?lang=ro$/);
+    item.unit_amount++;
+    const rejected = await start(true, data);
+    assert.equal(rejected.nisSection.hidden, true);
     for (const link of rejected.links.values()) assert.equal(link.href, "contact.html");
   }
 });
