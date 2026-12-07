@@ -47,7 +47,7 @@ async function main(){
         assert.ok((await link.getAttribute('href')).endsWith('/contact.html?lang='+lang));
         assert.equal(await link.getAttribute('target'),null);
       }
-      const notes=await page.locator('.catalog-archive .checkout-note:not([data-catalog-text="fieldGuideNote"])').allTextContents();
+      const notes=await page.locator('.catalog-archive .product-side:has([data-buy-key]) .checkout-note').allTextContents();
       assert.equal(notes.length,9);
       assert.ok(notes.every(note=>note.includes(labels[lang].note)));
       assert.equal(await page.locator('#exposure-snapshot a[href$="tools.html?lang='+lang+'"]').count(),1);
@@ -56,6 +56,10 @@ async function main(){
       await page.locator('#planned-catalog > summary').click();
       assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),true);
       assert.equal(await page.locator('#security-architecture-engineering-field-guide').isVisible(),false);
+      assert.equal(await page.locator('#nis2-ro').isVisible(),false);
+      assert.equal(await page.locator('#nis2-ro-title').textContent(), {
+        en:'NIS2 self-assessment in Romania', ro:'Autoevaluare NIS2 în România', fr:'Autoévaluation NIS2 en Roumanie'
+      }[lang]);
       assert.ok((await page.locator('#planned-catalog > summary').innerText()).includes(labels[lang].catalog));
       assert.equal(await page.locator('#store-currency-picker button').count(),3);
       assert.deepEqual(await page.locator('#store-currency-picker button').allTextContents(),['RON','USD','EUR']);
