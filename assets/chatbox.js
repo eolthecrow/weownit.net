@@ -145,15 +145,12 @@
       <button class="va-chat-launcher" type="button" aria-expanded="false">
         <span class="va-dock-orb" aria-hidden="true"><span class="va-wave"><i></i><i></i><i></i><i></i><i></i></span></span><span class="va-dock-dot" aria-hidden="true"></span><span class="va-dock-label"></span>
       </button>
-      <a class="va-dock-book" href="/contact.html#book"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2m-8 3h2m4 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span></span></a>
+
     </div>
-    <form class="va-dock-form"><input type="text" maxlength="1200" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+
   `;
   const launcher=dock.querySelector(".va-chat-launcher");
-  const dockInput=dock.querySelector("input");
-  const dockForm=dock.querySelector("form");
-  const book=dock.querySelector(".va-dock-book");
-  /* The primary action opens voice mode, while the lower field is always text-first. */
+  /* Opening from the launcher starts voice mode when dictation is supported. */
   const panel=document.createElement("section");
   panel.className="va-chat";
   panel.id="va-chat-panel";
@@ -165,6 +162,7 @@
       <div class="va-chat-avatar" aria-hidden="true"><img src="/assets/va-symbol.svg?v=2" alt=""></div>
       <div class="va-chat-title"><strong></strong><span></span></div>
       <button class="va-chat-voice" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <a class="va-dock-book" href="/contact.html#book"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2m-8 3h2m4 0h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span></span></a>
       <button class="va-chat-close" type="button" aria-label="Close chat">×</button>
     </div>
     <div class="va-voice-stage" hidden>
@@ -180,6 +178,7 @@
     </form>`;
 
   document.body.append(panel,dock);
+  const book=panel.querySelector(".va-dock-book");
 
   const backToTop=document.createElement("button");
   backToTop.className="site-back-to-top";
@@ -254,8 +253,8 @@
       const selected=matching.find(v=>v.localService&&v.lang.toLowerCase()===message.lang.toLowerCase())||matching.find(v=>v.localService)||matching.find(v=>v.lang.toLowerCase()===message.lang.toLowerCase())||matching[0];
       if(selected)message.voice=selected;
       utterance=message;
-      message.onend=()=>{if(utterance===message){utterance=null;refreshStage();}};
-      message.onerror=()=>{if(utterance===message){utterance=null;status("speechFailed");refreshStage();}};
+      message.onend=()=>{if(utterance===message){utterance=null;refreshStage();resumeListening();}};
+      message.onerror=()=>{if(utterance===message){utterance=null;status("speechFailed");refreshStage();resumeListening();}};
       synthesis.speak(message);refreshStage();
     }catch(_){utterance=null;status("speechFailed");}
   };
@@ -263,41 +262,62 @@
     if(typeof text!=="string")return;
     lastReply={text,language};
     if(language===lang())speak(lastReply);
+    resumeListening();
   };
   voice.addEventListener("click",()=>{
     if(!canSpeak)return;
     voiceEnabled=!voiceEnabled;
     refreshVoice();
-    if(voiceEnabled&&lastReply?.language===lang())speak(lastReply);
-    if(!voiceEnabled)stopSpeech();
+    if(voiceEnabled&&lastReply?.language===lang()){abortDictation();speak(lastReply);}
+    if(!voiceEnabled){stopSpeech();resumeListening();}
   });
+  let keepListening=false, restartTimer;
+  const resumeListening=()=>{
+    clearTimeout(restartTimer);
+    if(keepListening&&!document.hidden&&panel.classList.contains("is-open")){
+      restartTimer=setTimeout(()=>{if(!recognition&&!utterance&&!send.disabled)startDictation();},250);
+    }
+  };
   const startDictation=()=>{
     if(!canDictate||send.disabled)return;
-    if(recognition){try{recognition.stop();}catch(_){abortDictation();}return;}
+    if(recognition)return;
     stopSpeech();
-    const prefix=input.value.trim();
+    const heard=new Set();
     let active;
     try{
       active=new Recognition();
       active.lang=voiceLocales[lang()];
-      active.continuous=false;
+      active.continuous=true;
       active.interimResults=false;
       active.maxAlternatives=1;
       recognition=active;
       let outcome="hint";
       active.onresult=event=>{
         if(recognition!==active)return;
-        const words=Array.from(event.results).filter(result=>result.isFinal).map(result=>result[0].transcript).join(" ").trim();
-        if(words){input.value=[prefix,words].filter(Boolean).join(" ").slice(0,input.maxLength);outcome="ready";}
+        const words=Array.from(event.results).map((result,index)=>{
+          if(!result.isFinal||heard.has(index))return "";
+          heard.add(index);
+          return result[0].transcript;
+        }).filter(Boolean).join(" ").trim();
+        if(words)input.value=[input.value.trim(),words].filter(Boolean).join(" ").slice(0,input.maxLength);
       };
-      active.onerror=()=>{if(recognition===active){recognition=null;refreshVoice();status("failed");}};
-      active.onend=()=>{if(recognition===active){recognition=null;refreshVoice();status(outcome);input.focus();}};
+      active.onerror=event=>{
+        if(recognition!==active)return;
+        if(event.error==="no-speech")return;
+        keepListening=false;recognition=null;refreshVoice();status("failed");
+      };
+      active.onend=()=>{
+        if(recognition!==active)return;
+        recognition=null;refreshVoice();status(outcome);resumeListening();
+      };
       active.start();refreshVoice();status("listening");
-    }catch(_){recognition=null;refreshVoice();status("failed");}
+    }catch(_){keepListening=false;recognition=null;refreshVoice();status("failed");}
   };
-  mic.addEventListener("click",startDictation);
-  input.addEventListener("input",()=>{if(recognition)abortDictation();});
-  const stopVoice=()=>{abortDictation();stopSpeech();voiceEnabled=false;refreshVoice();};
+  mic.addEventListener("click",()=>{
+    if(keepListening||recognition){keepListening=false;clearTimeout(restartTimer);abortDictation();return;}
+    keepListening=true;startDictation();
+  });
+  const stopVoice=()=>{keepListening=false;clearTimeout(restartTimer);abortDictation();stopSpeech();voiceEnabled=false;refreshVoice();};
   window.addEventListener("pagehide",stopVoice);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stopVoice();});
 
@@ -323,14 +343,12 @@
     const t=copy[lang()]||copy.en;
     backToTop.setAttribute("aria-label",t.backToTop);
     panel.setAttribute("aria-label",dc().name);
-    launcher.setAttribute("aria-label",dc().ask+" — "+(canDictate?dc().voiceHint:dc().unsupported));
-    dock.querySelector(".va-dock-label").textContent=dc().ask;
+    const launcherLabel={en:"Ask weownit",ro:"Întreabă weownit",fr:"Demander à weownit"}[lang()];
+    launcher.setAttribute("aria-label",launcherLabel);
+    dock.querySelector(".va-dock-label").textContent=launcherLabel;
     book.querySelector("span").textContent=dc().book;
     book.setAttribute("aria-label",dc().bookLabel);
     book.setAttribute("href",routeWithLanguage("/contact.html#book"));
-    dockInput.placeholder=dc().question;
-    dockInput.setAttribute("aria-label",t.input);
-    dockForm.querySelector("button").setAttribute("aria-label",t.send);
     panel.querySelector(".va-chat-close").setAttribute("aria-label",t.close);
     send.setAttribute("aria-label",t.send);
     input.setAttribute("aria-label",t.input);
@@ -370,17 +388,10 @@
     voiceMode=mode;panel.classList.add("is-open");dock.hidden=true;
     launcher.setAttribute("aria-expanded","true");refresh();
     if(mode){
-      voiceEnabled=canSpeak;refreshVoice();
-      if(canDictate)startDictation();else input.focus();
+      if(canDictate){keepListening=true;startDictation();}else input.focus();
     }else input.focus();
   };
   launcher.addEventListener("click",()=>openChat(true));
-  dockForm.addEventListener("submit",event=>{
-    event.preventDefault();
-    const question=dockInput.value.trim();if(!question)return;
-    openChat(false);input.value=question;dockInput.value="";
-    form.requestSubmit();
-  });
   panel.querySelector(".va-chat-close").onclick=close;
   panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();close();}});
   document.addEventListener("site:languagechange",()=>{stopVoice();lastReply=null;refresh();});
@@ -437,7 +448,7 @@
       });
       pending.textContent=(error?.status===429||error?.status===503)?t.unavailable:t.error;
     }finally{
-      send.disabled=false;mic.disabled=false;refreshStage();messages.scrollTop=messages.scrollHeight;if(panel.classList.contains("is-open"))input.focus();
+      send.disabled=false;mic.disabled=false;resumeListening();refreshStage();messages.scrollTop=messages.scrollHeight;if(panel.classList.contains("is-open"))input.focus();
     }
   });
 

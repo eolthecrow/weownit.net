@@ -49,16 +49,32 @@ test('permission denial leaves keyboard input usable',async()=>{
  assert.equal(await h.ask('How does BGP work?'),'Synthetic technical answer');
 });
 
-test('compact text field submits through the original chat without voice opt-in',async()=>{
- const h=setup('en');const d=h.document;const dock=d.querySelector('.va-assistant-dock');
- const form=d.querySelector('.va-chat-form');let submitted;
- form.requestSubmit=()=>{submitted=form.dispatch('submit');};
- dock.querySelector('input').value='How does BGP work?';
- await dock.querySelector('form').dispatch('submit');await submitted;
- assert.equal(h.requests[0].message,'How does BGP work?');
- assert.equal(dock.hidden,true);assert.equal(d.querySelector('.va-voice-stage').hidden,true);
- d.querySelector('.va-chat-close').onclick();assert.equal(dock.hidden,false);
+test('compact launcher keeps booking and typing inside the panel',async()=>{
+ const h=setup('en');const d=h.document;
+ const dock=d.querySelector('.va-assistant-dock');
+ assert.equal(dock.querySelector('input'),null);
+ assert.equal(dock.querySelector('.va-dock-book'),null);
+ await d.querySelector('.va-chat-launcher').click();
+ assert.equal(dock.hidden,true);
+ assert.equal(await h.ask('How does BGP work?'),'Synthetic technical answer');
+ d.querySelector('.va-chat-close').onclick();
+ assert.equal(dock.hidden,false);
 });
+test('dictation resumes after the browser ends an open listening session',async()=>{
+ const sessions=[];
+ class Recognition{constructor(){sessions.push(this);}start(){}abort(){}}
+ const h=setup('en',{SpeechRecognition:Recognition,isSecureContext:true});
+ await h.document.querySelector('.va-chat-launcher').click();
+ assert.equal(sessions[0].continuous,true);
+ sessions[0].onend();
+ await new Promise(resolve=>setTimeout(resolve,300));
+ assert.equal(sessions.length,2);
+ sessions[1].onend();
+ h.document.querySelector('.va-chat-close').onclick();
+ await new Promise(resolve=>setTimeout(resolve,300));
+ assert.equal(sessions.length,2);
+});
+
 test('primary dock opens voice mode and localized booking uses the root route',async()=>{
  let active;class Recognition{constructor(){active=this;}start(){}abort(){}}
  const h=setup('ro',{SpeechRecognition:Recognition,isSecureContext:true});const d=h.document;

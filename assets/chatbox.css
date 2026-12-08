@@ -106,3 +106,19 @@ body:has(.va-assistant-dock:not([hidden])) .site-back-to-top{bottom:158px}
 @media(max-width:640px){.va-assistant-dock{right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:min(350px,calc(100vw - 28px))}.va-chat{right:14px;bottom:max(14px,env(safe-area-inset-bottom));height:min(650px,calc(100dvh - 28px))}.va-dock-top{grid-template-columns:minmax(0,1fr) 72px}.va-voice-stage{padding:10px 12px}.va-stage-orb{width:60px;height:60px}body:has(.va-assistant-dock:not([hidden])) .site-back-to-top{bottom:144px}}
 @media(max-height:520px){.va-stage-orb{display:none}.va-voice-stage{padding:6px 12px}}
 @media(prefers-reduced-motion:reduce){.va-wave i{animation:none!important}}
+
+/* The closed assistant is a single launcher. */
+.va-assistant-dock{width:auto;padding:0;border:0;background:transparent;box-shadow:none}
+.va-assistant-dock .va-dock-top{display:block}
+.va-assistant-dock .va-dock-dot{display:none}
+.va-assistant-dock .va-chat-launcher{min-height:46px;padding:4px 13px 4px 5px;border:1px solid #6ce2c7;gap:8px;box-shadow:0 7px 22px #0006;font:700 13px/1.2 Inter,system-ui,sans-serif}
+.va-assistant-dock .va-dock-orb{width:35px;height:35px}
+.va-assistant-dock .va-dock-orb .va-wave{transform:scale(.72)}
+.va-chat .va-dock-book{display:inline-flex;flex-direction:row;min-height:39px;padding:5px 8px;gap:5px;border:1px solid #507078;border-radius:9px}
+.va-chat .va-dock-book svg{width:16px;height:16px}
+body:has(.va-assistant-dock:not([hidden])) .site-back-to-top{bottom:82px}
+@media(max-width:640px){
+  body:has(.va-assistant-dock:not([hidden])){padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .va-chat .va-chat-head{gap:6px;padding-inline:9px}
+  .va-chat .va-chat-title strong{font-size:12px}
+}
