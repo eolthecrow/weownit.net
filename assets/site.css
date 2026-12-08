@@ -370,3 +370,6 @@ header .global-nav-shell{
 /* About is available through Contact; existing URLs remain valid. */
 [data-global-nav] [data-nav-label="about"],.rail-nav a[href^="about.html"]{display:none}
 
+
+/* Approved compact scale for wide screens. */
+@media (min-width:1024px){body{zoom:.9}}

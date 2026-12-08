@@ -160,3 +160,6 @@ footer { border-width: 1px 0 0; color: var(--muted); font-size: .85rem; }
   .av-layout .demo-player { grid-area: player; }
   .av-summary { grid-area: evidence; }
 }
+
+/* Approved compact scale for wide screens. */
+@media (min-width:1024px){body{zoom:.9}}
