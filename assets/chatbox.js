@@ -178,6 +178,7 @@
     </form>`;
 
   document.body.append(panel,dock);
+  document.documentElement.classList.add("va-mobile-dock");
   const book=panel.querySelector(".va-dock-book");
 
   const backToTop=document.createElement("button");
@@ -186,10 +187,14 @@
   backToTop.setAttribute("aria-label",copy.en.backToTop);
   backToTop.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 14.5 5.5-5 5.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.appendChild(backToTop);
-  const updateBackToTop=()=>backToTop.classList.toggle("is-visible",window.scrollY>480);
+  const updateBackToTop=()=>backToTop.classList.toggle("is-visible",Math.max(window.scrollY,document.body.scrollTop||0)>480);
   window.addEventListener("scroll",updateBackToTop,{passive:true});
+  document.body.addEventListener("scroll",updateBackToTop,{passive:true});
   updateBackToTop();
-  backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+  backToTop.addEventListener("click",()=>{
+    const page=document.body.scrollTop>0?document.body:window;
+    page.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  });
 
   const messages=panel.querySelector(".va-chat-messages");
   const input=panel.querySelector("textarea");

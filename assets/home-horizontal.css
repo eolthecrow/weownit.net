@@ -338,3 +338,5 @@
     box-shadow: none;
   }
 }
+
+.rd-assessment-sample{align-self:flex-start;margin-top:8px;color:var(--rd-mint);font-size:.875rem;line-height:1.4;text-underline-offset:.2em}

@@ -118,7 +118,29 @@ body:has(.va-assistant-dock:not([hidden])) .site-back-to-top{bottom:158px}
 .va-chat .va-dock-book svg{width:16px;height:16px}
 body:has(.va-assistant-dock:not([hidden])) .site-back-to-top{bottom:82px}
 @media(max-width:640px){
-  body:has(.va-assistant-dock:not([hidden])){padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  html.va-mobile-dock{
+    --va-dock-height:calc(58px + env(safe-area-inset-bottom,0px));
+    overflow:hidden;
+  }
+  html.va-mobile-dock body{
+    box-sizing:border-box;
+    height:calc(100vh - var(--va-dock-height));
+    height:calc(100dvh - var(--va-dock-height));
+    min-height:0;
+    overflow-y:auto;
+  }
+  .va-assistant-dock{
+    inset:auto 0 0;
+    height:var(--va-dock-height,58px);
+    padding:4px 12px calc(5px + env(safe-area-inset-bottom,0px));
+    justify-content:end;
+    background:#071820;
+    border-top:1px solid #29404a;
+    border-radius:0;
+  }
+  .va-assistant-dock .va-chat-launcher{width:48px;height:48px;padding:0;justify-content:center;box-shadow:none}
+  .va-assistant-dock .va-dock-label{display:none}
+  body:has(.va-assistant-dock:not([hidden])) .site-back-to-top{bottom:calc(11px + env(safe-area-inset-bottom,0px));z-index:1001}
   .va-chat .va-chat-head{gap:6px;padding-inline:9px}
   .va-chat .va-chat-title strong{font-size:12px}
 }
