@@ -8,9 +8,9 @@ const {chromium}=require(process.env.WIT_PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.pdf':'application/pdf','.mp4':'video/mp4','.vtt':'text/vtt','.webp':'image/webp'};
 const labels={
-  en:{intro:'Security, with a clear next step.',catalog:'Browse toolkit prices',note:'Online checkout is not active',sample:'PREVIEW SAMPLE REPORT',currency:'€29'},
-  ro:{intro:'Securitate, cu un pas următor clar.',catalog:'Explorează prețurile',note:'Checkout-ul online nu este activ',sample:'VEZI UN RAPORT EXEMPLU',currency:'149 RON'},
-  fr:{intro:'Une sécurité aux prochaines étapes claires.',catalog:'Parcourir les prix',note:"Le paiement en ligne n'est pas actif",sample:'VOIR',currency:'€29'}
+  en:{tools:'Free Tools',catalog:'Browse toolkit prices',note:'Online checkout is not active',sample:'PREVIEW SAMPLE REPORT',currency:'€29'},
+  ro:{tools:'Instrumente gratuite',catalog:'Explorează prețurile',note:'Checkout-ul online nu este activ',sample:'VEZI UN RAPORT EXEMPLU',currency:'149 RON'},
+  fr:{tools:'Outils gratuits',catalog:'Parcourir les prix',note:"Le paiement en ligne n'est pas actif",sample:'VOIR',currency:'€29'}
 };
 const server=http.createServer(async(req,res)=>{
   try{
@@ -25,7 +25,6 @@ const server=http.createServer(async(req,res)=>{
 async function main(){
   const store=await fs.readFile(path.join(root,'store.html'),'utf8');
   assert.doesNotMatch(store,/lemonsqueezy|lemon\.js|LEMON_CHECKOUT_URLS/i);
-  assert.equal((store.match(/data-offer-card="\d"/g)||[]).length,4);
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base='http://127.0.0.1:'+server.address().port;
   const browser=await chromium.launch({headless:true,executablePath:process.env.WIT_CHROMIUM_PATH||undefined});
@@ -38,9 +37,8 @@ async function main(){
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'/store.html?lang='+lang);
       await page.waitForFunction(l=>document.documentElement.lang===l,lang);
-      assert.equal(await page.locator('[data-offer-card]').count(),4);
-      assert.equal(await page.locator('.offer-intro h2').innerText(),labels[lang].intro);
-      assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),false);
+      assert.equal(await page.locator('#free-tools-title').innerText(),labels[lang].tools);
+      assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),true);
       assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),false);
       assert.equal(await page.locator('[data-buy-key]').count(),9);
       for(const link of await page.locator('[data-buy-key]').all()){
@@ -50,11 +48,12 @@ async function main(){
       const notes=await page.locator('.catalog-archive .product-side:has([data-buy-key]) .checkout-note').allTextContents();
       assert.equal(notes.length,9);
       assert.ok(notes.every(note=>note.includes(labels[lang].note)));
-      assert.equal(await page.locator('#exposure-snapshot a[href$="tools.html?lang='+lang+'"]').count(),1);
+      await page.locator('.hero a[href="#free-tools"]').click();
+      assert.equal(new URL(page.url()).hash,'#free-tools');
+      const toolLinks=await page.locator('#free-tools .tool-directory a').evaluateAll(links=>links.map(a=>[a.pathname,new URL(a.href).searchParams.get('lang'),a.hash]));
+      assert.deepEqual(toolLinks,['web-check','cve-risk-lens','exposure-compare'].map(id=>['/tools.html',lang,'#'+id]));
       const dims=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
       assert.ok(dims.scroll<=dims.width+1,JSON.stringify({width,lang,dims}));
-      await page.locator('#planned-catalog > summary').click();
-      assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),true);
       assert.equal(await page.locator('#security-architecture-engineering-field-guide').isVisible(),false);
       assert.equal(await page.locator('#nis2-ro').isVisible(),false);
       assert.equal(await page.locator('#nis2-ro-title').textContent(), {
@@ -78,8 +77,7 @@ async function main(){
       await page.locator('#store-currency-picker button:has-text("RON")').click();
       assert.equal(await page.locator('#network-security-assessment-toolkit .price').innerText(),'149 RON');
       await page.locator('#planned-catalog > summary').click();
-      assert.equal(await page.locator('#security-toolkits-product .offer-outcome').count(),0);
-      await page.locator('#security-toolkits-product .buy').click();
+      await page.locator('.hero a[href="#network-security-assessment-toolkit"]').click();
       assert.equal(new URL(page.url()).hash,'#network-security-assessment-toolkit');
       await page.waitForFunction(()=>document.querySelector('#planned-catalog').open);
       await page.waitForFunction(()=>{
@@ -161,6 +159,6 @@ async function main(){
       await context.close();journeys++;
     }
   }finally{await browser.close();server.close();}
-  console.log(JSON.stringify({productJourneys:journeys,widths:[360,390,430,1440],languages:['en','ro','fr'],offers:4,checkout:'disabled',legacyProvider:'removed',overflow:'none'}));
+  console.log(JSON.stringify({productJourneys:journeys,widths:[360,390,430,1440],languages:['en','ro','fr'],freeTools:3,checkout:'disabled',legacyProvider:'removed',overflow:'none'}));
 }
 main().catch(e=>{console.error(e);server.close();process.exitCode=1;});

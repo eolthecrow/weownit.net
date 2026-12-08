@@ -80,7 +80,7 @@ test("product catalog has the nine core ZIP links and a separate guide link and 
   assert.match(store, /window\.WeOwnITStorePricing\.render\(lang\)/);
   assert.doesNotMatch(code, /checkout\.stripe\.com|payment_link|createCheckout|\/stripe\/webhook/);
   assert.doesNotMatch(store, /2026 v2\.1/);
-  assert.match(store, /href="#network-security-assessment-toolkit">Browse toolkit prices/);
+  assert.match(store, /href="#network-security-assessment-toolkit" data-catalog-text="toolkitsJump">Browse toolkits and prices/);
 });
 
 test("RON, EUR and USD values agree with the approved fixed price grid", () => {

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-joiqZncKCt7OS89vjQmGAMsr36pmS3GG6sOhNo2o/e4=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-qy9uNSeZE9xHhWGZ0BgbAC1vqCEGkiDLhJ4uTrn1Jtg=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a151c">
   <meta name="description" content="Explore public security checks, the ServiceWatch pilot, scoped validation and practical network security toolkits from weownit.net.">
@@ -163,34 +163,25 @@
     @media(max-width:600px){.catalog-overview{grid-template-columns:1fr}.family-options{padding:.85rem}.product-option summary{flex-wrap:wrap;gap:.4rem .6rem}.option-name{flex:1 1 calc(100% - 2rem)}.option-chevron{order:2}.option-badge{order:3;margin-left:0}.nested-product .product-main,.nested-product .product-side{padding:1.1rem}}
 
     .featured-sample{margin-bottom:1rem}.resource-guide-link{margin:1rem 0 2.5rem;color:var(--accent)}.resource-guide-link a{display:inline-block;padding:.4rem 0;text-decoration:underline;text-underline-offset:4px}
-    .offer-intro{margin:0 0 .35rem}.offer-intro h2{font-size:clamp(1.9rem,3.5vw,2.8rem);margin:.35rem 0}.offer-intro p{max-width:750px;color:var(--muted);margin:0}
-    .offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
-    .offer-card{display:flex;flex-direction:column;gap:.8rem;min-width:0;border:1px solid var(--line);background:var(--bg2);padding:clamp(1.25rem,2.6vw,2rem)}
-    .offer-status{align-self:start;color:var(--accent);font-family:var(--mono);font-size:.67rem;letter-spacing:.04em;text-transform:uppercase}
-    .offer-card h3{font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:-.04em;line-height:1.12;margin:0}
-    .offer-card p{margin:0;color:var(--muted);font-size:.9rem}.offer-outcome{font-size:.78rem;color:#d6e0de;margin-top:auto;padding-top:.4rem}
-    .offer-card .buy{margin-top:.4rem;font-size:.86rem}.offer-card .buy:focus-visible,.catalog-archive>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    #security-toolkits-product .buy{margin-top:auto}
-    /* ServiceWatch card: exact two-action hierarchy from the approved reference. */
-    #servicewatch-product{background:#0d1e26;border-color:#36545d;border-radius:14px;padding:clamp(1rem,2vw,1.5rem);gap:.68rem}
-    #servicewatch-product .offer-status{font-size:.67rem;font-weight:700}
-    #servicewatch-product h3{font-size:clamp(1.35rem,2vw,1.62rem);letter-spacing:-.035em}
-    #servicewatch-product p{font-size:.875rem;line-height:1.55}
-    #servicewatch-product .offer-outcome{display:none}
-    #servicewatch-product .buy{min-height:50px;border-radius:5px;font-size:.9rem;font-weight:700;margin-top:.1rem}
-    #servicewatch-product .sw-how{background:#6ce2c7;color:#082b2d}
-    #servicewatch-product .sw-how:hover{background:#a1f0de}
-    #servicewatch-product .sw-how::before{content:"▶";display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;background:#082b2d;color:#6ce2c7;font-size:7px;line-height:1;margin-right:10px;flex:none}
-    #servicewatch-product .sw-contact{margin-top:0;background:transparent;color:#6ce2c7}
-    #servicewatch-product .sw-contact:hover{background:#6ce2c7;color:#082b2d}
-    .sw-contact [data-sw-contact-lang]{display:none}
-    html[lang="en"] .sw-contact [data-sw-contact-lang="en"],
-    html[lang="ro"] .sw-contact [data-sw-contact-lang="ro"],
-    html[lang="fr"] .sw-contact [data-sw-contact-lang="fr"]{display:inline}
-    .catalog-archive{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1.2rem}.catalog-archive>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;color:var(--accent);font-weight:700}
+    .page-shortcuts{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem}
+    .page-shortcuts .buy{text-align:center}
+    .catalog-archive{border-top:1px solid var(--line);padding-top:1.2rem}
+    .catalog-archive>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;color:var(--accent);font-weight:700}
     .catalog-archive>summary::-webkit-details-marker{display:none}.catalog-archive>summary::after{content:"+";font-size:1.4rem;line-height:1}.catalog-archive[open]>summary::after{content:"−"}
-    .catalog-archive .catalog-intro{margin-top:1.3rem}.catalog-archive .catalog-disclaimer{margin-bottom:1rem}
-    @media(max-width:700px){.offer-grid{grid-template-columns:1fr}.offer-card{padding:1.25rem}.offer-card .buy{width:100%}}
+    .catalog-intro,.catalog-archive,.free-tools,#servicewatch-product,.pilot-advanced{scroll-margin-top:90px}
+    .catalog-archive .catalog-disclaimer{margin-bottom:1.5rem}
+    .free-tools{margin:2rem 0;border-top:1px solid var(--line);padding-top:1.5rem}
+    .free-tools h2,#servicewatch-product h2{margin:0;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;letter-spacing:-.03em}
+    .free-tools>p{margin:.5rem 0 1rem;color:var(--muted)}
+    .tool-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+    .offer-card{display:flex;flex-direction:column;gap:.55rem;min-width:0;border:1px solid var(--line);background:var(--bg2);border-radius:8px;padding:1.1rem}
+    .tool-directory a:hover{border-color:var(--accent)}
+    .offer-card h3{margin:0;font-size:1.05rem;line-height:1.25}
+    .offer-card p{margin:0;color:var(--muted);font-size:.875rem}
+    .offer-status{align-self:start;color:var(--accent);font-family:var(--mono);font-size:.67rem;letter-spacing:.04em;text-transform:uppercase}
+    .pilot-shortcuts{margin-top:.25rem}
+    .pilot-advanced{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.875rem;text-decoration:underline;text-underline-offset:.2em}
+    @media(max-width:700px){.tool-directory{grid-template-columns:1fr}}
     /* Currency preview mirrors the understated RO / EN / FR selector. */
     .store-currency-picker{border:0;background:transparent;padding:0;margin:1.25rem 0 1.75rem;display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
     .store-currency-title{font-family:var(--mono);font-size:.65625rem;letter-spacing:.045em;font-weight:500;line-height:1.3;color:var(--muted);margin:0}
@@ -217,7 +208,6 @@
     <div class="global-nav-panel" id="global-navigation" data-nav-panel>
       <nav class="global-nav-links" data-global-nav aria-label="Primary navigation">
         <a href="index.html#services" data-nav-label="services">Services</a>
-        <a href="tools.html" data-nav-label="tools">Tools</a>
         <a href="store.html" data-nav-label="resources" aria-current="page">Products</a>
         <a href="briefing.html" data-nav-label="briefing">Briefing</a>
         <a href="about.html" data-nav-label="about">About</a>
@@ -242,87 +232,21 @@
       <div class="eyebrow">Products</div>
       <h1>Network &amp; Security<br>Guides &amp; Playbooks.</h1>
       <p class="lead">Assessment templates, firewall hardening guides and incident response playbooks for network and security professionals.</p>
+      <div class="page-shortcuts">
+        <a class="buy" href="#network-security-assessment-toolkit" data-catalog-text="toolkitsJump">Browse toolkits and prices</a>
+        <a class="buy is-contact" href="#free-tools" data-catalog-text="freeToolsJump">Use a free tool</a>
+      </div>
     </div>
   </section>
 
   <section class="store">
     <div class="wrap">
-      <div class="offer-intro">
-        <div class="eyebrow" data-offer-intro="eyebrow">Start with the outcome</div>
-        <h2 data-offer-intro="title">Security, with a clear next step.</h2>
-        <p data-offer-intro="description">Choose a public check, explore a controlled pilot, discuss a scoped assessment or preview a practical toolkit.</p>
-      </div>
-      <div class="offer-grid" aria-label="Security product options" data-offer-grid>
-        <article class="offer-card" data-offer-card="0" id="exposure-snapshot">
-          <span class="offer-status">Available · Public sources</span>
-          <h3>Exposure Snapshot</h3>
-          <p>Review public information about a domain and identify what deserves a closer look. This is not a vulnerability scan.</p>
-          <div class="offer-outcome">Outcome: initial checks and source references</div>
-          <a class="buy" href="tools.html">Open free checks →</a>
-        </article>
-        <article class="offer-card" data-offer-card="1" id="servicewatch-product">
-          <span class="offer-status">Controlled pilot</span>
-          <h3>ServiceWatch</h3>
-          <p>Understand what's visible from the internet, identify potential risks, and know what to address first.</p>
-          <div class="offer-outcome">Outcome: evidence-led exposure review, under validation</div>
-          <a class="buy sw-how" href="servicewatch-how.html">How ServiceWatch Works</a>
-          <a class="buy is-contact sw-contact" href="contact.html">
-            <span data-sw-contact-lang="en">Ask about the pilot →</span>
-            <span data-sw-contact-lang="ro" lang="ro">Întreabă despre pilot →</span>
-            <span data-sw-contact-lang="fr" lang="fr">Se renseigner sur le pilote →</span>
-          </a>
-        </article>
-        <article class="offer-card" data-offer-card="2" id="advanced-validation-product">
-          <span class="offer-status">Scoped enquiry</span>
-          <h3>Advanced Validation</h3>
-          <p>Discuss an authorized security assessment with defined targets, engineer review and practical next steps.</p>
-          <div class="offer-outcome">Outcome: agreed scope before any active testing</div>
-          <a class="buy is-contact" href="contact.html">Discuss an assessment →</a>
-        </article>
-        <article class="offer-card" data-offer-card="3" id="security-toolkits-product">
-          <span class="offer-status">Free sample · Toolkits in preparation</span>
-          <h3>Security Toolkits</h3>
-          <p>Preview an evidence-based assessment report. Firewall and network security workbooks are being reviewed before release.</p>
-          <a class="buy" href="#network-security-assessment-toolkit">Browse toolkit prices →</a>
-        </article>
-      </div>
-<details class="product-option featured-sample" id="network-security-assessment-sample">
-        <summary><span class="option-name" data-catalog-text="sampleOption">Free sample report</span><span class="option-badge" data-catalog-text="sampleBadge">Free sample</span><span class="option-chevron" aria-hidden="true">+</span></summary>
-        <article class="product nested-product free-product">
-        <div class="product-main">
-          <div>
-            <span class="tag">FREE SAMPLE</span><span class="tag">2026 EDITION</span>
-          </div>
-          <h3 class="product-title">Network Security Assessment — Executive &amp; Technical Sample Report</h3>
-          <p class="desc">See what a weownit.net network security assessment looks like before starting an engagement. A fictional, evidence-based sample showing how technical findings are translated into business risk, remediation actions, validation criteria, and residual risk.</p>
-          <ul class="features">
-            <li>Executive assessment summary and business context</li>
-            <li>Architecture and trust-boundary review</li>
-            <li>Risk register, prioritization, and attack-path analysis</li>
-            <li>Detailed remediation, residual risk, and validation evidence</li>
-          </ul>
-          <div class="notice framework-box"><strong>Frameworks, standards &amp; guidance.</strong><div class="framework-tags"><span class="framework-chip">NIST CSF 2.0</span><span class="framework-chip">NIST SP 800-115</span><span class="framework-chip">CIS Controls v8.1</span><span class="framework-chip">Vendor security guidance</span></div></div>
-        </div>
-        <aside class="product-side">
-          <div>
-            <div class="status">Free resource</div>
-            <div class="price">FREE</div>
-          </div>
-          <div>
-            <a class="buy" data-sample-download href="downloads/WeOwnIT_Network_Security_Assessment_Sample_EN_2026.pdf" download="weownit_Network_Security_Assessment_Sample_EN_2026.pdf">PREVIEW SAMPLE REPORT</a>
-            <p class="checkout-note" data-sample-note>Direct PDF download · No checkout required.</p>
-            <a class="sample-service-link" href="contact.html" data-sample-service-link>Discuss an assessment →</a>
-          </div>
-        </aside>
-      </article>
-      </details>
-<p class="resource-guide-link"><a href="index.html#resources" data-catalog-text="guidesLink">Explore practical guides and references →</a></p>
-<details class="catalog-archive" id="planned-catalog">
+<details class="catalog-archive" id="planned-catalog" open>
 <summary data-catalog-text="plannedCatalogSummary">Browse toolkit prices and vendor editions</summary>
-<div class="catalog-intro">
+<div class="catalog-intro" id="security-toolkits-product">
         <div class="eyebrow" data-catalog-text="catalogLabel">Digital resources</div>
-        <h2 data-catalog-text="catalogTitle">Choose the outcome you need.</h2>
-        <p data-catalog-text="catalogText">These toolkits are in preparation. Explore the scope of each family and request early access.</p>
+        <h2 data-catalog-text="catalogTitle">Security toolkits</h2>
+        <p data-catalog-text="catalogText">Browse practical resources for security assessments, architecture, engineering and incident response.</p>
         <nav class="catalog-overview" aria-label="Product families" data-catalog-aria="catalogNavLabel"><a href="#network-security-assessment-toolkit"><span class="catalog-number" aria-hidden="true">01</span><span data-catalog-text="assessmentFamily">Network Security Assessment</span><span aria-hidden="true">↗</span></a><a href="#firewall-security-hardening-toolkit"><span class="catalog-number" aria-hidden="true">02</span><span data-catalog-text="firewallFamily">Firewall Security &amp; Hardening</span><span aria-hidden="true">↗</span></a><a href="#network-architecture-segmentation-toolkit"><span class="catalog-number" aria-hidden="true">03</span><span data-catalog-text="architectureFamily">Network Architecture &amp; Segmentation</span><span aria-hidden="true">↗</span></a><a href="#incident-response-toolkit"><span class="catalog-number" aria-hidden="true">04</span><span data-catalog-text="incidentFamily">Cybersecurity Incident Response</span><span aria-hidden="true">↗</span></a></nav></div>
 <section class="product-family" data-product-family="assessment" aria-labelledby="network-security-assessment-toolkit-title">
 <article class="product flagship-product" id="network-security-assessment-toolkit">
@@ -630,6 +554,65 @@
       </details></div></section>
 <p class="catalog-disclaimer" data-catalog-text="optionsNote">Vendor editions and add-ons are optional and offered separately. Check availability for each item.</p>
 </details>
+<details class="product-option featured-sample" id="network-security-assessment-sample">
+        <summary><span class="option-name" data-catalog-text="sampleOption">Free sample report</span><span class="option-badge" data-catalog-text="sampleBadge">Free sample</span><span class="option-chevron" aria-hidden="true">+</span></summary>
+        <article class="product nested-product free-product">
+        <div class="product-main">
+          <div>
+            <span class="tag">FREE SAMPLE</span><span class="tag">2026 EDITION</span>
+          </div>
+          <h3 class="product-title">Network Security Assessment — Executive &amp; Technical Sample Report</h3>
+          <p class="desc">See what a weownit.net network security assessment looks like before starting an engagement. A fictional, evidence-based sample showing how technical findings are translated into business risk, remediation actions, validation criteria, and residual risk.</p>
+          <ul class="features">
+            <li>Executive assessment summary and business context</li>
+            <li>Architecture and trust-boundary review</li>
+            <li>Risk register, prioritization, and attack-path analysis</li>
+            <li>Detailed remediation, residual risk, and validation evidence</li>
+          </ul>
+          <div class="notice framework-box"><strong>Frameworks, standards &amp; guidance.</strong><div class="framework-tags"><span class="framework-chip">NIST CSF 2.0</span><span class="framework-chip">NIST SP 800-115</span><span class="framework-chip">CIS Controls v8.1</span><span class="framework-chip">Vendor security guidance</span></div></div>
+        </div>
+        <aside class="product-side">
+          <div>
+            <div class="status">Free resource</div>
+            <div class="price">FREE</div>
+          </div>
+          <div>
+            <a class="buy" data-sample-download href="downloads/WeOwnIT_Network_Security_Assessment_Sample_EN_2026.pdf" download="weownit_Network_Security_Assessment_Sample_EN_2026.pdf">PREVIEW SAMPLE REPORT</a>
+            <p class="checkout-note" data-sample-note>Direct PDF download · No checkout required.</p>
+            <a class="sample-service-link" href="contact.html" data-sample-service-link>Discuss an assessment →</a>
+          </div>
+        </aside>
+      </article>
+      </details>
+<p class="resource-guide-link"><a href="index.html#resources" data-catalog-text="guidesLink">Explore practical guides and references →</a></p>
+      <section id="free-tools" class="free-tools" aria-labelledby="free-tools-title">
+        <h2 id="free-tools-title" data-catalog-text="freeToolsTitle">Free Tools</h2>
+        <p data-catalog-text="freeToolsIntro">Open a public domain report, check a CVE, or compare two exposure exports.</p>
+        <div class="tool-directory">
+          <a class="offer-card" id="exposure-snapshot" href="tools.html#web-check">
+            <h3>Web-Check</h3>
+            <p data-catalog-text="webDescription">Open a public report for a domain.</p>
+          </a>
+          <a class="offer-card" href="tools.html#cve-risk-lens">
+            <h3>CVE Risk Lens</h3>
+            <p data-catalog-text="cveDescription">Review public risk signals for a specific CVE.</p>
+          </a>
+          <a class="offer-card" href="tools.html#exposure-compare">
+            <h3 data-catalog-text="exposureTitle">Compare Exposure</h3>
+            <p data-catalog-text="exposureDescription">See what changed between two service exports.</p>
+          </a>
+        </div>
+      </section>
+      <section class="offer-card" id="servicewatch-product" aria-labelledby="servicewatch-product-title">
+        <span class="offer-status" data-catalog-text="pilotStatus">Controlled pilot</span>
+        <h2 id="servicewatch-product-title">ServiceWatch</h2>
+        <p data-catalog-text="pilotDescription">Review external exposure with evidence and priorities for remediation.</p>
+        <div class="page-shortcuts pilot-shortcuts">
+          <a class="buy sw-how" href="servicewatch-how.html#demo" data-catalog-text="pilotDemo">Watch the demo</a>
+          <a class="buy is-contact sw-contact" href="contact.html" data-catalog-text="pilotEnquiry">Ask about the pilot</a>
+        </div>
+        <a class="pilot-advanced" id="advanced-validation-product" href="servicewatch-how.html#advanced-validation-demo" data-catalog-text="pilotAdvanced">See Advanced Validation</a>
+      </section>
     </div>
   </section>
 </main>
@@ -660,17 +643,22 @@
   
   const translations = {
     en:{
-      offerIntro:{eyebrow:"Start with the outcome",title:"Security, with a clear next step.",description:"Choose a public check, explore a controlled pilot, discuss a scoped assessment or preview a practical toolkit."},
-      offerGridLabel:"Security product options",
-      offerCards:[
-        {status:"Available · Public sources",title:"Exposure Snapshot",description:"Review public information about a domain and identify what deserves a closer look. This is not a vulnerability scan.",outcome:"Outcome: initial checks and source references",action:"Open free checks →"},
-        {status:"Controlled pilot",title:"ServiceWatch",description:"Understand what's visible from the internet, identify potential risks, and know what to address first.",outcome:"Outcome: evidence-led exposure review, under validation",action:"How ServiceWatch Works"},
-        {status:"Scoped enquiry",title:"Advanced Validation",description:"Discuss an authorized security assessment with defined targets, engineer review and practical next steps.",outcome:"Outcome: agreed scope before any active testing",action:"Discuss an assessment →"},
-        {status:"Digital resources · Prices available",title:"Security Toolkits",description:"Browse digital toolkits, practical references and a free assessment report sample.",action:"Browse toolkit prices →"}
-      ],
+      toolkitsJump:"Browse toolkits and prices",
+      freeToolsJump:"Use a free tool",
+      freeToolsTitle:"Free Tools",
+      freeToolsIntro:"Open a public domain report, check a CVE, or compare two exposure exports.",
+      webDescription:"Open a public report for a domain.",
+      cveDescription:"Review public risk signals for a specific CVE.",
+      exposureTitle:"Compare Exposure",
+      exposureDescription:"See what changed between two service exports.",
+      pilotStatus:"Controlled pilot",
+      pilotDescription:"Review external exposure with evidence and priorities for remediation.",
+      pilotDemo:"Watch the demo",
+      pilotEnquiry:"Ask about the pilot",
+      pilotAdvanced:"See Advanced Validation",
       plannedCatalogSummary:"Browse toolkit prices and vendor editions",
       availabilityNote:"Online checkout is not active. No payment is taken on this page.",
-      guidesLink:"Explore practical guides and references →",catalogLabel:"Digital resources",catalogTitle:"Choose the outcome you need.",catalogText:"Browse practical resources for security assessments, architecture, engineering and incident response.",catalogNavLabel:"Product families",assessmentFamily:"Network Security Assessment",firewallFamily:"Firewall Security & Hardening",architectureFamily:"Network Architecture & Segmentation",incidentFamily:"Cybersecurity Incident Response",vendorOptions:"Vendor editions",resourceOptions:"Optional add-ons",sampleOption:"Network Security Assessment · Sample report",automationOption:"Network Automation & Compliance",diagnosticsOption:"Troubleshooting & Incident Diagnostics",fortinetOption:"Fortinet · FortiGate",paloOption:"Palo Alto Networks · PAN-OS & Panorama",checkpointOption:"Check Point · Gateway & Management",sampleBadge:"Free sample",addonBadge:"Optional add-on",editionBadge:"Vendor edition",optionsNote:"Vendor editions and add-ons are optional and offered separately. Check availability for each item.",
+      guidesLink:"Explore practical guides and references →",catalogLabel:"Digital resources",catalogTitle:"Security toolkits",catalogText:"Browse practical resources for security assessments, architecture, engineering and incident response.",catalogNavLabel:"Product families",assessmentFamily:"Network Security Assessment",firewallFamily:"Firewall Security & Hardening",architectureFamily:"Network Architecture & Segmentation",incidentFamily:"Cybersecurity Incident Response",vendorOptions:"Vendor editions",resourceOptions:"Optional add-ons",sampleOption:"Network Security Assessment · Sample report",automationOption:"Network Automation & Compliance",diagnosticsOption:"Troubleshooting & Incident Diagnostics",fortinetOption:"Fortinet · FortiGate",paloOption:"Palo Alto Networks · PAN-OS & Panorama",checkpointOption:"Check Point · Gateway & Management",sampleBadge:"Free sample",addonBadge:"Optional add-on",editionBadge:"Vendor edition",optionsNote:"Vendor editions and add-ons are optional and offered separately. Check availability for each item.",
       fieldGuideTag:"FIELD GUIDE",
       fieldGuideFormat:"36-PAGE PDF · ENGLISH",
       nisTitle:"NIS2 self-assessment in Romania",
@@ -744,17 +732,22 @@
       checkpointType:"Digital product",checkpointPrice:"Coming soon",checkpointPending:"Request early access →"
     },
     ro:{
-      offerIntro:{eyebrow:"Începe cu rezultatul",title:"Securitate, cu un pas următor clar.",description:"Alege verificări publice, explorează un pilot controlat, discută o evaluare autorizată sau consultă un toolkit practic."},
-      offerGridLabel:"Opțiuni de produse de securitate",
-      offerCards:[
-        {status:"Disponibil · Surse publice",title:"Exposure Snapshot",description:"Verifică informațiile publice despre un domeniu și identifică aspectele care merită analizate. Nu este o scanare de vulnerabilități.",outcome:"Rezultat: verificări inițiale și referințe la surse",action:"Deschide verificările gratuite →"},
-        {status:"Pilot controlat",title:"ServiceWatch",description:"Înțelege ce este vizibil din internet, identifică riscurile potențiale și află ce trebuie abordat mai întâi.",outcome:"Rezultat: evaluare a expunerii bazată pe dovezi, în validare",action:"Cum funcționează ServiceWatch"},
-        {status:"Discuție pentru definirea scopului",title:"Advanced Validation",description:"Discută o evaluare de securitate autorizată, cu ținte definite, revizuire de către inginer și pași practici.",outcome:"Rezultat: scop convenit înaintea testării active",action:"Discută o evaluare →"},
-        {status:"Resurse digitale · Prețuri afișate",title:"Security Toolkits",description:"Explorează toolkit-uri digitale, ghiduri practice și un raport de evaluare gratuit.",action:"Vezi prețurile toolkit-urilor →"}
-      ],
+      toolkitsJump:"Vezi kiturile și prețurile",
+      freeToolsJump:"Folosește un instrument gratuit",
+      freeToolsTitle:"Instrumente gratuite",
+      freeToolsIntro:"Deschide un raport public pentru un domeniu, verifică un CVE sau compară două exporturi de servicii.",
+      webDescription:"Deschide un raport public pentru un domeniu.",
+      cveDescription:"Consultă indicatorii publici de risc pentru un CVE.",
+      exposureTitle:"Compară expunerea",
+      exposureDescription:"Vezi ce s-a schimbat între două exporturi de servicii.",
+      pilotStatus:"Pilot controlat",
+      pilotDescription:"Evaluează expunerea externă pe baza dovezilor și stabilește prioritățile de remediere.",
+      pilotDemo:"Vezi demonstrația",
+      pilotEnquiry:"Întreabă despre pilot",
+      pilotAdvanced:"Vezi Validarea avansată",
       plannedCatalogSummary:"Explorează prețurile și edițiile de vendor",
       availabilityNote:"Checkout-ul online nu este activ. Nu se încasează plăți pe această pagină.",
-      guidesLink:"Explorează ghiduri practice și referințe →",catalogLabel:"Resurse digitale",catalogTitle:"Alege rezultatul de care ai nevoie.",catalogText:"Explorează resurse practice pentru evaluări, arhitectură, inginerie de securitate și răspuns la incidente.",catalogNavLabel:"Familii de produse",assessmentFamily:"Evaluarea securității rețelei",firewallFamily:"Securitate și hardening firewall",architectureFamily:"Arhitectură și segmentare de rețea",incidentFamily:"Răspuns la incidente de securitate",vendorOptions:"Ediții de vendor",resourceOptions:"Exemple și module opționale",sampleOption:"Evaluarea securității rețelei · Raport exemplu",automationOption:"Automatizare de rețea și conformitate",diagnosticsOption:"Depanare și diagnostic al incidentelor",fortinetOption:"Fortinet · FortiGate",paloOption:"Palo Alto Networks · PAN-OS și Panorama",checkpointOption:"Check Point · Gateway și Management",sampleBadge:"Exemplu gratuit",addonBadge:"Modul opțional",editionBadge:"Ediție de vendor",optionsNote:"Edițiile de vendor și modulele opționale sunt oferite separat. Verifică disponibilitatea fiecărui element.",
+      guidesLink:"Explorează ghiduri practice și referințe →",catalogLabel:"Resurse digitale",catalogTitle:"Kituri de securitate",catalogText:"Explorează resurse practice pentru evaluări, arhitectură, inginerie de securitate și răspuns la incidente.",catalogNavLabel:"Familii de produse",assessmentFamily:"Evaluarea securității rețelei",firewallFamily:"Securitate și hardening firewall",architectureFamily:"Arhitectură și segmentare de rețea",incidentFamily:"Răspuns la incidente de securitate",vendorOptions:"Ediții de vendor",resourceOptions:"Exemple și module opționale",sampleOption:"Evaluarea securității rețelei · Raport exemplu",automationOption:"Automatizare de rețea și conformitate",diagnosticsOption:"Depanare și diagnostic al incidentelor",fortinetOption:"Fortinet · FortiGate",paloOption:"Palo Alto Networks · PAN-OS și Panorama",checkpointOption:"Check Point · Gateway și Management",sampleBadge:"Exemplu gratuit",addonBadge:"Modul opțional",editionBadge:"Ediție de vendor",optionsNote:"Edițiile de vendor și modulele opționale sunt oferite separat. Verifică disponibilitatea fiecărui element.",
       fieldGuideTag:"GHID PRACTIC",
       fieldGuideFormat:"PDF DE 36 DE PAGINI · ENGLEZĂ",
       nisTitle:"Autoevaluare NIS2 în România",
@@ -828,17 +821,22 @@
       checkpointType:"Produs digital",checkpointPrice:"În curând",checkpointPending:"Solicită acces anticipat →"
     },
     fr:{
-      offerIntro:{eyebrow:"Commencez par le résultat",title:"Une sécurité aux prochaines étapes claires.",description:"Choisissez des vérifications publiques, explorez un pilote contrôlé, discutez une évaluation cadrée ou consultez un kit pratique."},
-      offerGridLabel:"Options de produits de sécurité",
-      offerCards:[
-        {status:"Disponible · Sources publiques",title:"Exposure Snapshot",description:"Examinez les informations publiques d'un domaine et repérez les points à approfondir. Il ne s'agit pas d'un scan de vulnérabilités.",outcome:"Résultat : premiers contrôles et références aux sources",action:"Ouvrir les vérifications gratuites →"},
-        {status:"Pilote contrôlé",title:"ServiceWatch",description:"Comprenez ce qui est visible sur Internet, identifiez les risques potentiels et sachez quoi traiter en priorité.",outcome:"Résultat : revue de l'exposition fondée sur des preuves, en validation",action:"Comment fonctionne ServiceWatch"},
-        {status:"Demande de cadrage",title:"Advanced Validation",description:"Discutez une évaluation de sécurité autorisée, avec des cibles définies, une revue par un ingénieur et des actions concrètes.",outcome:"Résultat : périmètre convenu avant tout test actif",action:"Discuter d'une évaluation →"},
-        {status:"Ressources numériques · Prix affichés",title:"Security Toolkits",description:"Découvrez les kits numériques, les guides pratiques et un exemple gratuit de rapport d’évaluation.",action:"Voir les prix des kits →"}
-      ],
+      toolkitsJump:"Voir les kits et les prix",
+      freeToolsJump:"Utiliser un outil gratuit",
+      freeToolsTitle:"Outils gratuits",
+      freeToolsIntro:"Ouvrez un rapport public sur un domaine, examinez une CVE ou comparez deux exports de services.",
+      webDescription:"Ouvrez un rapport public sur un domaine.",
+      cveDescription:"Consultez les signaux publics de risque pour une CVE.",
+      exposureTitle:"Comparer l’exposition",
+      exposureDescription:"Repérez les changements entre deux exports de services.",
+      pilotStatus:"Pilote contrôlé",
+      pilotDescription:"Examinez l’exposition externe à partir de preuves et définissez les priorités de remédiation.",
+      pilotDemo:"Voir la démonstration",
+      pilotEnquiry:"Se renseigner sur le pilote",
+      pilotAdvanced:"Voir la validation avancée",
       plannedCatalogSummary:"Parcourir les prix et éditions par éditeur",
       availabilityNote:"Le paiement en ligne n'est pas actif. Aucun paiement n'est accepté sur cette page.",
-      guidesLink:"Explorer les guides pratiques et références →",catalogLabel:"Ressources numériques",catalogTitle:"Choisissez le résultat dont vous avez besoin.",catalogText:"Découvrez des ressources pratiques pour les évaluations, l’architecture, l’ingénierie de la sécurité et la réponse aux incidents.",catalogNavLabel:"Familles de produits",assessmentFamily:"Évaluation de la sécurité réseau",firewallFamily:"Sécurité et durcissement des pare-feu",architectureFamily:"Architecture et segmentation réseau",incidentFamily:"Réponse aux incidents de cybersécurité",vendorOptions:"Éditions par éditeur",resourceOptions:"Modules optionnels",sampleOption:"Évaluation de la sécurité réseau · Exemple de rapport",automationOption:"Automatisation réseau et conformité",diagnosticsOption:"Dépannage et diagnostic des incidents",fortinetOption:"Fortinet · FortiGate",paloOption:"Palo Alto Networks · PAN-OS et Panorama",checkpointOption:"Check Point · Gateway et Management",sampleBadge:"Exemple gratuit",addonBadge:"Module optionnel",editionBadge:"Édition par éditeur",optionsNote:"Les éditions par éditeur et les modules optionnels sont proposés séparément. Consultez la disponibilité de chaque élément.",
+      guidesLink:"Explorer les guides pratiques et références →",catalogLabel:"Ressources numériques",catalogTitle:"Kits de sécurité",catalogText:"Découvrez des ressources pratiques pour les évaluations, l’architecture, l’ingénierie de la sécurité et la réponse aux incidents.",catalogNavLabel:"Familles de produits",assessmentFamily:"Évaluation de la sécurité réseau",firewallFamily:"Sécurité et durcissement des pare-feu",architectureFamily:"Architecture et segmentation réseau",incidentFamily:"Réponse aux incidents de cybersécurité",vendorOptions:"Éditions par éditeur",resourceOptions:"Modules optionnels",sampleOption:"Évaluation de la sécurité réseau · Exemple de rapport",automationOption:"Automatisation réseau et conformité",diagnosticsOption:"Dépannage et diagnostic des incidents",fortinetOption:"Fortinet · FortiGate",paloOption:"Palo Alto Networks · PAN-OS et Panorama",checkpointOption:"Check Point · Gateway et Management",sampleBadge:"Exemple gratuit",addonBadge:"Module optionnel",editionBadge:"Édition par éditeur",optionsNote:"Les éditions par éditeur et les modules optionnels sont proposés séparément. Consultez la disponibilité de chaque élément.",
       fieldGuideTag:"GUIDE PRATIQUE",
       fieldGuideFormat:"PDF DE 36 PAGES · ANGLAIS",
       nisTitle:"Autoévaluation NIS2 en Roumanie",
@@ -949,17 +947,6 @@
     SiteI18n.setLanguage(lang);document.title=t.pageTitle;
     q("[data-brand]").textContent=t.brand;
     q(".hero .eyebrow").textContent=t.eyebrow;q(".hero h1").innerHTML=t.title;q(".hero .lead").textContent=t.lead;
-    document.querySelectorAll("[data-offer-intro]").forEach(el=>el.textContent=t.offerIntro[el.dataset.offerIntro]);
-    q("[data-offer-grid]").setAttribute("aria-label",t.offerGridLabel);
-    document.querySelectorAll("[data-offer-card]").forEach((card,i)=>{
-      const offer=t.offerCards[i];
-      card.querySelector(".offer-status").textContent=offer.status;
-      card.querySelector("h3").textContent=offer.title;
-      card.querySelector("p").textContent=offer.description;
-      const outcome=card.querySelector(".offer-outcome");
-      if(outcome)outcome.textContent=offer.outcome;
-      card.querySelector(".buy").textContent=offer.action;
-    });
     document.querySelectorAll("[data-catalog-text]").forEach(el=>el.textContent=t[el.dataset.catalogText]);
     document.querySelectorAll("[data-catalog-aria]").forEach(el=>el.setAttribute("aria-label",t[el.dataset.catalogAria]));
 
