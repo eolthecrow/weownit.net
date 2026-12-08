@@ -305,26 +305,7 @@
 .rd-root .rd-shield-frame{width:clamp(126px,13vw,196px);justify-self:center;background:radial-gradient(ellipse,#072327b8,transparent 69%)}
 .rd-corners{opacity:.68}.rd-root .rd-hero-shield{fill:#0a2a30;stroke:#7ceccd;filter:drop-shadow(0 4px 9px #001519)}
 .rd-root .rd-checks{width:152px;transform:none}.rd-root .rd-checks li{min-height:25px;text-shadow:0 1px 6px #001518}
-.rd-hero .rd-lead{line-height:1.4;color:#d0dfdd;max-width:535px;margin-bottom:.5rem}
-.rd-byline {
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:.25rem .6rem;
-  margin:0 0 .95rem;
-  color:#c0d0ce;
-  font-size:.81rem;
-  line-height:1.4;
-}
-.rd-byline a {
-  color:inherit;
-  font-weight:700;
-  text-decoration:underline;
-  text-decoration-color:var(--rd-mint);
-  text-underline-offset:.2em;
-}
-.rd-byline span { border-inline-start:1px solid #597c7b; padding-inline-start:.6rem; }
-.rd-offers .rd-offer{border-color:#34565c;border-radius:12px;background:linear-gradient(145deg,#0d242b,#06181f 69%);box-shadow:inset 0 1px #55928b22}
+.rd-hero .rd-lead{line-height:1.4;color:#d0dfdd}.rd-offers .rd-offer{border-color:#34565c;border-radius:12px;background:linear-gradient(145deg,#0d242b,#06181f 69%);box-shadow:inset 0 1px #55928b22}
 .rd-offers .rd-offer:nth-child(2){background:radial-gradient(ellipse at 50% 0%,#123a3a,#081e24 60%);border-color:#497774}
 .rd-offer .rd-mini,.rd-service-list{border-color:#28474e}.rd-offer .rd-mini{background:#0a1e24}
 .rd-root .rd-briefing::before{background-image:none}
