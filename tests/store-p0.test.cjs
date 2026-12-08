@@ -5,19 +5,24 @@ const fs=require('node:fs');
 const path=require('node:path');
 const store=fs.readFileSync(path.join(__dirname,'../store.html'),'utf8');
 
-test('Products opens the catalog first and links to each free tool',()=>{
-  assert.match(store,/<details class="catalog-archive" id="planned-catalog" open>/);
+test('only four outcome-led offers appear before the collapsed legacy catalog',()=>{
+  assert.equal((store.match(/data-offer-card="\d"/g)||[]).length,4);
+  assert.equal((store.match(/class="catalog-archive"/g)||[]).length,1);
+  assert.match(store,/<details class="catalog-archive" id="planned-catalog">/);
   assert.match(store,/<details class="product-option featured-sample" id="network-security-assessment-sample">/);
-  assert.ok(store.indexOf('id="planned-catalog"')<store.indexOf('id="free-tools"'));
-  assert.ok(store.indexOf('id="free-tools"')<store.indexOf('id="servicewatch-product"'));
-  for(const anchor of ['web-check','cve-risk-lens','exposure-compare']){
-    assert.ok(store.includes('href="tools.html#'+anchor+'"'),anchor);
+  assert.ok(store.indexOf('data-offer-grid')<store.indexOf('id="planned-catalog"'));
+  assert.ok(store.includes('@media(max-width:700px){.offer-grid{grid-template-columns:1fr}'));
+});
+
+test('Exposure Snapshot opens a tool directory without changing the offer grid',()=>{
+  const directory=store.match(/<details class="free-checks" id="free-tools">([\s\S]*?)<\/details>/);
+  assert.ok(directory);
+  assert.match(directory[1],/<summary class="buy">/);
+  for(const name of ['web-check','cve-risk-lens','exposure-compare']){
+    assert.ok(directory[1].includes('href="tools.html#'+name+'"'));
   }
-  assert.match(store,/href="#free-tools" data-catalog-text="freeToolsJump"/);
-  assert.match(store,/href="#network-security-assessment-toolkit" data-catalog-text="toolkitsJump"/);
-  assert.ok(store.includes('@media(max-width:700px){.tool-directory{grid-template-columns:1fr}}'));
-  const home=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert.doesNotMatch(home.match(/<nav[^>]+id="rd-links"[\s\S]*?<\/nav>/)[0],/href="tools.html"/);
+  assert.equal((store.match(/hideFreeChecks:/g)||[]).length,3);
+  assert.equal((store.match(/compareExposureTool:/g)||[]).length,3);
 });
 
 test('static product links remain contact-only before catalog validation',()=>{
@@ -31,12 +36,16 @@ test('static product links remain contact-only before catalog validation',()=>{
   assert.match(store,/Le paiement en ligne n'est pas actif\./);
 });
 
-test('all Products and Free Tools entry labels are localized in EN, RO and FR',()=>{
-  const keys=['toolkitsJump','freeToolsJump','freeToolsTitle','freeToolsIntro','webDescription','cveDescription','exposureTitle','exposureDescription','pilotStatus','pilotDescription','pilotDemo','pilotEnquiry','pilotAdvanced'];
-  for(const key of keys){
-    assert.equal((store.match(new RegExp('^      '+key+':"[^"]+",','gm'))||[]).length,3,key);
-    assert.ok(store.includes('data-catalog-text="'+key+'"'),key);
+test('all offer content is explicitly localized in EN, RO and FR',()=>{
+  const blocks=[...store.matchAll(/offerCards:\[([\s\S]*?)\],\s*plannedCatalogSummary:/g)];
+  assert.equal(blocks.length,3);
+  for(const [,content] of blocks){
+    for(const key of ['status','title','description','action']){
+      assert.equal((content.match(new RegExp('\\b'+key+':','g'))||[]).length,4,key);
+    }
+    assert.equal((content.match(/\boutcome:/g)||[]).length,3);
   }
+  assert.equal((store.match(/offerIntro:\{/g)||[]).length,3);
   assert.equal((store.match(/availabilityNote:/g)||[]).length,3);
   assert.equal((store.match(/plannedCatalogSummary:/g)||[]).length,3);
 });

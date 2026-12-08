@@ -68,6 +68,7 @@ async function start(enabled, data) {
   return {links,buttons,noticeUpdates,intro,fetches,guideSection,nisSection};
 }
 test("Store preview retains safe fallback links with launch flag disabled",async()=>{
+  assert.equal((store.match(/data-offer-card="\d"/g)||[]).length,4);
   assert.equal((store.match(/<a class="buy is-contact" data-buy-key="/g)||[]).length,9);
   assert.ok(store.includes("assets/store-catalog-pricing.js"));
   assert.match(store, /data-field-guide-buy/);
