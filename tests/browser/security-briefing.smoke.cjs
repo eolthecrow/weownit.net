@@ -66,9 +66,9 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    assert.equal(await page.locator('#rd-root .rd-path').count(),3);
    assert.equal(await page.locator('#rd-root .rd-demo').isVisible(),true);
    const menuLabels = {
-     en: ['Home','Services','Tools','Products','Briefing','Contact'],
-     ro: ['Acasă','Servicii','Instrumente','Produse','Briefing','Contact'],
-     fr: ['Accueil','Services','Outils','Produits','Briefing','Contact']
+     en: ['Home','Services','Products','Briefing','Contact'],
+     ro: ['Acasă','Servicii','Produse','Briefing','Contact'],
+     fr: ['Accueil','Services','Produits','Briefing','Contact']
    };
    assert.deepEqual(await page.locator('#rd-links a').allTextContents(), menuLabels[lang]);
    if(width<=430){
@@ -88,12 +88,20 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    assert.equal(await page.locator('#rd-sw-label').innerText(),await pilotPath.locator('strong').innerText());
    assert.equal(await page.locator('#rd-root #rd-h1').isVisible(),true);
    const expectedHeadlines={
-     en:['Network expertise.','Security insights.','Practical tools.','Expert consulting, digital toolkits and security tools to assess, harden and monitor your network, infrastructure and external exposure.'],
-     ro:['Expertiză în rețele.','Perspective de securitate.','Instrumente practice.','Consultanță, kituri digitale și instrumente pentru evaluarea, securizarea și monitorizarea rețelei, infrastructurii și expunerii externe.'],
-     fr:['Expertise réseau.','Analyses de sécurité.','Outils pratiques.','Conseil, kits numériques et outils pour évaluer, renforcer et surveiller votre réseau, votre infrastructure et votre exposition externe.']
+     en:['Network expertise.','Security insights.','Practical tools.','I review firewall rules, check how traffic moves between network zones, and document what to fix first. If your team runs its own review, my toolkits include checklists and report templates.'],
+     ro:['Expertiză în rețele.','Perspective de securitate.','Instrumente practice.','Revizuiesc regulile firewallurilor, verific cum circulă traficul între zonele de rețea și documentez ce trebuie remediat mai întâi. Dacă echipa ta face propria evaluare, kiturile mele includ liste de verificare și modele de raport.'],
+     fr:['Expertise réseau.','Analyses de sécurité.','Outils pratiques.','J’examine les règles de pare-feu, je vérifie comment le trafic circule entre les zones du réseau et je documente les corrections prioritaires. Si votre équipe mène sa propre évaluation, mes kits incluent des listes de contrôle et des modèles de rapport.']
    };
    const headlineText=async()=>Promise.all(['headline','headlineAccent','headlineThird','lead'].map(k=>page.locator('#rd-root [data-rd-text="'+k+'"]').innerText()));
    assert.deepEqual(await headlineText(),expectedHeadlines[lang]);
+   const byline = page.locator('.rd-hero-copy:not([inert]) .rd-byline');
+   assert.equal(await byline.locator('a').innerText(),'Vladimir Arjoca');
+   assert.equal(await byline.locator('a').getAttribute('href'),'/contact.html?lang='+lang+'#profile');
+   assert.deepEqual(await byline.locator('[data-rd-text="bylineRole"]').innerText(),{
+     en:'Network & Security Consultant',
+     ro:'Consultant în rețele și securitate',
+     fr:'Consultant en réseaux et sécurité'
+   }[lang]);
 
    const h1Lines=await page.locator('#rd-root #rd-h1').evaluate(el=>{
      const p=el.querySelector('.rd-heading-primary'),a=el.querySelector('.rd-heading-accent');
@@ -175,8 +183,11 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
          cardTop:rect('.rd-offers').top,cardBottom:rect('.rd-offers').bottom,briefingTop:rect('.rd-briefing').top};
      });
      assert.ok(bounds.headlineOffset<2,'The desktop accent must fit on one line');
-     assert.ok(Math.abs(bounds.heroBottom-428)<14 && Math.abs(bounds.cardTop-448)<14 &&
-       Math.abs(bounds.cardBottom-908)<24 && Math.abs(bounds.briefingTop-932)<24,JSON.stringify(bounds));
+     // Desktop renders at 90%. The longer localized introduction can grow the hero.
+     assert.ok(bounds.heroBottom >= 375 && bounds.heroBottom <= 425, JSON.stringify(bounds));
+     assert.ok(Math.abs(bounds.cardTop-bounds.heroBottom-18)<2 &&
+       Math.abs(bounds.cardBottom-bounds.cardTop-414)<12 &&
+       Math.abs(bounds.briefingTop-bounds.cardBottom-21)<3,JSON.stringify(bounds));
      if(process.env.HOME_HERO_SCREENSHOT_DIR){
        await fs.mkdir(process.env.HOME_HERO_SCREENSHOT_DIR,{recursive:true});
        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
