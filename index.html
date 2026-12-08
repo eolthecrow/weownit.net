@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-RiKn1N/brTsr+TBxr9GT2Yop/BO/RUoA5LSW8nuVj4E=' 'sha256-cAZwYXqByLhHOSxAXQIACBVFgq004FN7/aX4HaEY8jI=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-6Ezg4HpHgp59NHOUrjoNP5xdSbeTkKjR5ZonrWYYyWU=' 'sha256-cAZwYXqByLhHOSxAXQIACBVFgq004FN7/aX4HaEY8jI=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a151c">
   <meta name="description" content="Network security consulting, practical tools and digital toolkits for assessing exposure, hardening firewalls and designing secure networks.">
@@ -138,8 +138,9 @@
     .premium-offer .premium-label { display:block; font-family:var(--mono); color:var(--amber); font-size:.621rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.6rem }
     .premium-offer strong { display:block; font-size:.945rem; letter-spacing:-.025em; margin-bottom:.45rem }
     .premium-offer p { color:#b7cbc7; font-size:.747rem; line-height:1.5; margin:0 0 .85rem; max-width:360px }
-    .premium-offer .premium-link { color:var(--ink); border:1px solid #5f8b85; padding:.58rem .72rem; font-family:var(--mono); font-size:.639rem; letter-spacing:.05em; text-transform:uppercase; transition:border-color .2s,color .2s,background .2s }
-    .premium-offer .premium-link:hover { border-color:var(--accent); color:var(--accent); background:rgba(108,226,199,.05) }
+    .resource .resource-product-link { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; max-width:100%; margin-top:.85rem; padding:.55rem .72rem; color:var(--ink); border:1px solid #5f8b85; font-size:.8rem; font-weight:650; line-height:1.35; transition:border-color .2s,color .2s,background .2s }
+    .premium-offer .resource-product-link { margin-top:0 }
+    .resource .resource-product-link:hover { border-color:var(--accent); color:var(--accent); background:rgba(108,226,199,.05) }
     .vendor-guidance { display:flex; align-items:center; justify-content:space-between; gap:.7rem 1rem; flex-wrap:wrap }
     .vendor-guidance .guidance-label { color:var(--amber); font-family:var(--mono); font-size:.612rem; letter-spacing:.075em; text-transform:uppercase }
     .vendor-guidance .vendor-links { display:flex; flex-direction:row; flex-wrap:wrap; gap:.45rem .8rem }
@@ -374,13 +375,13 @@
         <div class="resource-grid">
           <article class="resource featured" id="incident-response">
             <div><div class="resource-top"><span class="index">01 / RESPONSE</span><span class="kind">Response framework</span></div><h3>Cybersecurity incident response</h3><p class="desc">A practical response framework for handling security incidents from initial triage through containment, recovery, and lessons learned.</p><ul class="list"><li>Roles, escalation paths, and decision authority</li><li>Evidence preservation and incident timeline</li><li>Containment, recovery, and post-incident review</li></ul><div class="sample">Sample action: confirm who can declare an incident and authorize containment.</div><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&CK ↗</a><a href="tools.html#incident-evidence-triage">Incident Evidence Triage →</a></div></div></div>
-            <div class="feature-side"><span class="micro">Start with this question</span><blockquote>When an alert becomes an incident, who has the authority to act?</blockquote><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">Read NIST SP 800-61 Rev. 3 <span aria-hidden="true">↗</span></a><div class="premium-offer"><span class="premium-label">Professional Toolkit · 2026 Edition</span><strong>Complete incident response pack</strong><p>Plan, playbooks, checklists, communication templates, and practical worksheets.</p><a class="premium-link" href="store.html#incident-response-toolkit">View toolkit <span aria-hidden="true">↗</span></a></div></div>
+            <div class="feature-side"><span class="micro">Start with this question</span><blockquote>When an alert becomes an incident, who has the authority to act?</blockquote><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener noreferrer">Read NIST SP 800-61 Rev. 3 <span aria-hidden="true">↗</span></a><div class="premium-offer"><span class="premium-label">Professional Toolkit · 2026 Edition</span><strong>Complete incident response pack</strong><p>Plan, playbooks, checklists, communication templates, and practical worksheets.</p><a class="resource-product-link" href="store.html#incident-response-toolkit"><span class="product-link-label">View Incident Response Toolkit</span><span aria-hidden="true">→</span></a></div></div>
           </article>
-          <article class="resource" id="network-assessment"><div class="resource-top"><span class="index">02 / ASSESS</span><span class="kind">Assessment framework</span></div><h3>Network security assessment</h3><p class="desc">Review the network from exposure and access through segmentation, management, logging, resilience, and operational ownership.</p><ul class="list"><li>Assets, exposed services, and management planes</li><li>Segmentation, privileged access, and trust boundaries</li><li>Logging, backups, resilience, and remediation priorities</li></ul><div class="sample">Sample action: trace one critical service from user to workload and document every trust boundary.</div><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20" target="_blank" rel="noopener noreferrer">NIST CSF 2.0 ↗</a><a href="https://www.cisecurity.org/controls/v8-1" target="_blank" rel="noopener noreferrer">CIS Controls v8.1 ↗</a><a href="https://www.enisa.europa.eu/publications/nis2-technical-implementation-guidance" target="_blank" rel="noopener noreferrer">ENISA NIS2 guidance ↗</a></div></div></article>
-          <article class="resource" id="firewall-hardening"><div class="resource-top"><span class="index">03 / HARDEN</span><span class="kind">Security checklist</span></div><h3>Firewall security &amp; hardening</h3><p class="desc">A vendor-neutral review of firewall management, policy hygiene, secure administration, telemetry, lifecycle, and recovery readiness.</p><ul class="list"><li>Management exposure, accounts, MFA, and trusted access</li><li>Policy review, object hygiene, and least privilege</li><li>Firmware, logging, backups, and recovery controls</li></ul><div class="sample vendor-guidance"><span class="guidance-label">Vendor guidance</span><div class="vendor-links"><a href="https://docs.fortinet.com/document/fortigate/7.6.0/best-practices/555436" target="_blank" rel="noopener noreferrer">Fortinet ↗</a><a href="https://docs.paloaltonetworks.com/best-practices/security-policy-best-practices/security-policy-best-practices" target="_blank" rel="noopener noreferrer">Palo Alto Networks ↗</a><a href="https://sc1.checkpoint.com/documents/Check_Point_Gateway_and_Management_Hardening/index.html" target="_blank" rel="noopener noreferrer">Check Point ↗</a></div></div><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="tools.html#firewall-review">Firewall Change Review →</a><a href="tools.html#cve-risk-lens">CVE Risk Lens →</a></div></div><div class="vendor-toolkit-shelf"><div class="vendor-toolkit-head"><span class="micro">Platform hardening editions</span><span class="toolkit-edition">2026 professional series</span></div><div class="vendor-toolkit-marquee"><div class="vendor-toolkit-track"><div class="vendor-toolkit-group"><a class="vendor-toolkit fortinet-toolkit" href="store.html#fortinet-hardening-toolkit"><span class="vendor-name">Fortinet</span><strong>FortiGate &amp; FortiManager Security Review &amp; Hardening</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit paloalto-toolkit" href="store.html#palo-alto-hardening-toolkit"><span class="vendor-name">Palo Alto Networks</span><strong>PAN-OS &amp; Panorama Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit checkpoint-toolkit" href="store.html#check-point-hardening-toolkit"><span class="vendor-name">Check Point</span><strong>Check Point Gateway &amp; Management Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a></div><div class="vendor-toolkit-group" aria-hidden="true"><a class="vendor-toolkit fortinet-toolkit" tabindex="-1" href="store.html#fortinet-hardening-toolkit"><span class="vendor-name">Fortinet</span><strong>FortiGate &amp; FortiManager Security Review &amp; Hardening</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit paloalto-toolkit" tabindex="-1" href="store.html#palo-alto-hardening-toolkit"><span class="vendor-name">Palo Alto Networks</span><strong>PAN-OS &amp; Panorama Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit checkpoint-toolkit" tabindex="-1" href="store.html#check-point-hardening-toolkit"><span class="vendor-name">Check Point</span><strong>Check Point Gateway &amp; Management Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a></div></div></div></div></article>
-          <article class="resource" id="network-architecture"><div class="resource-top"><span class="index">04 / SEGMENT</span><span class="kind">Architecture guidance</span></div><h3>Network architecture &amp; segmentation</h3><p class="desc">Design and review trust boundaries so critical services, users, management systems, and external connectivity are separated intentionally.</p><ul class="list"><li>Security zones, VLANs, VRFs, and trust boundaries</li><li>North-south and east-west traffic paths</li><li>Management, user, server, and third-party segmentation</li></ul><div class="sample"><a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener noreferrer">Review NIST Zero Trust Architecture ↗</a></div><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://www.cisa.gov/topics/cybersecurity-best-practices/executive-order-improving-nations-cybersecurity" target="_blank" rel="noopener noreferrer">CISA Zero Trust Model ↗</a></div></div></article>
-          <article class="resource" id="incident-diagnostics"><div class="resource-top"><span class="index">05 / DIAGNOSE</span><span class="kind">Diagnostic playbooks</span></div><h3>Troubleshooting &amp; incident diagnostics</h3><p class="desc">Repeatable investigations for outages and security-control failures, structured around symptoms, evidence, hypotheses, and verification.</p><ul class="list"><li>VPN, routing, SD-WAN, and connectivity failures</li><li>Missing logs, unreachable devices, and control-plane issues</li><li>Known-good baselines, packet evidence, and validation</li></ul><div class="sample">Sample action: capture the last known good state before changing anything.</div><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://www.rfc-editor.org/info/rfc9293" target="_blank" rel="noopener noreferrer">RFC 9293 / TCP ↗</a><a href="https://www.cisco.com/c/en/us/support/index.html" target="_blank" rel="noopener noreferrer">Cisco Support ↗</a><a href="tools.html#incident-evidence-triage">Incident Evidence Triage →</a></div></div></article>
-          <article class="resource" id="network-automation"><div class="resource-top"><span class="index">06 / AUTOMATE</span><span class="kind">Automation &amp; compliance</span></div><h3>Network automation &amp; compliance</h3><p class="desc">Use repeatable automation to standardize configuration, validate changes, collect evidence, and identify configuration drift.</p><ul class="list"><li>Inventory, reusable roles, and configuration backup</li><li>Pre-change and post-change validation</li><li>Compliance checks, reporting, and drift detection</li></ul><div class="sample"><a href="https://docs.ansible.com/projects/ansible/latest/network/getting_started/" target="_blank" rel="noopener noreferrer">Explore Ansible network automation ↗</a></div><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-128 ↗</a></div></div></article>
+          <article class="resource" id="network-assessment"><div class="resource-top"><span class="index">02 / ASSESS</span><span class="kind">Assessment framework</span></div><h3>Network security assessment</h3><p class="desc">Review the network from exposure and access through segmentation, management, logging, resilience, and operational ownership.</p><ul class="list"><li>Assets, exposed services, and management planes</li><li>Segmentation, privileged access, and trust boundaries</li><li>Logging, backups, resilience, and remediation priorities</li></ul><div class="sample">Sample action: trace one critical service from user to workload and document every trust boundary.</div><a class="resource-product-link" href="store.html#network-security-assessment-toolkit"><span class="product-link-label">View Network Security Assessment Toolkit</span><span aria-hidden="true">→</span></a><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20" target="_blank" rel="noopener noreferrer">NIST CSF 2.0 ↗</a><a href="https://www.cisecurity.org/controls/v8-1" target="_blank" rel="noopener noreferrer">CIS Controls v8.1 ↗</a><a href="https://www.enisa.europa.eu/publications/nis2-technical-implementation-guidance" target="_blank" rel="noopener noreferrer">ENISA NIS2 guidance ↗</a></div></div></article>
+          <article class="resource" id="firewall-hardening"><div class="resource-top"><span class="index">03 / HARDEN</span><span class="kind">Security checklist</span></div><h3>Firewall security &amp; hardening</h3><p class="desc">A vendor-neutral review of firewall management, policy hygiene, secure administration, telemetry, lifecycle, and recovery readiness.</p><ul class="list"><li>Management exposure, accounts, MFA, and trusted access</li><li>Policy review, object hygiene, and least privilege</li><li>Firmware, logging, backups, and recovery controls</li></ul><div class="sample vendor-guidance"><span class="guidance-label">Vendor guidance</span><div class="vendor-links"><a href="https://docs.fortinet.com/document/fortigate/7.6.0/best-practices/555436" target="_blank" rel="noopener noreferrer">Fortinet ↗</a><a href="https://docs.paloaltonetworks.com/best-practices/security-policy-best-practices/security-policy-best-practices" target="_blank" rel="noopener noreferrer">Palo Alto Networks ↗</a><a href="https://sc1.checkpoint.com/documents/Check_Point_Gateway_and_Management_Hardening/index.html" target="_blank" rel="noopener noreferrer">Check Point ↗</a></div></div><a class="resource-product-link" href="store.html#firewall-security-hardening-toolkit"><span class="product-link-label">View Firewall Security &amp; Hardening Toolkit</span><span aria-hidden="true">→</span></a><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="tools.html#firewall-review">Firewall Change Review →</a><a href="tools.html#cve-risk-lens">CVE Risk Lens →</a></div></div><div class="vendor-toolkit-shelf"><div class="vendor-toolkit-head"><span class="micro">Platform hardening editions</span><span class="toolkit-edition">2026 professional series</span></div><div class="vendor-toolkit-marquee"><div class="vendor-toolkit-track"><div class="vendor-toolkit-group"><a class="vendor-toolkit fortinet-toolkit" href="store.html#fortinet-hardening-toolkit"><span class="vendor-name">Fortinet</span><strong>FortiGate &amp; FortiManager Security Review &amp; Hardening</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit paloalto-toolkit" href="store.html#palo-alto-hardening-toolkit"><span class="vendor-name">Palo Alto Networks</span><strong>PAN-OS &amp; Panorama Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit checkpoint-toolkit" href="store.html#check-point-hardening-toolkit"><span class="vendor-name">Check Point</span><strong>Check Point Gateway &amp; Management Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a></div><div class="vendor-toolkit-group" aria-hidden="true"><a class="vendor-toolkit fortinet-toolkit" tabindex="-1" href="store.html#fortinet-hardening-toolkit"><span class="vendor-name">Fortinet</span><strong>FortiGate &amp; FortiManager Security Review &amp; Hardening</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit paloalto-toolkit" tabindex="-1" href="store.html#palo-alto-hardening-toolkit"><span class="vendor-name">Palo Alto Networks</span><strong>PAN-OS &amp; Panorama Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a><a class="vendor-toolkit checkpoint-toolkit" tabindex="-1" href="store.html#check-point-hardening-toolkit"><span class="vendor-name">Check Point</span><strong>Check Point Gateway &amp; Management Security Review</strong><span class="vendor-cta">Explore edition ↗</span></a></div></div></div></div></article>
+          <article class="resource" id="network-architecture"><div class="resource-top"><span class="index">04 / SEGMENT</span><span class="kind">Architecture guidance</span></div><h3>Network architecture &amp; segmentation</h3><p class="desc">Design and review trust boundaries so critical services, users, management systems, and external connectivity are separated intentionally.</p><ul class="list"><li>Security zones, VLANs, VRFs, and trust boundaries</li><li>North-south and east-west traffic paths</li><li>Management, user, server, and third-party segmentation</li></ul><div class="sample"><a href="https://csrc.nist.gov/pubs/sp/800/207/final" target="_blank" rel="noopener noreferrer">Review NIST Zero Trust Architecture ↗</a></div><a class="resource-product-link" href="store.html#network-architecture-segmentation-toolkit"><span class="product-link-label">View Network Architecture &amp; Segmentation Toolkit</span><span aria-hidden="true">→</span></a><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://www.cisa.gov/topics/cybersecurity-best-practices/executive-order-improving-nations-cybersecurity" target="_blank" rel="noopener noreferrer">CISA Zero Trust Model ↗</a></div></div></article>
+          <article class="resource" id="incident-diagnostics"><div class="resource-top"><span class="index">05 / DIAGNOSE</span><span class="kind">Diagnostic playbooks</span></div><h3>Troubleshooting &amp; incident diagnostics</h3><p class="desc">Repeatable investigations for outages and security-control failures, structured around symptoms, evidence, hypotheses, and verification.</p><ul class="list"><li>VPN, routing, SD-WAN, and connectivity failures</li><li>Missing logs, unreachable devices, and control-plane issues</li><li>Known-good baselines, packet evidence, and validation</li></ul><div class="sample">Sample action: capture the last known good state before changing anything.</div><a class="resource-product-link" href="store.html#troubleshooting-diagnostics-toolkit"><span class="product-link-label">View Troubleshooting &amp; Incident Diagnostics Toolkit</span><span aria-hidden="true">→</span></a><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://www.rfc-editor.org/info/rfc9293" target="_blank" rel="noopener noreferrer">RFC 9293 / TCP ↗</a><a href="https://www.cisco.com/c/en/us/support/index.html" target="_blank" rel="noopener noreferrer">Cisco Support ↗</a><a href="tools.html#incident-evidence-triage">Incident Evidence Triage →</a></div></div></article>
+          <article class="resource" id="network-automation"><div class="resource-top"><span class="index">06 / AUTOMATE</span><span class="kind">Automation &amp; compliance</span></div><h3>Network automation &amp; compliance</h3><p class="desc">Use repeatable automation to standardize configuration, validate changes, collect evidence, and identify configuration drift.</p><ul class="list"><li>Inventory, reusable roles, and configuration backup</li><li>Pre-change and post-change validation</li><li>Compliance checks, reporting, and drift detection</li></ul><div class="sample"><a href="https://docs.ansible.com/projects/ansible/latest/network/getting_started/" target="_blank" rel="noopener noreferrer">Explore Ansible network automation ↗</a></div><a class="resource-product-link" href="store.html#network-automation-compliance-toolkit"><span class="product-link-label">View Network Automation &amp; Compliance Toolkit</span><span aria-hidden="true">→</span></a><div class="resource-references"><span class="resource-ref-label">Related references</span><div class="resource-ref-links"><a href="https://csrc.nist.gov/pubs/sp/800/128/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-128 ↗</a></div></div></article>
           </div>
         <aside class="resource-spotlight" id="resource-spotlight" aria-labelledby="resource-spotlight-title"><div class="spotlight-copy"><span class="micro spotlight-label">Featured practical example</span><h3 id="resource-spotlight-title">A small change. An unexpected access path?</h3><p class="spotlight-description">See how expanding a subnet from /24 to /21 can affect firewall rule matches. Explore a synthetic before/after scenario, analyzed locally in your browser.</p></div><div class="spotlight-action"><span class="spotlight-diff" aria-hidden="true">/24 <span>→</span> /21</span><a class="spotlight-link" href="tools.html#firewall-review">Explore the firewall demo ↗</a><span class="spotlight-note">Synthetic scenario · No configuration upload</span></div></aside>
         <div class="trusted-references" id="trusted-references" aria-labelledby="trusted-references-title">
@@ -446,6 +447,7 @@
           trusted: {"eyebrow":"Curated technical references","title":"Trusted references.","intro":"Official standards, security-authority guidance and practical engineering tools selected for the workflows above.","headings":["Standards & frameworks","Government & security authorities","Engineering tools & vendor guidance"],"note":"External references are provided for technical guidance; their inclusion does not imply accreditation, certification or endorsement of weownit.net."},
           cards: {
             "incident-response": {
+              productLink: "View Incident Response Toolkit",
               referenceLinks: ["MITRE ATT&CK ↗","Incident Evidence Triage →"],
               kind: "Response framework",
               title: "Cybersecurity incident response",
@@ -457,10 +459,10 @@
               link: "Read NIST SP 800-61 Rev. 3 <span aria-hidden=\"true\">↗</span>",
               premiumLabel: "Professional Toolkit · 2026 Edition",
               premiumTitle: "Complete incident response pack",
-              premiumText: "Plan, playbooks, checklists, communication templates, and practical worksheets.",
-              premiumLink: "View toolkit <span aria-hidden=\"true\">↗</span>"
+              premiumText: "Plan, playbooks, checklists, communication templates, and practical worksheets."
             },
             "network-assessment": {
+              productLink: "View Network Security Assessment Toolkit",
               referenceLinks: ["NIST CSF 2.0 ↗","CIS Controls v8.1 ↗","ENISA NIS2 guidance ↗"],
               kind: "Assessment framework",
               title: "Network security assessment",
@@ -469,6 +471,7 @@
               sample: "Sample action: trace one critical service from user to workload and document every trust boundary."
             },
             "firewall-hardening": {
+              productLink: "View Firewall Security & Hardening Toolkit",
               referenceLinks: ["Firewall Change Review →","CVE Risk Lens →"],
               kind: "Security checklist",
               title: "Firewall security & hardening",
@@ -486,6 +489,7 @@
               checkpointCta: "Explore edition ↗"
             },
             "network-architecture": {
+              productLink: "View Network Architecture & Segmentation Toolkit",
               referenceLinks: ["CISA Zero Trust Model ↗"],
               kind: "Architecture guidance",
               title: "Network architecture & segmentation",
@@ -494,6 +498,7 @@
               sample: "Review NIST Zero Trust Architecture ↗"
             },
             "incident-diagnostics": {
+              productLink: "View Troubleshooting & Incident Diagnostics Toolkit",
               referenceLinks: ["RFC 9293 / TCP ↗","Cisco Support ↗","Incident Evidence Triage →"],
               kind: "Diagnostic playbooks",
               title: "Troubleshooting & incident diagnostics",
@@ -502,6 +507,7 @@
               sample: "Sample action: capture the last known good state before changing anything."
             },
             "network-automation": {
+              productLink: "View Network Automation & Compliance Toolkit",
               referenceLinks: ["NIST SP 800-128 ↗"],
               kind: "Automation & compliance",
               title: "Network automation & compliance",
@@ -546,6 +552,7 @@
           trusted: {"eyebrow":"Références techniques sélectionnées","title":"Références de confiance.","intro":"Normes officielles, recommandations des autorités et outils d’ingénierie utiles aux workflows présentés ci-dessus.","headings":["Normes et référentiels","Autorités et agences de cybersécurité","Outils d’ingénierie et guides fournisseurs"],"note":"Ces liens externes sont fournis à titre de référence technique ; ils ne constituent pas une accréditation, une certification ou une approbation de weownit.net."},
           cards: {
             "incident-response": {
+              productLink: "Voir le kit de réponse aux incidents",
               referenceLinks: ["MITRE ATT&CK ↗","Incident Evidence Triage →"],
               kind: "Cadre de réponse",
               title: "Réponse aux incidents de cybersécurité",
@@ -557,10 +564,10 @@
               link: "Lire NIST SP 800-61 Rev. 3 <span aria-hidden=\"true\">↗</span>",
               premiumLabel: "Toolkit professionnel · Édition 2026",
               premiumTitle: "Pack complet de réponse aux incidents",
-              premiumText: "Plan, playbooks, checklists, modèles de communication et feuilles de travail pratiques.",
-              premiumLink: "Voir le toolkit <span aria-hidden=\"true\">↗</span>"
+              premiumText: "Plan, playbooks, checklists, modèles de communication et feuilles de travail pratiques."
             },
             "network-assessment": {
+              productLink: "Voir le kit d’évaluation de la sécurité réseau",
               referenceLinks: ["NIST CSF 2.0 ↗","CIS Controls v8.1 ↗","Guide NIS2 de l’ENISA ↗"],
               kind: "Cadre d’évaluation",
               title: "Évaluation de la sécurité réseau",
@@ -569,6 +576,7 @@
               sample: "Action exemple : suivre un service critique de l’utilisateur à la charge de travail et documenter chaque frontière de confiance."
             },
             "firewall-hardening": {
+              productLink: "Voir le kit de sécurité et de durcissement des pare-feu",
               referenceLinks: ["Firewall Change Review →","CVE Risk Lens →"],
               kind: "Checklist de sécurité",
               title: "Sécurité & durcissement des firewalls",
@@ -586,6 +594,7 @@
               checkpointCta: "Explorer l’édition ↗"
             },
             "network-architecture": {
+              productLink: "Voir le kit d’architecture et de segmentation réseau",
               referenceLinks: ["Modèle Zero Trust de la CISA ↗"],
               kind: "Guide d’architecture",
               title: "Architecture réseau & segmentation",
@@ -594,6 +603,7 @@
               sample: "Consulter NIST Zero Trust Architecture ↗"
             },
             "incident-diagnostics": {
+              productLink: "Voir le kit de dépannage et de diagnostic des incidents",
               referenceLinks: ["RFC 9293 / TCP ↗","Support Cisco ↗","Incident Evidence Triage →"],
               kind: "Playbooks de diagnostic",
               title: "Dépannage & diagnostic d’incidents",
@@ -602,6 +612,7 @@
               sample: "Action exemple : capturer le dernier état connu comme fonctionnel avant toute modification."
             },
             "network-automation": {
+              productLink: "Voir le kit d’automatisation et de conformité réseau",
               referenceLinks: ["NIST SP 800-128 ↗"],
               kind: "Automatisation & conformité",
               title: "Automatisation réseau & conformité",
@@ -646,6 +657,7 @@
           trusted: {"eyebrow":"Referințe tehnice selectate","title":"Surse de încredere.","intro":"Standarde oficiale, recomandări ale autorităților și instrumente practice pentru domeniile de mai sus.","headings":["Standarde și framework-uri","Autorități și agenții de securitate","Instrumente tehnice și ghiduri de la vendori"],"note":"Referințele externe oferă îndrumare tehnică; includerea lor nu reprezintă acreditarea, certificarea sau aprobarea weownit.net de către aceste organizații."},
           cards: {
             "incident-response": {
+              productLink: "Vezi kitul de răspuns la incidente",
               referenceLinks: ["MITRE ATT&CK ↗","Incident Evidence Triage →"],
               kind: "Cadru de răspuns",
               title: "Răspuns la incidente de cybersecurity",
@@ -657,10 +669,10 @@
               link: "Citește NIST SP 800-61 Rev. 3 <span aria-hidden=\"true\">↗</span>",
               premiumLabel: "Toolkit profesional · Ediția 2026",
               premiumTitle: "Pachet complet de răspuns la incidente",
-              premiumText: "Plan, playbook-uri, checklist-uri, template-uri de comunicare și worksheet-uri practice.",
-              premiumLink: "Vezi toolkit-ul <span aria-hidden=\"true\">↗</span>"
+              premiumText: "Plan, playbook-uri, checklist-uri, template-uri de comunicare și worksheet-uri practice."
             },
             "network-assessment": {
+              productLink: "Vezi kitul de evaluare a securității rețelei",
               referenceLinks: ["NIST CSF 2.0 ↗","CIS Controls v8.1 ↗","Ghidul NIS2 ENISA ↗"],
               kind: "Cadru de evaluare",
               title: "Evaluarea securității rețelei",
@@ -669,6 +681,7 @@
               sample: "Acțiune exemplu: urmărește un serviciu critic de la utilizator la workload și documentează fiecare zonă de încredere."
             },
             "firewall-hardening": {
+              productLink: "Vezi kitul de securizare a firewallurilor",
               referenceLinks: ["Firewall Change Review →","CVE Risk Lens →"],
               kind: "Checklist de securitate",
               title: "Securitate & hardening pentru firewall",
@@ -686,6 +699,7 @@
               checkpointCta: "Explorează ediția ↗"
             },
             "network-architecture": {
+              productLink: "Vezi kitul de arhitectură și segmentare a rețelei",
               referenceLinks: ["Modelul Zero Trust CISA ↗"],
               kind: "Ghid de arhitectură",
               title: "Arhitectură de rețea & segmentare",
@@ -694,6 +708,7 @@
               sample: "Consultă NIST Zero Trust Architecture ↗"
             },
             "incident-diagnostics": {
+              productLink: "Vezi kitul de depanare și diagnosticare a incidentelor",
               referenceLinks: ["RFC 9293 / TCP ↗","Suport Cisco ↗","Incident Evidence Triage →"],
               kind: "Playbook-uri de diagnostic",
               title: "Troubleshooting & diagnosticarea incidentelor",
@@ -702,6 +717,7 @@
               sample: "Acțiune exemplu: capturează ultima stare cunoscută ca fiind bună înainte de orice modificare."
             },
             "network-automation": {
+              productLink: "Vezi kitul de automatizare și conformitate a rețelei",
               referenceLinks: ["NIST SP 800-128 ↗"],
               kind: "Automatizare & conformitate",
               title: "Automatizare de rețea & conformitate",
@@ -797,6 +813,8 @@
           const kind = root.querySelector(".kind");
           const title = root.querySelector("h3");
           const desc = root.querySelector(".desc");
+          const productLink = root.querySelector(".product-link-label");
+          if (productLink) productLink.textContent = card.productLink;
           if (kind) kind.textContent = card.kind;
           if (title) title.textContent = card.title;
           if (desc) desc.textContent = card.desc;
@@ -819,7 +837,6 @@
             setText("#incident-response .premium-label", card.premiumLabel);
             setText("#incident-response .premium-offer strong", card.premiumTitle);
             setText("#incident-response .premium-offer p", card.premiumText);
-            setHTML("#incident-response .premium-link", card.premiumLink);
           }
           if (id === "firewall-hardening") {
             setText("#firewall-hardening .guidance-label", card.guidanceLabel);
