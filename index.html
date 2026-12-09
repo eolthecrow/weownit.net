@@ -215,27 +215,58 @@
   <link rel="stylesheet" href="assets/site.css?v=24">
   <script src="assets/i18n.js?v=12"></script>
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@graph":[
-      {
-        "@type":"WebSite",
-        "@id":"https://weownit.net/#website",
-        "url":"https://weownit.net/",
-        "name":"weownit.net",
-        "inLanguage":["en","ro","fr"],
-        "author":{"@id":"https://weownit.net/#person"}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://weownit.net/#website",
+      "url": "https://weownit.net/",
+      "name": "weownit.net",
+      "inLanguage": [
+        "en",
+        "ro",
+        "fr"
+      ],
+      "author": {
+        "@id": "https://weownit.net/#person"
       },
-      {
-        "@type":"Person",
-        "@id":"https://weownit.net/#person",
-        "name":"Vladimir Arjoca",
-        "url":"https://weownit.net/about.html",
-        "sameAs":["https://www.linkedin.com/in/vladimir-arjoca-194397126"],
-        "knowsAbout":["Network security","Cybersecurity incident response","Firewall security","Network architecture and segmentation","Network automation","Fortinet","Palo Alto Networks","Check Point","Cisco"]
+      "publisher": {
+        "@id": "https://weownit.net/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://weownit.net/#person",
+      "name": "Vladimir Arjoca",
+      "url": "https://weownit.net/about.html",
+      "sameAs": [
+        "https://www.linkedin.com/in/vladimir-arjoca-194397126"
+      ],
+      "knowsAbout": [
+        "Network security",
+        "Cybersecurity incident response",
+        "Firewall security",
+        "Network architecture and segmentation",
+        "Network automation",
+        "Fortinet",
+        "Palo Alto Networks",
+        "Check Point",
+        "Cisco"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://weownit.net/#organization",
+      "name": "weownit.net",
+      "url": "https://weownit.net/",
+      "description": "Network security consulting, practical tools and digital toolkits for assessing exposure, hardening firewalls and designing secure networks.",
+      "founder": {
+        "@id": "https://weownit.net/#person"
+      }
+    }
+  ]
+}
   </script>
   <link rel="stylesheet" href="assets/newsletter.css?v=1">
   <link rel="stylesheet" href="assets/security-briefing.css?v=1">
