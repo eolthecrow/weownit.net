@@ -32,6 +32,11 @@ class PublishFailure(Exception):
         self.detail = detail
 
 
+class PublicationBaseChanged(PublishFailure):
+    def __init__(self):
+        super().__init__('ci_failed', 'Publication base changed; rebuild required')
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -173,7 +178,8 @@ class Publisher:
 
     def build_and_merge(self, document, file_sha, base_sha, articles, original_stories, deadline):
         self.update("building")
-        branch = "briefing/auto-" + self.job
+        attempt = getattr(self, "build_attempt", 0)
+        branch = "briefing/auto-" + self.job + (f"-retry-{attempt}" if attempt else "")
         document["articles"].extend(articles)
         payload = (json.dumps(document, indent=2, ensure_ascii=False) + "\n").encode()
         self.github("git/refs", {"ref": "refs/heads/" + branch, "sha": base_sha})
@@ -205,9 +211,12 @@ class Publisher:
             if (current_pr.get("merged") and current_pr["head"]["sha"] == head_sha
                     and READY_SHA.fullmatch(current_pr.get("merge_commit_sha") or "")):
                 return current_pr["merge_commit_sha"]
-            if current_pr["head"]["sha"] != head_sha or self.main_sha() != base_sha:
+            if current_pr["head"]["sha"] != head_sha:
                 self.close_unmerged_pr(number, head_sha)
-                raise PublishFailure("ci_failed", "Publication base or PR head changed")
+                raise PublishFailure("ci_failed", "Publication PR head changed")
+            if self.main_sha() != base_sha:
+                self.close_unmerged_pr(number, head_sha)
+                raise PublicationBaseChanged()
             fresh = {row["id"]: row for row in self.runner("check")["stories"]}
             if any(fresh.get(a["id"]) != original_stories[a["id"]] for a in articles):
                 self.close_unmerged_pr(number, head_sha)
@@ -288,16 +297,34 @@ class Publisher:
         deadline = time.monotonic() + 28 * 60
         try:
             now = datetime.now(ZoneInfo("Europe/Bucharest")).date()
-            base_sha = self.main_sha()
-            canonical, file_sha = self.document(base_sha)
-            existing = {article["id"]: article for article in canonical["articles"] if article["status"] == "published"}
-            reconciled = [existing[story_id] for story_id in rows.keys() & existing.keys()]
-            new = self.stage([row for story_id, row in rows.items() if story_id not in existing],
-                             canonical["articles"], self.open_publication_records(), now)
-            if not (new or reconciled):
-                self.update("blocked")
-                return
-            sha = self.build_and_merge(canonical, file_sha, base_sha, new, rows, deadline) if new else base_sha
+            # Rebuild against a fresh main snapshot after concurrent website changes.
+            # Do not reuse stale generated files or merge a changed PR head.
+            for attempt in range(3):
+                self.build_attempt = attempt
+                if attempt:
+                    fresh = {row["id"]: row for row in self.runner("check")["stories"]}
+                    for story_id, original in list(rows.items()):
+                        if fresh.get(story_id) != original:
+                            self.results[story_id] = "approval_changed"
+                            del rows[story_id]
+                base_sha = self.main_sha()
+                canonical, file_sha = self.document(base_sha)
+                existing = {article["id"]: article for article in canonical["articles"] if article["status"] == "published"}
+                reconciled = [existing[story_id] for story_id in rows.keys() & existing.keys()]
+                for story_id in rows:
+                    self.results.pop(story_id, None)
+                new = self.stage([row for story_id, row in rows.items() if story_id not in existing],
+                                 canonical["articles"], self.open_publication_records(), now)
+                if not (new or reconciled):
+                    self.update("blocked")
+                    return
+                try:
+                    sha = self.build_and_merge(canonical, file_sha, base_sha, new, rows, deadline) if new else base_sha
+                    break
+                except PublicationBaseChanged:
+                    if attempt == 2 or time.monotonic() >= deadline:
+                        raise PublishFailure("ci_failed", "Publication base kept changing; retry budget exhausted")
+                    print(f"Publication base changed; rebuilding from current main (attempt {attempt + 2}/3)", file=sys.stderr)
             self.update("deploying")
             self.required_jobs(None, sha, "dynamic", ("build", "deploy"), "deploy_failed", deadline, "main")
             deployed, _ = self.document(sha)
