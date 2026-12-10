@@ -131,11 +131,17 @@ def source_contains(text, quote):
 
 
 def date_supported(value, quote):
-    if value.isoformat() in quote:
+    # Compare complete date tokens, including unpadded day-first dates used
+    # by government and vendor advisories. Never match 9 within 19 or 29.
+    text = normalize(quote.replace(",", " ")).casefold()
+    dates = {value.isoformat()}
+    for month in (value.strftime("%B"), value.strftime("%b")):
+        for day in (str(value.day), f"{value.day:02d}"):
+            dates.add(f"{month} {day} {value.year}")
+            dates.add(f"{day} {month} {value.year}")
+    if any(re.search(r"(?<!\w)" + re.escape(candidate.casefold()) + r"(?!\w)", text)
+           for candidate in dates):
         return True
-    for template in ("%B %d %Y", "%b %d %Y", "%d %B %Y", "%d %b %Y"):
-        if value.strftime(template).replace(" 0", " ").casefold() in quote.replace(",", "").replace(" 0", " ").casefold():
-            return True
     try:
         return parsedate_to_datetime(quote).date() == value
     except (TypeError, ValueError):
