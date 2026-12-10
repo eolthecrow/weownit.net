@@ -29,3 +29,16 @@ test('homepage selector moves between mobile controls and desktop topline withou
  const f=fixture({home:true});f.api.installLanguageNavigation();assert.equal(f.selector.parent,f.homeActions);assert.equal(f.media[0].query,'(max-width:780px)');
  f.media[0].matches=false;f.media[0].change();assert.equal(f.selector.parent,f.homeTools);assert.equal(f.media[1].query,'(max-width:780px)');
 });
+
+test('primary pages and generated briefing articles include a static Home link',()=>{
+ const root=path.join(__dirname,'..');
+ const files=['store.html','contact.html','tools.html','briefing.html',...fs.readdirSync(path.join(root,'briefing')).filter(name=>name.endsWith('.html')).map(name=>'briefing/'+name)];
+ for(const name of files){
+  const html=fs.readFileSync(path.join(root,name),'utf8');
+  const nav=html.match(/<nav class="global-nav-links"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(nav,name);
+  assert.match(nav,/<a href="(?:\.\.\/)?index\.html#top" data-nav-label="home">Home<\/a>/,name);
+  for(const key of ['services','resources','briefing','contact'])assert.ok(nav.includes('data-nav-label="'+key+'"'),name+': '+key);
+ }
+ for(const [lang,label] of [['en','Home'],['ro','Acasă'],['fr','Accueil']])assert.ok(code.includes(lang+': {home:"'+label+'"'),lang);
+});
