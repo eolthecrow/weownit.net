@@ -130,10 +130,16 @@ class Publisher:
                     self.results[story_id] = "source_unverified"
             except PreparationMissing:
                 self.results[story_id] = "preparation_missing"
-            except SourceUnavailable:
+                print(f"Source review {story_id!r}: preparation missing", file=sys.stderr)
+            except SourceUnavailable as exc:
                 self.results[story_id] = "source_unavailable"
-            except (SourceUnverified, HTTPError, URLError, TimeoutError, ValueError):
+                print(f"Source review {story_id!r}: {exc}", file=sys.stderr)
+            except SourceUnverified as exc:
                 self.results[story_id] = "source_unverified"
+                print(f"Source review {story_id!r}: {exc}", file=sys.stderr)
+            except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+                self.results[story_id] = "source_unverified"
+                print(f"Source review {story_id!r}: {type(exc).__name__}", file=sys.stderr)
         return ready
 
     def required_jobs(self, workflow, sha, event, names, reason, deadline, branch=None):
