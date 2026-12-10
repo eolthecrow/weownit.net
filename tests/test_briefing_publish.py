@@ -65,7 +65,7 @@ class PublishTests(unittest.TestCase):
     def test_single_digit_day_first_source_dates(self):
         day = date(2026, 12, 9)
         for quote in ("9 December 2026", "09 December 2026", "9 Dec 2026",
-                      "December 9, 2026", "2026-12-09"):
+                      "December 9, 2026", "2026-12-09", "2026-12-09T08:30:00Z"):
             with self.subTest(quote=quote):
                 row = {**STORY, "preparation": {**EVIDENCE, "date": day.isoformat(), "date_quote": quote}}
                 self.assertEqual(prepare_article(row, day, lambda url: (url, quote + " " + CLAIM))["date"], day.isoformat())
