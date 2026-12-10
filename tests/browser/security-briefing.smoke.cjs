@@ -33,6 +33,31 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
     await geometry(page);
     await context.close();
   }
+  // Match primary navigation typography to Contact on phone and desktop.
+  for(const width of [390,1440])for(const lang of ['en','ro','fr']){
+    const context=await browser.newContext({viewport:{width,height:900}});
+    await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+    const page=await context.newPage();
+    let reference;
+    for(const file of ['contact.html','store.html','briefing.html','index.html']){
+      await page.goto(base+'/'+file+'?lang='+lang);
+      const selector=file==='index.html'?'#rd-links a[data-rd-text="home"]':'[data-global-nav] a[data-nav-label="home"]';
+      const home=page.locator(selector);
+      const toggle=page.locator(file==='index.html'?'#rd-menu':'[data-nav-toggle]');
+      if(await toggle.isVisible())await toggle.click();
+      await home.waitFor({state:'visible'});
+      const expected={en:'Home',ro:'Acasă',fr:'Accueil'}[lang];
+      await page.waitForFunction(({selector,expected})=>document.querySelector(selector)?.textContent===expected,{selector,expected});
+      const style=await home.evaluate(a=>{const s=getComputedStyle(a);return [s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight];});
+      if(!reference)reference=style;else assert.deepEqual(style,reference,file+' '+width+' '+lang);
+      if(file!=='index.html'){
+        const href=await home.evaluate(a=>new URL(a.href).href);
+        assert.equal(href,base+'/index.html?lang='+lang+'#top');
+      }
+      await geometry(page);
+    }
+    await context.close();
+  }
   for(const width of [360,390,430,1440])for(const lang of ['en','ro','fr']){
    const context=await browser.newContext({viewport:{width,height:900}});await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(15000);

@@ -373,3 +373,14 @@ header .global-nav-shell{
 
 /* Approved compact scale for wide screens. */
 @media (min-width:1024px){body{zoom:.9}}
+
+/* Primary navigation typography follows Contact on every layout. */
+.global-nav-links a,.rd-root .rd-links a{
+  font-family:var(--font);
+  font-size:.82rem;
+  font-weight:650;
+  line-height:1.55;
+}
+@media(max-width:700px){
+  .global-nav-links a,.rd-root .rd-links a{font-size:.75rem}
+}

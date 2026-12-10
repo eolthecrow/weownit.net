@@ -54,9 +54,9 @@
     fr: {privacy:"Confidentialité", skip:"Aller au contenu", language:"Langue", back:"← Contact"}
   };
   const navigation = {
-    en: {services:"Services", tools:"Tools", briefing:"Briefing", resources:"Products", store:"Products", about:"About", contact:"Contact", menu:"Menu", primary:"Primary navigation"},
-    ro: {services:"Servicii", tools:"Instrumente", briefing:"Briefing", resources:"Produse", store:"Produse", about:"Despre", contact:"Contact", menu:"Meniu", primary:"Navigație principală"},
-    fr: {services:"Services", tools:"Outils", briefing:"Briefing", resources:"Produits", store:"Produits", about:"À propos", contact:"Contact", menu:"Menu", primary:"Navigation principale"}
+    en: {home:"Home", services:"Services", tools:"Tools", briefing:"Briefing", resources:"Products", store:"Products", about:"About", contact:"Contact", menu:"Menu", primary:"Primary navigation"},
+    ro: {home:"Acasă", services:"Servicii", tools:"Instrumente", briefing:"Briefing", resources:"Produse", store:"Produse", about:"Despre", contact:"Contact", menu:"Meniu", primary:"Navigație principală"},
+    fr: {home:"Accueil", services:"Services", tools:"Outils", briefing:"Briefing", resources:"Produits", store:"Produits", about:"À propos", contact:"Contact", menu:"Menu", primary:"Navigation principale"}
   };
   function getInitialLanguage() {
     const explicit = normalizeLanguage(new URL(location.href).searchParams.get("lang"));
