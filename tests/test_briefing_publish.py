@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from briefing_publish import Publisher, PublishFailure
+from briefing_publish import Publisher, PublishFailure, PublicationBaseChanged
 from briefing_publish_content import (PreparationMissing, SourceUnverified, SourceUnavailable,
                                       prepare_article, primary_source, extract_source_text)
 
@@ -283,6 +283,46 @@ class PublishTests(unittest.TestCase):
             {"id": row["id"], "slug": row["slug"]} for row in released
         ])
         self.assertEqual(publisher.results, {blocked["id"]: "preparation_missing", duplicate["id"]: "duplicate"})
+
+    def test_concurrent_main_update_rebuilds_and_revalidates_approved_story(self):
+        publisher = self.make_publisher()
+        prepared = article()
+        publisher.runner = Mock(return_value={"ids": [STORY["id"]], "stories": [STORY]})
+        publisher.update = Mock()
+        publisher.main_sha = Mock(side_effect=["a" * 40, "b" * 40])
+        publisher.document = Mock(side_effect=[
+            ({"articles": []}, "d" * 40), ({"articles": []}, "e" * 40),
+            ({"articles": [prepared]}, "f" * 40),
+        ])
+        publisher.stage = Mock(return_value=[prepared])
+        publisher.open_publication_records = Mock(return_value=[])
+        publisher.build_and_merge = Mock(side_effect=[PublicationBaseChanged(), "c" * 40])
+        publisher.required_jobs = Mock()
+        publisher.verify_public = Mock()
+        publisher.execute()
+        self.assertEqual(publisher.stage.call_count, 2)
+        self.assertEqual(publisher.build_and_merge.call_count, 2)
+        self.assertEqual(publisher.build_and_merge.call_args_list[1].args[2], "b" * 40)
+        self.assertEqual(publisher.build_attempt, 1)
+        publisher.runner.assert_any_call("check")
+        publisher.verify_public.assert_called_once_with([prepared], [prepared])
+        self.assertEqual(publisher.update.call_args.args[0], "completed")
+
+    def test_concurrent_main_retry_never_publishes_revoked_approval(self):
+        publisher = self.make_publisher()
+        publisher.runner = Mock(side_effect=[
+            {"ids": [STORY["id"]], "stories": [STORY]}, {"stories": []}
+        ])
+        publisher.update = Mock()
+        publisher.main_sha = Mock(return_value="a" * 40)
+        publisher.document = Mock(return_value=({"articles": []}, "d" * 40))
+        publisher.stage = Mock(side_effect=[[article()], []])
+        publisher.open_publication_records = Mock(return_value=[])
+        publisher.build_and_merge = Mock(side_effect=PublicationBaseChanged())
+        publisher.execute()
+        self.assertEqual(publisher.build_and_merge.call_count, 1)
+        self.assertEqual(publisher.results[STORY["id"]], "approval_changed")
+        publisher.update.assert_called_with("blocked")
 
     def test_failure_after_merge_keeps_article_unpublished_in_dashboard(self):
         publisher = self.make_publisher()
