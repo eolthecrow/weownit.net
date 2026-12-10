@@ -7,6 +7,7 @@ import ipaddress
 import json
 import re
 import socket
+import unicodedata
 from urllib.parse import urljoin, urlsplit
 
 CVE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
@@ -97,6 +98,19 @@ def normalize(value):
     return " ".join(value.split())
 
 
+def evidence_text(value):
+    # Preserve words and numbers; tolerate typography and HTML text-node spacing.
+    value = unicodedata.normalize("NFC", value).translate(str.maketrans({
+        "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+        "\u00ad": "", "\u200b": "", "\ufeff": "",
+    }))
+    return re.sub(r"\s+([,.;:!?])", r"\1", normalize(value))
+
+
+def source_contains(text, quote):
+    return evidence_text(quote) in evidence_text(text)
+
+
 def date_supported(value, quote):
     if value.isoformat() in quote:
         return True
@@ -134,14 +148,14 @@ def prepare_article(story, today, fetch_source=primary_source):
             raise SourceUnverified("Source date is in the future")
         if len(date_quote) < 6 or not date_supported(source_date, date_quote):
             raise SourceUnverified("Reviewed date quotation does not support source date")
-        if date_quote not in text:
+        if not source_contains(text, date_quote):
             raise SourceUnverified("Reviewed date quotation absent from fetched text")
         if not isinstance(quotes, list) or not 1 <= len(quotes) <= 16:
             raise SourceUnverified("Invalid supporting quotation count")
         for index, quote in enumerate(quotes, 1):
             if not isinstance(quote, str) or len(normalize(quote)) < 12:
                 raise SourceUnverified(f"Supporting quotation {index} is invalid")
-            if normalize(quote) not in text:
+            if not source_contains(text, quote):
                 raise SourceUnverified(f"Supporting quotation {index} absent from fetched text")
         missing_cves = [cve for cve in cves if cve not in text.upper()]
         if missing_cves:
