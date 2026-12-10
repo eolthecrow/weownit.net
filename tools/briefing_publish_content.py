@@ -7,6 +7,8 @@ import ipaddress
 import json
 import re
 import socket
+import time
+import unicodedata
 from urllib.parse import urljoin, urlsplit
 
 CVE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
@@ -14,7 +16,9 @@ MAX_SOURCE_BYTES = 1_000_000
 
 
 class SourceUnavailable(Exception):
-    pass
+    def __init__(self, message, transient=False):
+        super().__init__(message)
+        self.transient = transient
 
 
 class SourceUnverified(Exception):
@@ -56,10 +60,10 @@ def public_socket(address, timeout, source_address=None):
             return socket.create_connection((value, port), timeout, source_address)
         except OSError:
             continue
-    raise SourceUnavailable("Primary source unreachable")
+    raise SourceUnavailable("Primary source unreachable", transient=True)
 
 
-def primary_source(url):
+def _primary_source_once(url):
     try:
         initial = urlsplit(url)
         for _ in range(4):
@@ -78,7 +82,10 @@ def primary_source(url):
                 if response.status in (301, 302, 303, 307, 308) and response.getheader("Location"):
                     url = urljoin(url, response.getheader("Location"))
                     continue
-                if response.status != 200 or response.headers.get_content_type() not in ("text/html", "text/plain"):
+                if response.status != 200:
+                    raise SourceUnavailable(f"Primary source HTTP {response.status}",
+                                            transient=response.status in (408, 429, 500, 502, 503, 504))
+                if response.headers.get_content_type() not in ("text/html", "text/plain"):
                     raise SourceUnavailable("Primary source did not return reviewable text")
                 content = response.read(MAX_SOURCE_BYTES + 1)
                 if len(content) > MAX_SOURCE_BYTES:
@@ -88,13 +95,39 @@ def primary_source(url):
                 return url, normalize(" ".join(parser.parts))[:65_000]
             finally:
                 client.close()
+    except (TimeoutError, ConnectionError, socket.gaierror) as exc:
+        raise SourceUnavailable("Transient source connection failure", transient=True) from exc
     except (OSError, ValueError, LookupError, http.client.HTTPException) as exc:
         raise SourceUnavailable("Could not retrieve primary source") from exc
     raise SourceUnavailable("Too many source redirects")
 
 
+def primary_source(url):
+    # Retry bounded transient transport failures; preserve source and SSRF checks.
+    for attempt in range(2):
+        try:
+            return _primary_source_once(url)
+        except SourceUnavailable as exc:
+            if not exc.transient or attempt == 1:
+                raise
+            time.sleep(2)
+
+
 def normalize(value):
     return " ".join(value.split())
+
+
+def evidence_text(value):
+    # Preserve words and numbers; tolerate typography and HTML text-node spacing.
+    value = unicodedata.normalize("NFC", value).translate(str.maketrans({
+        "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+        "\u00ad": "", "\u200b": "", "\ufeff": "",
+    }))
+    return re.sub(r"\s+([,.;:!?])", r"\1", normalize(value))
+
+
+def source_contains(text, quote):
+    return evidence_text(quote) in evidence_text(text)
 
 
 def date_supported(value, quote):
@@ -128,16 +161,29 @@ def prepare_article(story, today, fetch_source=primary_source):
         approved_text = " ".join(story["en"] + story["ro"] + official +
                                  [story["guidance"][lang]["weownit"] for lang in ("en", "ro")])
         cves = sorted({match.upper() for match in CVE.findall(approved_text)})
-        if (review["verified"] is not True or source_date > today or len(date_quote) < 6
-                or date_quote not in text or not date_supported(source_date, date_quote)
-                or not isinstance(quotes, list) or not 1 <= len(quotes) <= 16
-                or any(len(normalize(q)) < 12 or normalize(q) not in text for q in quotes)
-                or any(cve not in text.upper() for cve in cves)
-                or not isinstance(french, list) or len(french) != 5
+        if review["verified"] is not True:
+            raise SourceUnverified("Review is not verified")
+        if source_date > today:
+            raise SourceUnverified("Source date is in the future")
+        if len(date_quote) < 6 or not date_supported(source_date, date_quote):
+            raise SourceUnverified("Reviewed date quotation does not support source date")
+        if not source_contains(text, date_quote):
+            raise SourceUnverified("Reviewed date quotation absent from fetched text")
+        if not isinstance(quotes, list) or not 1 <= len(quotes) <= 16:
+            raise SourceUnverified("Invalid supporting quotation count")
+        for index, quote in enumerate(quotes, 1):
+            if not isinstance(quote, str) or len(normalize(quote)) < 12:
+                raise SourceUnverified(f"Supporting quotation {index} is invalid")
+            if not source_contains(text, quote):
+                raise SourceUnverified(f"Supporting quotation {index} absent from fetched text")
+        missing_cves = [cve for cve in cves if cve not in text.upper()]
+        if missing_cves:
+            raise SourceUnverified("CVE absent from fetched text: " + ", ".join(missing_cves))
+        if (not isinstance(french, list) or len(french) != 5
                 or not all(isinstance(field, str) and field.strip() for field in french)
                 or not all(fr_guidance[k].strip() for k in ("official", "weownit"))
                 or not set(CVE.findall(json.dumps([french, fr_guidance]).upper())).issubset(cves)):
-            raise SourceUnverified("Unsupported date, claim, CVE or translation")
+            raise SourceUnverified("Invalid French translation or guidance")
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SourceUnverified("Invalid source evidence") from exc
 

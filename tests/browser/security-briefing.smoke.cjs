@@ -66,9 +66,9 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    assert.equal(await page.locator('#rd-root .rd-path').count(),3);
    assert.equal(await page.locator('#rd-root .rd-demo').isVisible(),true);
    const menuLabels = {
-     en: ['Home','Services','Tools','Products','Briefing','Contact'],
-     ro: ['Acasă','Servicii','Instrumente','Produse','Briefing','Contact'],
-     fr: ['Accueil','Services','Outils','Produits','Briefing','Contact']
+     en: ['Home','Services','Products','Briefing','Contact'],
+     ro: ['Acasă','Servicii','Produse','Briefing','Contact'],
+     fr: ['Accueil','Services','Produits','Briefing','Contact']
    };
    assert.deepEqual(await page.locator('#rd-links a').allTextContents(), menuLabels[lang]);
    if(width<=430){
@@ -175,8 +175,11 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
          cardTop:rect('.rd-offers').top,cardBottom:rect('.rd-offers').bottom,briefingTop:rect('.rd-briefing').top};
      });
      assert.ok(bounds.headlineOffset<2,'The desktop accent must fit on one line');
-     assert.ok(Math.abs(bounds.heroBottom-428)<14 && Math.abs(bounds.cardTop-448)<14 &&
-       Math.abs(bounds.cardBottom-908)<24 && Math.abs(bounds.briefingTop-932)<24,JSON.stringify(bounds));
+     // The approved desktop layout uses body zoom .9.
+      assert.equal(await page.evaluate(()=>Number(getComputedStyle(document.body).zoom)),0.9);
+      assert.ok(Math.abs(bounds.heroBottom-428*0.9)<14 && Math.abs(bounds.cardTop-448*0.9)<14 &&
+        Math.abs(bounds.cardBottom-908*0.9)<24 && Math.abs(bounds.briefingTop-932*0.9)<24,JSON.stringify(bounds));
+      assert.ok(bounds.cardTop>=bounds.heroBottom && bounds.briefingTop>=bounds.cardBottom,JSON.stringify(bounds));
      if(process.env.HOME_HERO_SCREENSHOT_DIR){
        await fs.mkdir(process.env.HOME_HERO_SCREENSHOT_DIR,{recursive:true});
        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
