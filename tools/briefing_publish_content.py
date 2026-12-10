@@ -128,16 +128,29 @@ def prepare_article(story, today, fetch_source=primary_source):
         approved_text = " ".join(story["en"] + story["ro"] + official +
                                  [story["guidance"][lang]["weownit"] for lang in ("en", "ro")])
         cves = sorted({match.upper() for match in CVE.findall(approved_text)})
-        if (review["verified"] is not True or source_date > today or len(date_quote) < 6
-                or date_quote not in text or not date_supported(source_date, date_quote)
-                or not isinstance(quotes, list) or not 1 <= len(quotes) <= 16
-                or any(len(normalize(q)) < 12 or normalize(q) not in text for q in quotes)
-                or any(cve not in text.upper() for cve in cves)
-                or not isinstance(french, list) or len(french) != 5
+        if review["verified"] is not True:
+            raise SourceUnverified("Review is not verified")
+        if source_date > today:
+            raise SourceUnverified("Source date is in the future")
+        if len(date_quote) < 6 or not date_supported(source_date, date_quote):
+            raise SourceUnverified("Reviewed date quotation does not support source date")
+        if date_quote not in text:
+            raise SourceUnverified("Reviewed date quotation absent from fetched text")
+        if not isinstance(quotes, list) or not 1 <= len(quotes) <= 16:
+            raise SourceUnverified("Invalid supporting quotation count")
+        for index, quote in enumerate(quotes, 1):
+            if not isinstance(quote, str) or len(normalize(quote)) < 12:
+                raise SourceUnverified(f"Supporting quotation {index} is invalid")
+            if normalize(quote) not in text:
+                raise SourceUnverified(f"Supporting quotation {index} absent from fetched text")
+        missing_cves = [cve for cve in cves if cve not in text.upper()]
+        if missing_cves:
+            raise SourceUnverified("CVE absent from fetched text: " + ", ".join(missing_cves))
+        if (not isinstance(french, list) or len(french) != 5
                 or not all(isinstance(field, str) and field.strip() for field in french)
                 or not all(fr_guidance[k].strip() for k in ("official", "weownit"))
                 or not set(CVE.findall(json.dumps([french, fr_guidance]).upper())).issubset(cves)):
-            raise SourceUnverified("Unsupported date, claim, CVE or translation")
+            raise SourceUnverified("Invalid French translation or guidance")
     except (KeyError, TypeError, ValueError, AttributeError) as exc:
         raise SourceUnverified("Invalid source evidence") from exc
 
