@@ -134,7 +134,10 @@ def date_supported(value, quote):
     # Compare complete date tokens, including unpadded day-first dates used
     # by government and vendor advisories. Never match 9 within 19 or 29.
     text = normalize(quote.replace(",", " ")).casefold()
-    dates = {value.isoformat()}
+    # Metadata often uses an ISO date followed by a timestamp.
+    if re.search(r"(?<!\w)" + re.escape(value.isoformat()) + r"(?:(?!\w)|(?=t\d{2}:))", text):
+        return True
+    dates = set()
     for month in (value.strftime("%B"), value.strftime("%b")):
         for day in (str(value.day), f"{value.day:02d}"):
             dates.add(f"{month} {day} {value.year}")
