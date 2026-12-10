@@ -48,7 +48,9 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
       await home.waitFor({state:'visible'});
       const expected={en:'Home',ro:'Acasă',fr:'Accueil'}[lang];
       await page.waitForFunction(({selector,expected})=>document.querySelector(selector)?.textContent===expected,{selector,expected});
-      const style=await home.evaluate(a=>{const s=getComputedStyle(a);return [s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight];});
+      const style=await home.evaluate(a=>{const s=getComputedStyle(a);return [s.fontFamily,s.fontSize,s.fontWeight,s.lineHeight,s.letterSpacing,s.fontStyle];});
+      const visibleLabels=await page.locator('[data-global-nav] a:visible').allTextContents();
+      assert.deepEqual(visibleLabels,{en:['Home','Services','Products','Briefing','Contact'],ro:['Acasă','Servicii','Produse','Briefing','Contact'],fr:['Accueil','Services','Produits','Briefing','Contact']}[lang],file+' '+lang);
       if(!reference)reference=style;else assert.deepEqual(style,reference,file+' '+width+' '+lang);
       if(file!=='index.html'){
         const href=await home.evaluate(a=>new URL(a.href).href);

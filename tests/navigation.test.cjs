@@ -32,7 +32,7 @@ test('homepage selector moves between mobile controls and desktop topline withou
 
 test('primary pages and generated briefing articles include a static Home link',()=>{
  const root=path.join(__dirname,'..');
- const files=['store.html','contact.html','tools.html','briefing.html',...fs.readdirSync(path.join(root,'briefing')).filter(name=>name.endsWith('.html')).map(name=>'briefing/'+name)];
+ const files=['store.html','contact.html','tools.html','briefing.html','about.html','privacy.html','schedule.html','tools-existing.html',...fs.readdirSync(path.join(root,'briefing')).filter(name=>name.endsWith('.html')).map(name=>'briefing/'+name)];
  for(const name of files){
   const html=fs.readFileSync(path.join(root,name),'utf8');
   const nav=html.match(/<nav class="global-nav-links"[\s\S]*?<\/nav>/)?.[0];
