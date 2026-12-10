@@ -62,6 +62,18 @@ class PublishTests(unittest.TestCase):
                                    ("Ransomware", 3), ("Hacking", 4), ("Incident", 4)):
             self.assertEqual(article({**STORY, "cat": category})["cat"], expected)
 
+    def test_single_digit_day_first_source_dates(self):
+        day = date(2026, 12, 9)
+        for quote in ("9 December 2026", "09 December 2026", "9 Dec 2026",
+                      "December 9, 2026", "2026-12-09"):
+            with self.subTest(quote=quote):
+                row = {**STORY, "preparation": {**EVIDENCE, "date": day.isoformat(), "date_quote": quote}}
+                self.assertEqual(prepare_article(row, day, lambda url: (url, quote + " " + CLAIM))["date"], day.isoformat())
+        for quote in ("19 December 2026", "29 December 2026", "9 December 2025"):
+            row = {**STORY, "preparation": {**EVIDENCE, "date": day.isoformat(), "date_quote": quote}}
+            with self.subTest(quote=quote), self.assertRaisesRegex(SourceUnverified, "does not support"):
+                prepare_article(row, day, lambda url: (url, quote + " " + CLAIM))
+
     def test_source_typography_tolerated_but_missing_quote_reported(self):
         quote = "Vendor’s update is available, install immediately."
         row = {**STORY, "preparation": {**EVIDENCE, "claim_quotes": [quote]}}
