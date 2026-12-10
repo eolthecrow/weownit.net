@@ -2602,6 +2602,77 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Valider les actifs IIS exposés, confirmer les preuves de mise à jour et corréler les journaux WAF, endpoint et réseau."
       }
+    },
+    {
+      "id": "20261210-microsoft-exchange-apim-active-exploitation",
+      "slug": "20261210-microsoft-exchange-apim-active-exploitation",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-09",
+      "reviewedAt": "2026-12-10",
+      "publishedAt": "2026-12-10",
+      "archive": false,
+      "cves": [
+        "CVE-2026-139934",
+        "CVE-2026-145693"
+      ],
+      "sources": [
+        [
+          "www.csa.gov.sg",
+          "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-178/"
+        ]
+      ],
+      "en": {
+        "title": "Microsoft emergency briefing: Exchange OWA and Azure API Management under attack",
+        "desc": "CVE-2026-145693 (9.3) can compromise webmail sessions; CVE-2026-139934 (9.8) can permit unauthorized API administration and access to secrets. Both are reported exploited.",
+        "status": "Source verified",
+        "tech": "Inventory Exchange SE and Azure APIM Classic Developer, Basic, Standard and Premium. Microsoft advises treating unsupported Exchange 2016/2019 as permanently vulnerable; Exchange Online is unaffected by this OWA flaw.",
+        "step": "CSA recommends immediate mitigation, rotation of potentially exposed credentials and installation of relevant updates when available; follow the linked Microsoft advisories.",
+        "facts": "CSA recommends immediate mitigation, rotation of potentially exposed credentials and installation of relevant updates when available; follow the linked Microsoft advisories.",
+        "context": "CVE-2026-145693 (9.3) can compromise webmail sessions; CVE-2026-139934 (9.8) can permit unauthorized API administration and access to secrets. Both are reported exploited.",
+        "checks": [
+          "Inventory Exchange SE and Azure APIM Classic Developer, Basic, Standard and Premium. Microsoft advises treating unsupported Exchange 2016/2019 as permanently vulnerable; Exchange Online is unaffected by this OWA flaw.",
+          "Apply Exchange emergency mitigation now; Azure platform remediation is already deployed, but potentially exposed credentials must be rotated. Apply the permanent Exchange update when available.",
+          "Verify mitigation across servers, review mailbox and Azure audit activity, and validate credential revocation at issuing systems."
+        ],
+        "take": "Verify mitigation across servers, review mailbox and Azure audit activity, and validate credential revocation at issuing systems.",
+        "help": "Independent weownit.net guidance",
+        "support": "Prioritize internet-facing OWA, verify actual mitigation, inspect mailbox and Azure logs, and document revocation of old credentials."
+      },
+      "ro": {
+        "title": "Alertă Microsoft: Exchange OWA și Azure API Management sub atac",
+        "desc": "CVE-2026-145693 (9,3) poate compromite sesiuni webmail; CVE-2026-139934 (9,8) poate permite administrarea neautorizată a API-urilor și accesul la secrete. Ambele sunt raportate ca exploatate.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază Exchange SE și Azure APIM Classic Developer, Basic, Standard și Premium. Microsoft consideră Exchange 2016/2019 nesuportate permanent vulnerabile; Exchange Online nu este afectat de această vulnerabilitate OWA.",
+        "step": "CSA recomandă măsuri imediate, rotația credențialelor posibil expuse și instalarea actualizărilor disponibile; consultă advisory-urile Microsoft.",
+        "facts": "CSA recomandă măsuri imediate, rotația credențialelor posibil expuse și instalarea actualizărilor disponibile; consultă advisory-urile Microsoft.",
+        "context": "CVE-2026-145693 (9,3) poate compromite sesiuni webmail; CVE-2026-139934 (9,8) poate permite administrarea neautorizată a API-urilor și accesul la secrete. Ambele sunt raportate ca exploatate.",
+        "checks": [
+          "Inventariază Exchange SE și Azure APIM Classic Developer, Basic, Standard și Premium. Microsoft consideră Exchange 2016/2019 nesuportate permanent vulnerabile; Exchange Online nu este afectat de această vulnerabilitate OWA.",
+          "Aplică imediat măsura de urgență Exchange; remedierea platformei Azure este deja implementată, dar credențialele posibil expuse trebuie rotite. Aplică patch-ul Exchange permanent când devine disponibil.",
+          "Verifică măsurile pe toate serverele, analizează activitatea de audit a căsuțelor poștale și Azure și validează revocarea credențialelor la emitent."
+        ],
+        "take": "Verifică măsurile pe toate serverele, analizează activitatea de audit a căsuțelor poștale și Azure și validează revocarea credențialelor la emitent.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Prioritizează OWA expus, verifică măsurile efective, analizează logurile de email și Azure și documentează revocarea credențialelor vechi."
+      },
+      "fr": {
+        "title": "Alerte Microsoft : Exchange OWA et Azure API Management ciblés par des attaques",
+        "desc": "CVE-2026-145693 (9,3) menace les sessions webmail ; CVE-2026-139934 (9,8) permet des opérations administratives non autorisées et l'accès aux secrets. Des exploitations sont signalées.",
+        "status": "Source vérifiée",
+        "tech": "Recenser Exchange SE et Azure APIM Classic Developer, Basic, Standard et Premium. Microsoft considère Exchange 2016/2019 hors support comme définitivement vulnérables ; Exchange Online n'est pas concerné par cette faille OWA.",
+        "step": "La CSA recommande les mesures immédiates, le renouvellement des identifiants potentiellement exposés et les mises à jour dès leur disponibilité ; consulter les avis Microsoft associés.",
+        "facts": "La CSA recommande les mesures immédiates, le renouvellement des identifiants potentiellement exposés et les mises à jour dès leur disponibilité ; consulter les avis Microsoft associés.",
+        "context": "CVE-2026-145693 (9,3) menace les sessions webmail ; CVE-2026-139934 (9,8) permet des opérations administratives non autorisées et l'accès aux secrets. Des exploitations sont signalées.",
+        "checks": [
+          "Recenser Exchange SE et Azure APIM Classic Developer, Basic, Standard et Premium. Microsoft considère Exchange 2016/2019 hors support comme définitivement vulnérables ; Exchange Online n'est pas concerné par cette faille OWA.",
+          "Appliquer immédiatement la mesure d'urgence Exchange. Azure a corrigé la plateforme, mais les identifiants potentiellement exposés doivent être renouvelés. Installer le correctif définitif Exchange dès sa disponibilité.",
+          "Vérifier la mitigation sur chaque serveur, examiner les journaux de messagerie et Azure et confirmer la révocation des anciens identifiants auprès des émetteurs."
+        ],
+        "take": "Vérifier la mitigation sur chaque serveur, examiner les journaux de messagerie et Azure et confirmer la révocation des anciens identifiants auprès des émetteurs.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Prioriser OWA exposé à Internet, vérifier l'application effective des mesures, examiner les journaux et documenter la révocation des anciens identifiants."
+      }
     }
   ]
 }
