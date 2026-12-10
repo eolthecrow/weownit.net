@@ -26,28 +26,59 @@ class SourceUnverified(Exception):
 
 
 class SourceText(HTMLParser):
+    # Inline markup must not manufacture spaces inside CVE IDs or words.
+    # Separate blocks, and keep metadata separate from visible prose.
+    blocks = frozenset(("address", "article", "aside", "blockquote", "br",
+                        "dd", "div", "dl", "dt", "fieldset", "figcaption",
+                        "figure", "footer", "form", "h1", "h2", "h3", "h4",
+                        "h5", "h6", "header", "hr", "li", "main", "nav",
+                        "ol", "p", "pre", "section", "table", "tbody",
+                        "td", "th", "thead", "tr", "ul"))
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
+        self.metadata = []
         self.hidden = set()
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
+        if tag in ("script", "style", "template"):
             self.hidden.add(tag)
+        if self.hidden:
+            return
+        if tag in self.blocks:
+            self.parts.append(" ")
         fields = dict(attrs)
         if tag == "time" and fields.get("datetime"):
-            self.parts.append(fields["datetime"])
+            self.metadata.append(fields["datetime"])
         if tag == "meta" and fields.get("content") and re.search(
             "publish|date|release", fields.get("property") or fields.get("name") or "", re.I
         ):
-            self.parts.append(fields["content"])
+            self.metadata.append(fields["content"])
 
     def handle_endtag(self, tag):
         self.hidden.discard(tag)
+        if not self.hidden and tag in self.blocks:
+            self.parts.append(" ")
 
     def handle_data(self, data):
         if not self.hidden:
             self.parts.append(data)
+
+    def text(self):
+        return normalize("".join(self.parts) + " " + " ".join(self.metadata))
+
+
+def extract_source_text(content, content_type, charset):
+    decoded = content.decode(charset or "utf-8", errors="replace")
+    if content_type == "text/plain":
+        return normalize(decoded)
+    parser = SourceText()
+    parser.feed(decoded)
+    parser.close()
+    # HTTP response is already bounded by MAX_SOURCE_BYTES; do not silently
+    # truncate evidence after the first 65,000 characters.
+    return parser.text()
 
 
 def public_socket(address, timeout, source_address=None):
@@ -90,9 +121,8 @@ def _primary_source_once(url):
                 content = response.read(MAX_SOURCE_BYTES + 1)
                 if len(content) > MAX_SOURCE_BYTES:
                     raise SourceUnavailable("Primary source exceeds review limit")
-                parser = SourceText()
-                parser.feed(content.decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
-                return url, normalize(" ".join(parser.parts))[:65_000]
+                return url, extract_source_text(content, response.headers.get_content_type(),
+                                                response.headers.get_content_charset())
             finally:
                 client.close()
     except (TimeoutError, ConnectionError, socket.gaierror) as exc:
@@ -122,6 +152,7 @@ def evidence_text(value):
     value = unicodedata.normalize("NFC", value).translate(str.maketrans({
         "\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
         "\u00ad": "", "\u200b": "", "\ufeff": "",
+        "\u2010": "-", "\u2011": "-",
     }))
     return re.sub(r"\s+([,.;:!?])", r"\1", normalize(value))
 
@@ -185,7 +216,8 @@ def prepare_article(story, today, fetch_source=primary_source):
                 raise SourceUnverified(f"Supporting quotation {index} is invalid")
             if not source_contains(text, quote):
                 raise SourceUnverified(f"Supporting quotation {index} absent from fetched text")
-        missing_cves = [cve for cve in cves if cve not in text.upper()]
+        source_cves = {match.upper() for match in CVE.findall(evidence_text(text))}
+        missing_cves = [cve for cve in cves if cve not in source_cves]
         if missing_cves:
             raise SourceUnverified("CVE absent from fetched text: " + ", ".join(missing_cves))
         if (not isinstance(french, list) or len(french) != 5

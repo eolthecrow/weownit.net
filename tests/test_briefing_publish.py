@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from briefing_publish import Publisher, PublishFailure
 from briefing_publish_content import (PreparationMissing, SourceUnverified, SourceUnavailable,
-                                      prepare_article, primary_source)
+                                      prepare_article, primary_source, extract_source_text)
 
 TODAY = date(2026, 12, 1)
 CLAIM = "The vendor confirms affected builds and provides fixed releases."
@@ -84,6 +84,30 @@ class PublishTests(unittest.TestCase):
             prepare_article(row, TODAY, lambda url: (url, DATE + " Unrelated text"))
         with self.assertRaisesRegex(SourceUnverified, "date quotation absent"):
             prepare_article(row, TODAY, lambda url: (url, quote))
+
+    def test_source_extraction_preserves_inline_tokens_and_full_bounded_text(self):
+        html = ('<html><head><meta property="article:published_time" content="2026-11-29">'
+                '<script>False supporting quotation in script</script></head><body>'
+                '<p>' + 'x' * 66000 + '</p><p>CVE-2026-<strong>123456</strong></p>'
+                '<p>The vendor confirms <em>affected builds</em> and provides fixed releases.</p>'
+                '<template>Hidden template quotation</template></body></html>')
+        text = extract_source_text(html.encode(), "text/html", "utf-8")
+        self.assertIn("CVE-2026-123456", text)
+        self.assertIn(CLAIM, text)
+        self.assertIn("2026-11-29", text)
+        self.assertNotIn("False supporting quotation", text)
+        self.assertNotIn("Hidden template quotation", text)
+        self.assertEqual(extract_source_text(b"Version < 5 and > 2", "text/plain", "utf-8"),
+                         "Version < 5 and > 2")
+
+    def test_cve_verification_rejects_prefixes_and_accepts_typographic_hyphens(self):
+        row = {**STORY, "en": ["CVE-2026-1234", *STORY["en"][1:]], "preparation": EVIDENCE}
+        with self.assertRaisesRegex(SourceUnverified, "CVE absent"):
+            prepare_article(row, TODAY, lambda url: (url, DATE + " " + CLAIM + " CVE-2026-12345"))
+        result = prepare_article(row, TODAY, lambda url: (
+            url, DATE + " " + CLAIM + " CVE‑2026‑1234"
+        ))
+        self.assertEqual(result["cves"], ["CVE-2026-1234"])
 
     def test_source_retry_only_for_transient_failures(self):
         result = (STORY["url"], DATE + " " + CLAIM)
