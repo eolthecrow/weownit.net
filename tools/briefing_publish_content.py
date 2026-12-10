@@ -7,6 +7,7 @@ import ipaddress
 import json
 import re
 import socket
+import time
 import unicodedata
 from urllib.parse import urljoin, urlsplit
 
@@ -15,7 +16,9 @@ MAX_SOURCE_BYTES = 1_000_000
 
 
 class SourceUnavailable(Exception):
-    pass
+    def __init__(self, message, transient=False):
+        super().__init__(message)
+        self.transient = transient
 
 
 class SourceUnverified(Exception):
@@ -57,10 +60,10 @@ def public_socket(address, timeout, source_address=None):
             return socket.create_connection((value, port), timeout, source_address)
         except OSError:
             continue
-    raise SourceUnavailable("Primary source unreachable")
+    raise SourceUnavailable("Primary source unreachable", transient=True)
 
 
-def primary_source(url):
+def _primary_source_once(url):
     try:
         initial = urlsplit(url)
         for _ in range(4):
@@ -79,7 +82,10 @@ def primary_source(url):
                 if response.status in (301, 302, 303, 307, 308) and response.getheader("Location"):
                     url = urljoin(url, response.getheader("Location"))
                     continue
-                if response.status != 200 or response.headers.get_content_type() not in ("text/html", "text/plain"):
+                if response.status != 200:
+                    raise SourceUnavailable(f"Primary source HTTP {response.status}",
+                                            transient=response.status in (408, 429, 500, 502, 503, 504))
+                if response.headers.get_content_type() not in ("text/html", "text/plain"):
                     raise SourceUnavailable("Primary source did not return reviewable text")
                 content = response.read(MAX_SOURCE_BYTES + 1)
                 if len(content) > MAX_SOURCE_BYTES:
@@ -89,9 +95,22 @@ def primary_source(url):
                 return url, normalize(" ".join(parser.parts))[:65_000]
             finally:
                 client.close()
+    except (TimeoutError, ConnectionError, socket.gaierror) as exc:
+        raise SourceUnavailable("Transient source connection failure", transient=True) from exc
     except (OSError, ValueError, LookupError, http.client.HTTPException) as exc:
         raise SourceUnavailable("Could not retrieve primary source") from exc
     raise SourceUnavailable("Too many source redirects")
+
+
+def primary_source(url):
+    # Retry bounded transient transport failures; preserve source and SSRF checks.
+    for attempt in range(2):
+        try:
+            return _primary_source_once(url)
+        except SourceUnavailable as exc:
+            if not exc.transient or attempt == 1:
+                raise
+            time.sleep(2)
 
 
 def normalize(value):
