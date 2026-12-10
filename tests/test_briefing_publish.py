@@ -9,7 +9,8 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from briefing_publish import Publisher, PublishFailure
-from briefing_publish_content import PreparationMissing, SourceUnverified, prepare_article
+from briefing_publish_content import (PreparationMissing, SourceUnverified, SourceUnavailable,
+                                      prepare_article, primary_source)
 
 TODAY = date(2026, 12, 1)
 CLAIM = "The vendor confirms affected builds and provides fixed releases."
@@ -60,6 +61,30 @@ class PublishTests(unittest.TestCase):
         for category, expected in (("Vulnerabilities", 1), ("Threat intel", 2),
                                    ("Ransomware", 3), ("Hacking", 4), ("Incident", 4)):
             self.assertEqual(article({**STORY, "cat": category})["cat"], expected)
+
+    def test_source_typography_tolerated_but_missing_quote_reported(self):
+        quote = "Vendor’s update is available, install immediately."
+        row = {**STORY, "preparation": {**EVIDENCE, "claim_quotes": [quote]}}
+        self.assertEqual(prepare_article(row, TODAY, lambda url: (
+            url, DATE + " Vendor's update is available , install immediately."
+        ))["date"], "2026-11-29")
+        with self.assertRaisesRegex(SourceUnverified, "quotation 1 absent"):
+            prepare_article(row, TODAY, lambda url: (url, DATE + " Unrelated text"))
+        with self.assertRaisesRegex(SourceUnverified, "date quotation absent"):
+            prepare_article(row, TODAY, lambda url: (url, quote))
+
+    def test_source_retry_only_for_transient_failures(self):
+        result = (STORY["url"], DATE + " " + CLAIM)
+        with patch("briefing_publish_content._primary_source_once", side_effect=[
+            SourceUnavailable("HTTP 503", transient=True), result
+        ]) as fetch, patch("briefing_publish_content.time.sleep") as delay:
+            self.assertEqual(primary_source(STORY["url"]), result)
+            self.assertEqual(fetch.call_count, 2)
+            delay.assert_called_once_with(2)
+        with patch("briefing_publish_content._primary_source_once", side_effect=SourceUnavailable("Unsafe source")) as fetch:
+            with self.assertRaises(SourceUnavailable):
+                primary_source(STORY["url"])
+            fetch.assert_called_once()
 
     def test_missing_preparation_blocks_before_network(self):
         fetch = Mock()
