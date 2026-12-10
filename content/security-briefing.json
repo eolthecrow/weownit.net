@@ -2532,6 +2532,76 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Restreindre l’accès aux interfaces de gestion des sauvegardes et valider la restauration en environnement isolé."
       }
+    },
+    {
+      "id": "20261210-nemesiis-cve-2026-142748",
+      "slug": "20261210-nemesiis-cve-2026-142748",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-09",
+      "reviewedAt": "2026-12-10",
+      "publishedAt": "2026-12-10",
+      "archive": false,
+      "cves": [
+        "CVE-2026-142748"
+      ],
+      "sources": [
+        [
+          "unit42.paloaltonetworks.com",
+          "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+        ]
+      ],
+      "en": {
+        "title": "NemesIIS: critical ASP.NET vulnerability exploited after patch release",
+        "desc": "Unit 42 tracks exploitation of CVE-2026-142748 (CVSS 9.8) since December 9; unauthenticated code execution affects classic ASP.NET on IIS.",
+        "status": "Source verified",
+        "tech": "Inventory IIS deployments using affected .NET Framework versions, prioritizing externally reachable systems.",
+        "step": "Unit 42 directs defenders to Microsoft’s December 8 security updates and recommends immediate patching and threat hunting.",
+        "facts": "Unit 42 directs defenders to Microsoft’s December 8 security updates and recommends immediate patching and threat hunting.",
+        "context": "Unit 42 tracks exploitation of CVE-2026-142748 (CVSS 9.8) since December 9; unauthenticated code execution affects classic ASP.NET on IIS.",
+        "checks": [
+          "Inventory IIS deployments using affected .NET Framework versions, prioritizing externally reachable systems.",
+          "Apply Microsoft’s December 8 .NET Framework updates and reboot affected systems; edge WAF rules are temporary protection only.",
+          "Review IIS and endpoint logs for suspicious worker-process activity and unexpected file changes; verify updates and segmentation."
+        ],
+        "take": "Review IIS and endpoint logs for suspicious worker-process activity and unexpected file changes; verify updates and segmentation.",
+        "help": "Independent weownit.net guidance",
+        "support": "Validate externally reachable IIS assets, confirm patch evidence, and correlate WAF, endpoint and network logs."
+      },
+      "ro": {
+        "title": "NemesIIS: vulnerabilitate critică ASP.NET exploatată după publicarea patch-ului",
+        "desc": "Unit 42 urmărește exploatarea CVE-2026-142748 (CVSS 9,8) din 9 decembrie; execuția de cod fără autentificare afectează ASP.NET clasic pe IIS.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază implementările IIS cu versiuni .NET Framework afectate, prioritizând sistemele accesibile extern.",
+        "step": "Unit 42 recomandă actualizările Microsoft din 8 decembrie, aplicarea imediată a patch-urilor și threat hunting.",
+        "facts": "Unit 42 recomandă actualizările Microsoft din 8 decembrie, aplicarea imediată a patch-urilor și threat hunting.",
+        "context": "Unit 42 urmărește exploatarea CVE-2026-142748 (CVSS 9,8) din 9 decembrie; execuția de cod fără autentificare afectează ASP.NET clasic pe IIS.",
+        "checks": [
+          "Inventariază implementările IIS cu versiuni .NET Framework afectate, prioritizând sistemele accesibile extern.",
+          "Aplică actualizările Microsoft .NET Framework din 8 decembrie și repornește sistemele afectate; regulile WAF sunt doar protecție temporară.",
+          "Analizează logurile IIS și endpoint pentru activitate suspectă a proceselor worker și modificări neașteptate de fișiere; verifică actualizările și segmentarea."
+        ],
+        "take": "Analizează logurile IIS și endpoint pentru activitate suspectă a proceselor worker și modificări neașteptate de fișiere; verifică actualizările și segmentarea.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Validează activele IIS accesibile extern, confirmă dovezile actualizării și corelează logurile WAF, endpoint și rețea."
+      },
+      "fr": {
+        "title": "NemesIIS : faille ASP.NET critique exploitée après publication du correctif",
+        "desc": "Unit 42 observe l'exploitation de CVE-2026-142748 (CVSS 9,8) depuis le 9 décembre ; l'exécution de code sans authentification touche ASP.NET classique sur IIS.",
+        "status": "Source vérifiée",
+        "tech": "Recenser les déploiements IIS utilisant les versions concernées de .NET Framework, en priorité les systèmes exposés à Internet.",
+        "step": "Unit 42 recommande les mises à jour Microsoft du 8 décembre, leur installation immédiate et la recherche d'indicateurs de compromission.",
+        "facts": "Unit 42 recommande les mises à jour Microsoft du 8 décembre, leur installation immédiate et la recherche d'indicateurs de compromission.",
+        "context": "Unit 42 observe l'exploitation de CVE-2026-142748 (CVSS 9,8) depuis le 9 décembre ; l'exécution de code sans authentification touche ASP.NET classique sur IIS.",
+        "checks": [
+          "Recenser les déploiements IIS utilisant les versions concernées de .NET Framework, en priorité les systèmes exposés à Internet.",
+          "Installer les mises à jour .NET Framework Microsoft du 8 décembre et redémarrer les systèmes concernés ; les règles WAF ne constituent qu'une protection temporaire.",
+          "Examiner les journaux IIS et endpoint pour détecter les activités inhabituelles des processus et les modifications de fichiers ; vérifier les mises à jour et la segmentation."
+        ],
+        "take": "Examiner les journaux IIS et endpoint pour détecter les activités inhabituelles des processus et les modifications de fichiers ; vérifier les mises à jour et la segmentation.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Valider les actifs IIS exposés, confirmer les preuves de mise à jour et corréler les journaux WAF, endpoint et réseau."
+      }
     }
   ]
 }
