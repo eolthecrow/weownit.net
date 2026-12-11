@@ -99,3 +99,5 @@
 @media(max-width:780px) and (prefers-reduced-motion:reduce){
   .briefing-page .bc-photo{transition:none}
 }
+
+@media(max-width:780px){.briefing-page .bc-journey{overflow-anchor:none}}
