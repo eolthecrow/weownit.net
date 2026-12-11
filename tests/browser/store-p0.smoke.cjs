@@ -41,6 +41,17 @@ async function main(){
       // Motion Edition must reflect the original catalogue, not create independent checkout links.
       await page.waitForSelector('#engineering-index');
       const index=page.locator('#engineering-index');
+      // The hero connection must remain faithful to the approved Motion Edition.
+      const connection=index.locator('.ei-hero-art .ei-hero-connection');
+      const pulse=index.locator('.ei-hero-art .ei-hero-pulse');
+      assert.equal(await connection.count(),1);
+      assert.equal(await connection.getAttribute('d'),'M260 0V47M260 209V270');
+      assert.equal(await pulse.getAttribute('d'),await connection.getAttribute('d'));
+      assert.equal(await index.locator('.ei-hero-art .ei-hero-outline').count(),1);
+      assert.equal(await pulse.evaluate(el=>getComputedStyle(el).animationName),'ei-travel');
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.equal(await pulse.evaluate(el=>getComputedStyle(el).animationName),'none');
+      await page.emulateMedia({reducedMotion:'no-preference'});
       assert.equal(await index.locator('[data-ei-row]').count(),11);
       assert.equal(await index.locator('[data-ei-row]:visible').count(),11);
       assert.equal(await index.locator('[data-buy-key]').count(),0);
