@@ -63,3 +63,20 @@ main > .hero.ei-replaced{display:none!important}
 #engineering-products{scroll-margin-top:90px}
 #engineering-index .ei-hero-art svg{transform:translateY(var(--ei-hero-y,0px)) scale(var(--ei-hero-scale,1));transform-origin:50% 50%}
 @media(max-width:850px),(prefers-reduced-motion:reduce){#engineering-index .ei-hero-art svg{transform:none}}
+
+/* V4.1: keep the original catalogue as the no-script and checkout-data fallback. */
+#planned-catalog.ei-source{display:none!important}
+#engineering-index .ei-format{margin:8px 0 12px}
+#engineering-index .ei-details{border:1px solid #294148;border-radius:4px;background:#102029}
+#engineering-index .ei-details>summary{cursor:pointer;list-style:none;padding:12px 14px;color:var(--ei-mint);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#engineering-index .ei-details>summary::-webkit-details-marker{display:none}
+#engineering-index .ei-details>summary::after{content:"+";font:18px var(--ei-mono)}
+#engineering-index .ei-details[open]>summary::after{content:"−"}
+#engineering-index .ei-details>summary:focus-visible{outline:2px solid var(--ei-mint);outline-offset:3px}
+#engineering-index .ei-details-body{padding:0 14px 14px;border-top:1px solid var(--ei-line)}
+#engineering-index .ei-details-body h3{margin:14px 0 7px;font-size:13px;letter-spacing:0;font-weight:600}
+#engineering-index .ei-framework,#engineering-index .ei-checkout-note,#engineering-index .ei-price-note{color:var(--ei-muted);font-size:12px;line-height:1.55;margin:10px 0}
+#engineering-index .ei-framework:empty,#engineering-index .ei-checkout-note:empty,#engineering-index .ei-price-note:empty{display:none}
+#engineering-index .ei-purchase{display:inline-block;background:var(--ei-mint);color:#0a151c;font-size:13px;font-weight:650;padding:11px 15px;border-radius:2px}
+#engineering-index .ei-purchase.ei-contact{background:transparent;color:var(--ei-mint);border:1px solid #437a73}
+@media(max-width:850px){#engineering-index .ei-purchase{display:block;text-align:center}#engineering-index .ei-details-body{padding-inline:12px}}
