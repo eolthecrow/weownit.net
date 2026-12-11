@@ -7,17 +7,17 @@
   // Direct links to a specific article or the content should not require the cinematic intro.
   if(location.hash && location.hash!=='#bc-journey')return;
   const copy={
-    en:{label:'Security Briefing',four:'Four perspectives',skip:'Skip to articles',hint:'Scroll to explore the editorial coverage',play:'Play journey',pause:'Pause journey',credit:'AI-generated editorial imagery',scenes:[
+    en:{label:'Security Briefing',four:'Four perspectives',skip:'Skip to articles',hint:'Scroll to explore the editorial coverage',play:'Play journey',pause:'Pause journey',scenes:[
       ['Vulnerabilities','Know where',"you’re exposed.",'Understand emerging vulnerabilities, affected products and what to prioritize before exposure becomes an incident.','Next-generation firewall','Read vulnerability briefs'],
       ['Threat intel','Find the','signal.','Look beyond the headlines. Understand threat actors, emerging techniques and the context behind security advisories.','Intelligence operations','Read threat intelligence briefs'],
       ['Ransomware','Prepare for','disruption.','Explore real-world incident patterns, access risks and practical recovery priorities.','Ransomware & recovery','Read ransomware briefs'],
       ['Hacking','Follow the','evidence.','Understand how intrusions unfold, where controls fail and which evidence can support a response.','Digital forensics','Read hacking briefs']]},
-    ro:{label:'Briefing de securitate',four:'Patru perspective',skip:'Mergi la articole',hint:'Derulează pentru a explora temele editoriale',play:'Redă parcursul',pause:'Pauză',credit:'Imagini editoriale generate cu AI',scenes:[
+    ro:{label:'Briefing de securitate',four:'Patru perspective',skip:'Mergi la articole',hint:'Derulează pentru a explora temele editoriale',play:'Redă parcursul',pause:'Pauză',scenes:[
       ['Vulnerabilități','Află unde','ești expus.','Înțelege vulnerabilitățile noi, produsele afectate și ce trebuie prioritizat înainte ca expunerea să devină un incident.','Firewall de ultimă generație','Citește despre vulnerabilități'],
       ['Informații despre amenințări','Identifică','semnalul.','Dincolo de titluri: actori de amenințare, tehnici emergente și contextul alertelor de securitate.','Analiza amenințărilor','Citește despre amenințări'],
       ['Ransomware','Pregătește-te','pentru întreruperi.','Explorează tipare de incidente, riscuri de acces și priorități practice de recuperare.','Ransomware și recuperare','Citește despre ransomware'],
       ['Hacking','Urmărește','dovezile.','Înțelege cum se desfășoară intruziunile, unde eșuează controalele și ce dovezi susțin răspunsul.','Investigații digitale','Citește despre hacking']]},
-    fr:{label:'Briefing de sécurité',four:'Quatre perspectives',skip:'Accéder aux articles',hint:'Faites défiler pour découvrir les thèmes',play:'Lancer le parcours',pause:'Mettre en pause',credit:'Illustrations éditoriales générées par IA',scenes:[
+    fr:{label:'Briefing de sécurité',four:'Quatre perspectives',skip:'Accéder aux articles',hint:'Faites défiler pour découvrir les thèmes',play:'Lancer le parcours',pause:'Mettre en pause',scenes:[
       ['Vulnérabilités','Identifiez','vos expositions.','Comprenez les nouvelles vulnérabilités, les produits concernés et les priorités avant qu’une exposition ne devienne un incident.','Pare-feu nouvelle génération','Lire les articles sur les vulnérabilités'],
       ['Renseignement sur les menaces','Repérez','le signal.','Au-delà des titres : acteurs de menace, techniques émergentes et contexte des alertes de sécurité.','Opérations de renseignement','Lire les articles sur les menaces'],
       ['Ransomware','Préparez-vous','aux interruptions.','Explorez les scénarios d’incident, les risques liés aux accès et les priorités de reprise.','Ransomware et reprise','Lire les articles sur les ransomwares'],
@@ -26,7 +26,7 @@
   const names=['ngfw','intelligence','ransomware','forensics'];
   const stage=document.createElement('section');stage.id='bc-journey';stage.className='bc-journey';stage.hidden=true;
   stage.setAttribute('aria-labelledby','bc-title');
-  stage.innerHTML='<div class="bc-screen"><div class="bc-photos" aria-hidden="true"></div><div class="bc-veil" aria-hidden="true"></div><div class="bc-topline"><span id="bc-label"></span><a class="bc-skip" href="#main"></a></div><div class="bc-copy"><p class="bc-kicker" id="bc-kicker"></p><h2 id="bc-title"></h2><p id="bc-desc"></p><button type="button" class="bc-btn bc-explore"></button><p class="bc-hint"></p></div><div class="bc-index" aria-hidden="true"></div><div class="bc-caption" aria-hidden="true"></div><div class="bc-credit"></div><div class="bc-progress" aria-hidden="true"><span></span></div><div class="bc-timeline"><div class="bc-chapters" role="group"></div><button type="button" class="bc-btn bc-play"></button></div></div>';
+  stage.innerHTML='<div class="bc-screen"><div class="bc-photos" aria-hidden="true"></div><div class="bc-veil" aria-hidden="true"></div><div class="bc-topline"><span id="bc-label"></span><a class="bc-skip" href="#main"></a></div><div class="bc-copy"><p class="bc-kicker" id="bc-kicker"></p><h2 id="bc-title"></h2><p id="bc-desc"></p><button type="button" class="bc-btn bc-explore"></button><p class="bc-hint"></p></div><div class="bc-index" aria-hidden="true"></div><div class="bc-caption" aria-hidden="true"></div><div class="bc-progress" aria-hidden="true"><span></span></div><div class="bc-timeline"><div class="bc-chapters" role="group"></div><button type="button" class="bc-btn bc-play"></button></div></div>';
   const $=s=>stage.querySelector(s),screen=$('.bc-screen'),chapters=$('.bc-chapters');
   const images=names.map((name,i)=>{const img=document.createElement('img');img.className='bc-photo';img.alt='';img.decoding='async';img.width=1648;img.height=928;if(i===0)img.fetchPriority='high';img.src='assets/briefing-cinematic/'+name+'.webp';$('.bc-photos').append(img);return img;});
   const buttons=names.map((_,i)=>{const b=document.createElement('button');b.type='button';b.className='bc-chapter';b.dataset.scene=String(i);chapters.append(b);return b;});
@@ -38,7 +38,7 @@
     text('#bc-label','weownit.net / '+c.label);text('.bc-skip',c.skip);
     text('#bc-kicker',num(active)+' / '+s[0]);
     const title=$('#bc-title'),accent=document.createElement('span');accent.textContent=s[2];title.replaceChildren(document.createTextNode(s[1]+' '),accent);
-    text('#bc-desc',s[3]);text('.bc-explore',s[5]+' ↗');text('.bc-hint',c.hint);text('.bc-index',num(active));text('.bc-caption',num(active)+' / '+s[4]);text('.bc-credit',c.credit);
+    text('#bc-desc',s[3]);text('.bc-explore',s[5]+' ↗');text('.bc-hint',c.hint);text('.bc-index',num(active));text('.bc-caption',num(active)+' / '+s[4]);
     text('.bc-play',playing?c.pause+' ‖':c.play+' ▷');$('.bc-play').setAttribute('aria-pressed',String(playing));
     chapters.setAttribute('aria-label',c.four);
     buttons.forEach((b,i)=>{const n=document.createElement('span');n.textContent=num(i);b.replaceChildren(n,document.createTextNode(c.scenes[i][0]));if(i===active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
