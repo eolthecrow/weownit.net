@@ -1,0 +1,58 @@
+/* Engineering Index — V4 Motion Edition. Scoped to Products only. */
+#engineering-index{--ei-mint:#6ce2c7;--ei-line:#294148;--ei-muted:#a9b9bd;--ei-mono:ui-monospace,SFMono-Regular,Consolas,monospace;color:#edf3ef;padding:0 0 42px}
+#engineering-index[hidden],#engineering-index [hidden]{display:none!important}
+#engineering-index *{box-sizing:border-box}
+#engineering-index .ei-tag{font:11px/1.5 var(--ei-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ei-mint)}
+#engineering-index .ei-heading{display:grid;grid-template-columns:1.2fr 1fr;gap:25px;align-items:center;padding:35px 0 22px}
+#engineering-index h1,#engineering-index h2,#engineering-index h3{letter-spacing:-.04em;font-weight:550;line-height:1.13}
+#engineering-index h1{font-size:clamp(42px,5.5vw,82px);margin:14px 0;letter-spacing:-.065em}
+#engineering-index h1 em{color:var(--ei-mint);font-style:normal}
+#engineering-index .ei-intro{font-size:16px;color:var(--ei-muted);max-width:570px}
+#engineering-index .ei-action{display:inline-block;background:var(--ei-mint);color:#0a151c;font-size:13px;font-weight:650;padding:11px 17px;border-radius:2px;margin:6px 6px 6px 0}
+#engineering-index .ei-action.secondary{background:transparent;border:1px solid #437a73;color:var(--ei-mint)}
+#engineering-index .ei-hero-art{min-width:0;background:radial-gradient(ellipse at center,#14363b,transparent 70%)}
+#engineering-index svg{display:block;width:100%;height:auto}
+#engineering-index .ei-toolbar{position:sticky;top:68px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-block:1px solid var(--ei-line);padding:11px 0;background:#0a151c}
+#engineering-index .ei-filters,#engineering-index .ei-currency,#engineering-index .ei-steps{display:flex;gap:5px;flex-wrap:wrap}
+#engineering-index button{font:inherit;cursor:pointer;background:transparent;color:var(--ei-muted);border:1px solid transparent;padding:7px 9px;border-radius:3px;font-size:12px}
+#engineering-index button[aria-pressed=true]{border-color:#437a73;background:#142b31;color:var(--ei-mint)}
+#engineering-index button:focus-visible,#engineering-index a:focus-visible{outline:2px solid var(--ei-mint);outline-offset:3px}
+#engineering-index .ei-count{font:11px var(--ei-mono);color:var(--ei-muted);margin:14px 0}
+#engineering-index .ei-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,62px);align-items:start}
+#engineering-index .ei-row{min-height:320px;scroll-margin-top:160px;border-bottom:1px solid var(--ei-line);display:flex;align-items:center}
+#engineering-index .ei-entry{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;width:100%;padding:24px 0}
+#engineering-index .ei-row.active .ei-entry{background:linear-gradient(90deg,#6ce2c709,transparent)}
+#engineering-index .ei-num,#engineering-index .ei-price{font:12px var(--ei-mono);color:var(--ei-muted);padding-top:5px}
+#engineering-index .ei-price{white-space:nowrap;color:#edf3ef;font-size:15px}
+#engineering-index .ei-title{display:flex;justify-content:space-between;align-items:start;gap:12px}
+#engineering-index h2{font-size:clamp(19px,2vw,27px);margin:0 0 9px}
+#engineering-index .ei-row.active h2,#engineering-index .ei-row.active .ei-num{color:var(--ei-mint)}
+#engineering-index .ei-description{font-size:14px;color:var(--ei-muted);margin:0 0 11px}
+#engineering-index .ei-deliverables{margin:8px 0;padding-left:17px;font-size:12px;color:#d0dfdc}
+#engineering-index .ei-deliverables li::marker{color:var(--ei-mint)}
+#engineering-index .ei-scope{font-size:11px;color:var(--ei-muted);border-left:2px solid #476267;padding-left:9px;margin:9px 0}
+#engineering-index .ei-link{display:inline-block;font-size:12px;color:var(--ei-mint);padding:6px 0}
+#engineering-index .ei-stage{position:sticky;top:148px;min-width:0;padding:16px 0 10px}
+#engineering-index .ei-stage-top,#engineering-index .ei-stage-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#engineering-index .ei-stage h3{font-size:20px;margin:4px 0}
+#engineering-index .ei-play{border-color:#477873;background:#10252c;color:var(--ei-mint);white-space:nowrap}
+#engineering-index .ei-play:disabled{opacity:.55;cursor:default}
+#engineering-index .ei-screen{margin:8px 0;overflow:hidden;background:radial-gradient(ellipse at center,#143238,transparent 72%)}
+#engineering-index .ei-screen svg{height:min(53vh,540px);min-height:220px}
+#engineering-index .ei-steps{flex:1}
+#engineering-index .ei-steps button{flex:1;min-width:0;padding:7px 0;border-radius:0;border-top:2px solid #294148;font:10px var(--ei-mono)}
+#engineering-index .ei-steps button[aria-current=true]{border-color:var(--ei-mint);color:var(--ei-mint)}
+#engineering-index .ei-caption{font:11px var(--ei-mono);color:var(--ei-muted)}
+#engineering-index .ei-layer{opacity:.42;transition:opacity .3s}
+#engineering-index .ei-layer.active{opacity:1}
+#engineering-index .ei-layer .ei-ring{opacity:0}
+#engineering-index .ei-layer.active .ei-ring{opacity:1}
+#engineering-index .ei-surface{filter:drop-shadow(0 10px 12px #020a0b88)}
+#engineering-index .ei-layer.active .ei-surface{filter:drop-shadow(0 9px 13px #020a0b99) drop-shadow(0 0 8px #6ce2c725)}
+#engineering-index .ei-packet{stroke-dasharray:3 12;animation:ei-travel 2.2s linear infinite}
+#engineering-index svg text{font:10px var(--ei-mono);fill:#c5dcd5}
+#engineering-index .ei-mobile-scene{display:none}
+@keyframes ei-travel{to{stroke-dashoffset:-75}}
+@media(max-height:760px) and (min-width:851px){#engineering-index .ei-stage{top:132px}#engineering-index .ei-screen svg{height:44vh}}
+@media(max-width:850px){#engineering-index .ei-heading,#engineering-index .ei-layout{display:block}#engineering-index .ei-heading{padding-top:24px}#engineering-index .ei-hero-art{max-width:520px;margin:auto}#engineering-index .ei-toolbar{position:relative;top:auto}#engineering-index .ei-stage{display:none}#engineering-index .ei-row{min-height:0;display:block}#engineering-index .ei-entry{padding:22px 0 5px;grid-template-columns:22px minmax(0,1fr)}#engineering-index .ei-mobile-scene{display:block;max-width:500px;margin:auto}#engineering-index .ei-title{gap:7px}#engineering-index .ei-price{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#engineering-index *,#engineering-index *::before,#engineering-index *::after{animation:none!important;transition:none!important}}
