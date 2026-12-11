@@ -54,8 +54,9 @@ async function main(){
           await page.waitForFunction(()=>document.querySelector('.ei-mobile-play').getAttribute('aria-pressed')==='true');
           const start=await page.evaluate(()=>scrollY);
           await page.waitForFunction(y=>scrollY>y+8,start);
-          // A manual interaction must stop the automated journey.
-          await index.locator('[data-ei-filter="all"]').tap();
+          // Pause stays reachable after scrolling away from the toolbar.
+          assert.equal(await index.locator('.ei-mobile-play').evaluate(el=>getComputedStyle(el).position),'fixed');
+          await index.locator('.ei-mobile-play').tap();
           assert.equal(await index.locator('.ei-mobile-play').getAttribute('aria-pressed'),'false');
           await index.locator('.ei-mobile-sw').tap();
           await page.waitForFunction(()=>{const r=document.getElementById('servicewatch-product').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
