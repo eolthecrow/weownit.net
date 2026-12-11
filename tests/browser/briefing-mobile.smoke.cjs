@@ -33,8 +33,14 @@ async function main(){
      await page.locator('#sb-search').fill('Microsoft');
      await page.waitForFunction(()=>document.querySelector('#sb-search').value==='Microsoft');
      await page.locator('#sb-search').fill('');
+     // Searching automatically expands matching archived articles; clearing
+     // search deliberately preserves the disclosure state. Test both transitions.
+     const archive=page.locator('.sb-archive');
+     const wasOpen=await archive.evaluate(el=>el.open);
      await page.locator('.sb-archive-toggle').tap();
-     assert.equal(await page.locator('.sb-archive').evaluate(el=>el.open),true);
+     assert.equal(await archive.evaluate(el=>el.open),!wasOpen);
+     await page.locator('.sb-archive-toggle').tap();
+     assert.equal(await archive.evaluate(el=>el.open),wasOpen);
      const link=page.locator('.sb-feature .sb-read').first();
      const href=await link.getAttribute('href');
      await link.tap();await page.waitForURL(u=>u.pathname.endsWith(href.split('?')[0]));
