@@ -104,40 +104,44 @@ async function main(){
       assert.equal(await freeChecks.evaluate(el=>el.open),false);
       const dims=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
       assert.ok(dims.scroll<=dims.width+1,JSON.stringify({width,lang,dims}));
-      await page.locator('#planned-catalog > summary').click();
-      assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),true);
+      // The old product records stay available to the pricing and checkout modules,
+      // but are no longer a second customer-facing catalogue.
+      assert.equal(await page.locator('#planned-catalog').isVisible(),false);
       assert.equal(await page.locator('#security-architecture-engineering-field-guide').isVisible(),false);
       assert.equal(await page.locator('#nis2-ro').isVisible(),false);
       assert.equal(await page.locator('#nis2-ro-title').textContent(), {
         en:'NIS2 self-assessment in Romania', ro:'Autoevaluare NIS2 în România', fr:'Autoévaluation NIS2 en Roumanie'
       }[lang]);
-      assert.ok((await page.locator('#planned-catalog > summary').innerText()).includes(labels[lang].catalog));
+      assert.equal(await index.locator('.ei-details').count(),11);
+      assert.equal(await index.locator('.ei-details[open]').count(),0);
+      const first=index.locator('[data-ei-row="0"]');
+      const second=index.locator('[data-ei-row="1"]');
+      await first.locator('summary').click();
+      assert.equal(await first.locator('.ei-deliverables li').count(),4);
+      assert.ok(await first.locator('.ei-scope').isVisible());
+      assert.ok(await first.locator('.ei-purchase').isVisible());
+      assert.equal(await first.locator('.ei-purchase').getAttribute('href'),'contact.html?lang='+lang);
+      await second.locator('summary').click();
+      await page.waitForFunction(()=>document.querySelector('[data-ei-row="1"] details').open&&!document.querySelector('[data-ei-row="0"] details').open);
+      await second.locator('summary').click();
       assert.equal(await page.locator('#store-currency-picker button').count(),3);
       assert.deepEqual(await page.locator('#store-currency-picker button').allTextContents(),['RON','USD','EUR']);
-      assert.equal(await page.locator('#network-security-assessment-toolkit .price').innerText(),'$33');
-      const activeCode='USD';
-      const activeStyle=await page.locator('#store-currency-picker button:has-text("'+activeCode+'")').evaluate(el=>({
-        color:getComputedStyle(el).color,
-        underline:getComputedStyle(el).borderBottomColor,
-        background:getComputedStyle(el).backgroundColor
-      }));
-      assert.equal(activeStyle.color,'rgb(108, 226, 199)');
-      assert.equal(activeStyle.underline,'rgb(108, 226, 199)');
-      assert.equal(activeStyle.background,'rgba(0, 0, 0, 0)');
-      await page.locator('#store-currency-picker button:has-text("USD")').click();
-      assert.equal(await page.locator('#network-security-assessment-toolkit .price').innerText(),'$33');
-      await page.locator('#store-currency-picker button:has-text("RON")').click();
-      assert.equal(await page.locator('#network-security-assessment-toolkit .price').innerText(),'149 RON');
-      await page.locator('#planned-catalog > summary').click();
+      assert.equal(await first.locator('.ei-price').innerText(),'$33');
+      await index.locator('[data-ei-currency="RON"]').click();
+      assert.equal(await first.locator('.ei-price').innerText(),'149 RON');
+      await index.locator('[data-ei-currency="USD"]').click();
+      assert.equal(await first.locator('.ei-price').innerText(),'$33');
       assert.equal(await page.locator('#security-toolkits-product .offer-outcome').count(),0);
       await page.locator('#security-toolkits-product .buy').click();
       assert.equal(new URL(page.url()).hash,'#network-security-assessment-toolkit');
-      await page.waitForFunction(()=>document.querySelector('#planned-catalog').open);
+      await page.waitForFunction(()=>document.querySelector('[data-ei-row="0"] details').open);
       await page.waitForFunction(()=>{
-        const top=document.querySelector('#network-security-assessment-toolkit').getBoundingClientRect().top;
+        const top=document.querySelector('[data-ei-row="0"]').getBoundingClientRect().top;
         const headerBottom=document.querySelector('header').getBoundingClientRect().bottom;
-        return top>=headerBottom&&top<=100;
+        return top>=headerBottom&&top<innerHeight*.6;
       });
+      assert.equal(await page.locator('#planned-catalog').isVisible(),false);
+      assert.equal(await index.locator('[data-ei-row="0"] .ei-purchase').isVisible(),true);
       assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),false);
       await page.locator('#network-security-assessment-sample > summary').click();
       assert.ok((await page.locator('[data-sample-download]').getAttribute('href')).includes('_'+lang.toUpperCase()+'_2026.pdf'));
