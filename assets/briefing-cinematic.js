@@ -90,7 +90,7 @@
     stop();target=i/3;
     if(compact.matches){
       p=target;paint();
-      if(mobileScroll()){manual=true;window.scrollTo({top:top()+span()*target,behavior:'instant'});manual=false}
+      if(mobileScroll()){manual=true;const position=i===0?.08:i===3?.92:i/3;window.scrollTo({top:top()+span()*position,behavior:'instant'});manual=false}
       return;
     }
     if(motion.matches){p=target;paint();return;}manual=true;window.scrollTo({top:top()+span()*target,behavior:'instant'});manual=false;schedule()
