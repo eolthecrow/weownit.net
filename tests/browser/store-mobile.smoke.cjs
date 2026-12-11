@@ -1,0 +1,83 @@
+'use strict';
+// Real browser engines with touch-enabled Android and iPhone device profiles.
+// No real network purchases, downloads or scans are initiated.
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const http=require('node:http');
+const assert=require('node:assert/strict');
+const {chromium,webkit,devices}=require(process.env.WIT_PLAYWRIGHT_MODULE||'playwright');
+const root=path.resolve(__dirname,'../..');
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
+const server=http.createServer(async(req,res)=>{
+  try{
+    const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+    if(!file.startsWith(root+path.sep))throw Error('outside root');
+    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+    res.end(await fs.readFile(file));
+  }catch(_){if(!res.headersSent)res.writeHead(404);res.end('Not found')}
+});
+async function main(){
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const base='http://127.0.0.1:'+server.address().port;
+  let journeys=0;
+  try{
+    for(const [engine,profile] of [[chromium,'Pixel 7'],[webkit,'iPhone 13']]){
+      assert.ok(devices[profile],profile+' device profile missing');
+      const browser=await engine.launch({headless:true});
+      try{
+        for(const lang of ['en','ro','fr']){
+          const context=await browser.newContext({...devices[profile],reducedMotion:'no-preference'});
+          await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+          const page=await context.newPage(),errors=[];
+          page.on('pageerror',err=>errors.push(err.message));
+          await page.goto(base+'/store.html?lang='+lang);
+          const index=page.locator('#engineering-index');
+          await page.waitForSelector('#engineering-index[data-ei-ready="true"]');
+          assert.equal(await page.locator('#ei-first-paint').isVisible(),false);
+          assert.equal(await index.locator('[data-ei-row]').count(),11);
+          assert.equal(await index.locator('.ei-stage').isVisible(),false);
+          assert.equal(await index.locator('.ei-mobile-nav').isVisible(),true);
+          assert.equal(await index.locator('.ei-mobile-scene svg path[d="M260 0V270"]').count(),22);
+          assert.equal(await index.locator('.ei-mobile-connection svg').count(),2);
+          assert.ok(await index.locator('.ei-mobile-play').evaluate(el=>el.getBoundingClientRect().height>=44));
+          await index.locator('[data-ei-filter="firewall"]').tap();
+          assert.equal(await index.locator('[data-ei-row]:visible').count(),4);
+          await index.locator('[data-ei-currency="EUR"]').tap();
+          assert.equal(await index.locator('[data-ei-row="2"] .ei-price').innerText(),'€35');
+          await index.locator('[data-ei-filter="all"]').tap();
+          const item=index.locator('[data-ei-row="0"]');
+          await item.locator('summary').tap();
+          assert.ok(await item.locator('.ei-purchase').isVisible());
+          assert.equal(await item.locator('.ei-purchase').getAttribute('href'),'contact.html?lang='+lang);
+          await item.locator('summary').tap();
+          await index.locator('.ei-mobile-play').tap();
+          await page.waitForFunction(()=>document.querySelector('.ei-mobile-play').getAttribute('aria-pressed')==='true');
+          const start=await page.evaluate(()=>scrollY);
+          await page.waitForFunction(y=>scrollY>y+8,start);
+          // Pause stays reachable after scrolling away from the toolbar.
+          assert.equal(await index.locator('.ei-mobile-play').evaluate(el=>getComputedStyle(el).position),'fixed');
+          await index.locator('.ei-mobile-play').tap();
+          assert.equal(await index.locator('.ei-mobile-play').getAttribute('aria-pressed'),'false');
+          await index.locator('.ei-mobile-sw').tap();
+          await page.waitForFunction(()=>{const r=document.getElementById('servicewatch-product').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});
+          assert.ok(await index.locator('#servicewatch-product .sw-how').isVisible());
+          await index.locator('.ei-faq summary').first().tap();
+          assert.ok(await index.locator('.ei-faq details').first().evaluate(el=>el.open));
+          assert.ok(await index.locator('[data-sample-download]').getAttribute('href').then(x=>x.includes('_'+lang.toUpperCase()+'_2026.pdf')));
+          assert.equal(await page.locator('#planned-catalog').isVisible(),false);
+          const dims=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+          assert.ok(dims.s<=dims.w+1,JSON.stringify({profile,lang,dims}));
+          await page.emulateMedia({reducedMotion:'reduce'});
+          assert.ok(await index.locator('.ei-mobile-play').isDisabled());
+          assert.equal(await index.locator('.ei-hero-pulse').evaluate(el=>getComputedStyle(el).animationName),'none');
+          assert.deepEqual(errors,[]);
+          console.log('PASS '+profile+' / '+engine.name()+' / '+lang);
+          journeys++;
+          await context.close();
+        }
+      }finally{await browser.close()}
+    }
+  }finally{server.close()}
+  console.log('Mobile journeys: '+journeys);
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

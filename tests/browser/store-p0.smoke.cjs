@@ -63,29 +63,45 @@ async function main(){
       assert.equal(await index.locator('[data-ei-row="0"] .ei-description').textContent(),await page.locator('#network-security-assessment-toolkit .desc').textContent());
       await index.locator('[data-ei-filter="firewall"]').click();
       assert.equal(await index.locator('[data-ei-row]:visible').count(),4);
-      assert.equal(await index.locator('[data-ei-layer]').count(),4);
+      assert.equal(await index.locator('[data-ei-layer]').count(),6);
       await index.locator('[data-ei-currency="EUR"]').click();
       assert.equal(await index.locator('[data-ei-row="2"] .ei-price').innerText(),'€35');
       await index.locator('[data-ei-filter="all"]').click();
       await index.locator('[data-ei-currency="USD"]').click();
       assert.equal(await index.locator('[data-ei-row]:visible').count(),11);
-      assert.equal(await index.locator('[data-ei-layer]').count(),11);
+      assert.equal(await index.locator('[data-ei-layer]').count(),13);
       if(width===1440){
         assert.equal(await index.locator('.ei-stage').isVisible(),true);
         await index.locator('[data-ei-row="6"]').scrollIntoViewIfNeeded();
         await index.locator('[data-ei-jump="6"]').click();
         await page.waitForFunction(()=>document.querySelector('[data-ei-layer="6"]').classList.contains('active'));
+        await index.locator('[data-ei-ending="12"]').scrollIntoViewIfNeeded();
+        await index.locator('[data-ei-jump="12"]').click();
+        await page.waitForFunction(()=>document.querySelector('[data-ei-layer="12"]').classList.contains('active'));
         await page.emulateMedia({reducedMotion:'reduce'});
         await page.waitForFunction(()=>document.querySelector('.ei-play').disabled);
         await page.emulateMedia({reducedMotion:'no-preference'});
       }else{
         assert.equal(await index.locator('.ei-stage').isVisible(),false);
         assert.equal(await index.locator('.ei-mobile-scene svg').count(),11);
+        assert.equal(await index.locator('.ei-mobile-connection svg:visible').count(),2);
       }
       assert.equal(await page.locator('[data-offer-card]').count(),4);
-      assert.equal(await page.locator('.offer-intro h2').innerText(),labels[lang].intro);
+      assert.equal(await page.locator('.offer-intro h2').textContent(),labels[lang].intro);
+      assert.equal(await page.locator('main > .store').isVisible(),false);
+      assert.equal(await index.locator('[data-ei-ending]').count(),2);
+      assert.equal(await index.locator('.ei-outcome-row').count(),5);
+      assert.equal(await index.locator('#servicewatch-product').isVisible(),true);
+      assert.equal(await index.locator('#exposure-snapshot').isVisible(),true);
+      assert.equal(await index.locator('#advanced-validation-product').isVisible(),true);
+      assert.equal(await index.locator('#network-security-assessment-sample').isVisible(),true);
+      assert.equal(await index.locator('#final-node .ei-outcome-art svg').count(),1);
+      assert.equal(await index.locator('.ei-faq details').count(),3);
+      await index.locator('.ei-faq summary').first().click();
+      assert.equal(await index.locator('.ei-faq details[open]').count(),1);
+      await index.locator('.ei-faq summary').first().click();
       assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),false);
-      assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),false);
+      assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),true);
       assert.equal(await page.locator('[data-buy-key]').count(),9);
       for(const link of await page.locator('[data-buy-key]').all()){
         assert.ok((await link.getAttribute('href')).endsWith('/contact.html?lang='+lang));
@@ -95,6 +111,8 @@ async function main(){
       assert.equal(notes.length,9);
       assert.ok(notes.every(note=>note.includes(labels[lang].note)));
       const freeChecks=page.locator('#exposure-snapshot #free-tools');
+      assert.equal(await freeChecks.evaluate(el=>el.open),true);
+      await freeChecks.locator('summary').click();
       assert.equal(await freeChecks.evaluate(el=>el.open),false);
       await freeChecks.locator('summary').click();
       assert.equal(await freeChecks.evaluate(el=>el.open),true);
@@ -132,7 +150,8 @@ async function main(){
       await index.locator('[data-ei-currency="USD"]').click();
       assert.equal(await first.locator('.ei-price').innerText(),'$33');
       assert.equal(await page.locator('#security-toolkits-product .offer-outcome').count(),0);
-      await page.locator('#security-toolkits-product .buy').click();
+      assert.equal(await page.locator('#security-toolkits-product').isVisible(),false);
+      await page.evaluate(()=>location.hash='#network-security-assessment-toolkit');
       assert.equal(new URL(page.url()).hash,'#network-security-assessment-toolkit');
       await page.waitForFunction(()=>document.querySelector('[data-ei-row="0"] details').open);
       await page.waitForFunction(()=>{
@@ -142,7 +161,8 @@ async function main(){
       });
       assert.equal(await page.locator('#planned-catalog').isVisible(),false);
       assert.equal(await index.locator('[data-ei-row="0"] .ei-purchase').isVisible(),true);
-      assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),false);
+      assert.equal(await page.locator('#network-security-assessment-sample').evaluate(el=>el.open),true);
+      await page.locator('#network-security-assessment-sample > summary').click();
       await page.locator('#network-security-assessment-sample > summary').click();
       assert.ok((await page.locator('[data-sample-download]').getAttribute('href')).includes('_'+lang.toUpperCase()+'_2026.pdf'));
       await page.locator('#servicewatch-product .sw-how').click();
