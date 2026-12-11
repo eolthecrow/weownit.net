@@ -72,3 +72,20 @@
   .briefing-page .bc-mobile-explore{max-width:100%;min-height:44px;white-space:normal;line-height:1.35}
   .briefing-page .bc-mobile-list :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
+
+/* Native mobile cinematic stack: ordinary page scrolling slides each opaque
+   scene over the previous one. No shared image state, pinned JS or scroll hijack. */
+@media(max-width:780px){
+  .briefing-page .bc-mobile-list{position:relative;--bc-mobile-height:calc(100vh - var(--bc-top));--bc-mobile-height:calc(100svh - var(--bc-top))}
+  .briefing-page .bc-mobile-probe{position:absolute;top:0;left:0;width:1px;height:var(--bc-mobile-height);visibility:hidden;pointer-events:none}
+  .briefing-page .bc-mobile-hint{margin:0 0 12px;color:var(--muted);font:.7rem/1.5 var(--mono)}
+  .briefing-page .bc-mobile-stop{height:1px;scroll-margin-top:calc(var(--bc-top) + 1px)}
+  .briefing-page .bc-mobile-stack{position:relative;isolation:isolate}
+  .briefing-page .bc-mobile-panel{width:100%;min-width:0}
+  .briefing-page .bc-mobile-cinematic .bc-mobile-scene{position:sticky;top:var(--bc-top);z-index:var(--bc-mobile-layer);min-height:var(--bc-mobile-height);display:flex;align-items:center;background:var(--bg);box-shadow:0 -1px 0 var(--line);overflow-anchor:none}
+  .briefing-page .bc-mobile-cinematic .bc-mobile-scene .bc-mobile-figure{margin:10px 0 12px}
+  .briefing-page .bc-mobile-cinematic .bc-mobile-scene .bc-mobile-photo{aspect-ratio:1648/928}
+}
+@media(max-width:780px) and (prefers-reduced-motion:reduce){
+  .briefing-page .bc-mobile-cinematic .bc-mobile-scene{position:static;min-height:0;display:block;box-shadow:none}
+}
