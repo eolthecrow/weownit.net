@@ -29,3 +29,24 @@
 .sb-card-action summary{cursor:pointer;width:fit-content}
 .sb-card-action p{margin:.35rem 0 0}
 @media(max-width:700px){.sb-priorities ul{grid-template-columns:1fr}}
+
+/* Mobile Briefing only. Desktop and shared navigation are unchanged. */
+@media(max-width:780px){
+  .briefing-page .sb-wrap{padding-inline:clamp(16px,5vw,24px)}
+  .briefing-page main.sb-wrap{padding-top:1.5rem;padding-bottom:2rem}
+  .briefing-page .sb-heading{margin-bottom:1.25rem}
+  .briefing-page .sb-heading h1,.briefing-page .sb-article-head h1{font-size:clamp(1.95rem,7.8vw,2.4rem);overflow-wrap:anywhere}
+  .briefing-page .sb-toolbar{gap:.65rem}
+  .briefing-page .sb-filters{gap:6px;min-width:0}
+  .briefing-page .sb-filters button{min-height:44px;padding:8px 10px;overflow-wrap:anywhere}
+  .briefing-page .sb-search-label input{font-size:16px;min-height:48px;padding:.65rem .5rem;border:1px solid var(--line);border-radius:3px}
+  .briefing-page .sb-priorities a{display:flex;align-items:center;min-height:44px;padding:6px 0;overflow-wrap:anywhere}
+  .briefing-page .sb-feature .sb-card-copy{padding:1rem}
+  .briefing-page .sb-feature-aside{display:block;border-left:0;border-top:1px solid var(--line);padding:.8rem 1rem}
+  .briefing-page .sb-feature-aside a,.briefing-page .sb-facts a,.briefing-page .sb-prose a,.briefing-page .sb-sources a{overflow-wrap:anywhere}
+  .briefing-page .sb-feature h2,.briefing-page .sb-card h3{overflow-wrap:anywhere}
+  .briefing-page .sb-card-action summary{display:flex;align-items:center;min-height:44px;width:100%;padding:5px 0}
+  .briefing-page .sb-read,.briefing-page .sb-back{min-height:44px}
+  .briefing-page .sb-prose{font-size:1rem;line-height:1.75;overflow-wrap:anywhere}
+  .briefing-page .sb-prose h2,.briefing-page .sb-support,.briefing-page .sb-sources,.briefing-page .sb-card[id]{scroll-margin-top:6rem}
+}
