@@ -73,7 +73,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    await page.locator('[data-sb-cat="0"]').click();
    // Restore the original archive state for the existing journey checks.
    const initialArchive=page.locator('[data-sb-archive]');
-   if(await initialArchive.evaluate(e=>e.open))await initialArchive.locator('summary').click();
+   if(await initialArchive.evaluate(e=>e.open))await initialArchive.locator(':scope > summary').click();
    await geometry(page);
    assert.equal(await page.locator('#sb-results .sb-card').count(),data.articles.length);assert.equal(await page.locator('meta[name=description]').getAttribute('content'),data.ui[lang].intro);
    const priorities = page.locator('.sb-priorities a');
