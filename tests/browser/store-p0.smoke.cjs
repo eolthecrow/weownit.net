@@ -215,6 +215,54 @@ async function main(){
       assert.deepEqual(errors,[]);
       await context.close();journeys++;
     }
+    // A validated, synthetic backend catalogue authorizes exactly the original
+    // checkout URLs, and a mismatched catalogue must fail closed. No payment is made.
+    const expected=[
+      ["Network Security Assessment Toolkit 2026",14900,2900,3300],
+      ["Network Automation & Compliance Toolkit 2026",17900,3500,3900],
+      ["Firewall Security & Hardening Toolkit 2026",17900,3500,3900],
+      ["Fortinet FortiGate Security Hardening Toolkit 2026",12900,2500,2900],
+      ["Palo Alto NGFW & Panorama Security Hardening Toolkit 2026",12900,2500,2900],
+      ["Check Point Gateway & Management Security Hardening Toolkit 2026",12900,2500,2900],
+      ["Network Architecture & Segmentation Toolkit 2026",19900,3900,4500],
+      ["Cybersecurity Incident Response Toolkit 2026",17900,3500,3900],
+      ["Troubleshooting & Incident Diagnostics Toolkit 2026",14900,2900,3300],
+      ["NIS2 Self-Assessment Toolkit Romania",12900,2500,2900],
+      ["Security Architecture & Engineering Field Guide",8900,1700,1900]
+    ];
+    for(const valid of [true,false]){
+      const context=await browser.newContext({viewport:{width:1440,height:900}});
+      const fixture=expected.map(([title,ron,eur,usd],i)=>({id:"00000000-0000-4000-8000-"+String(i+1).padStart(12,"0"),title,currency:"ron",unit_amount:ron,prices:[{currency:"ron",unit_amount:ron},{currency:"eur",unit_amount:eur},{currency:"usd",unit_amount:usd}]}));
+      if(!valid)fixture[0].prices[2].unit_amount++;
+      await context.route('**/*',route=>{
+        const url=route.request().url();
+        if(url==='https://checkout.weownit.net/catalog')return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({products:fixture})});
+        return url.startsWith(base+'/')?route.continue():route.abort();
+      });
+      const page=await context.newPage();
+      const response=page.waitForResponse(r=>r.url()==='https://checkout.weownit.net/catalog');
+      await page.goto(base+'/store.html?lang=en');
+      await response;
+      await page.waitForSelector('#engineering-index');
+      const index=page.locator('#engineering-index');
+      if(valid)await page.waitForFunction(()=>document.querySelectorAll('#engineering-index .ei-purchase[href^="https://checkout.weownit.net/buy/"]').length===11);
+      else {
+        // Wait for the response handler and subsequent mutation-observer frame.
+        await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+        assert.equal(await index.locator('.ei-purchase[href^="https://checkout.weownit.net/buy/"]').count(),0);
+      }
+      for(let i=0;i<11;i++){
+        const link=index.locator('[data-ei-row="'+i+'"] .ei-purchase');
+        assert.equal(await link.getAttribute('href'),valid?'https://checkout.weownit.net/buy/'+fixture[i].id+'?lang=en':'contact.html?lang=en');
+      }
+      if(valid){
+        await index.locator('[data-ei-row="0"] summary').click();
+        assert.ok(await index.locator('[data-ei-row="0"] .ei-price-note').isVisible());
+        await page.locator('.lang-switch [data-lang="fr"]').click();
+        await page.waitForFunction(()=>document.querySelector('[data-ei-row="0"] .ei-purchase').href.endsWith('?lang=fr'));
+      }
+      await context.close();
+    }
   }finally{await browser.close();server.close();}
   console.log(JSON.stringify({productJourneys:journeys,widths:[360,390,430,1440],languages:['en','ro','fr'],offers:4,checkout:'disabled',legacyProvider:'removed',overflow:'none'}));
 }
