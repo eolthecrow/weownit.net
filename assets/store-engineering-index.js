@@ -18,6 +18,25 @@
     fr:{heading:["La sécurité.","En pratique."],intro:"Ressources techniques pour la sécurité réseau, l’architecture, le durcissement, la conformité et la réponse aux incidents.",explore:"Explorer les 11 produits",more:"Contrôles gratuits & ServiceWatch",tag:"Produits / Engineering Index",categories:["Les 11","Évaluation","Firewall","Architecture","Incidents","Conformité","Guide"],stage:"Système d’ingénierie connecté",play:"Lancer le parcours",pause:"Pause",hint:"Faites défiler pour explorer le système. Sélectionnez une étape pour naviguer.",view:"Voir le produit et sa disponibilité",ask:"Vérifier la disponibilité",scope:"Périmètre et limites",deliver:"Livrables",listed:"ressources · Prix affichés",currency:"Devise du prix",filter:"Catégorie de produit",scene:["Preuves et évaluation","Flux d’automatisation","Périmètre firewall","Revue FortiGate","Gouvernance PAN-OS","Gateway et gestion","Segmentation réseau","Gestion des incidents","Chronologie diagnostic","Évaluation NIS2","Guide d’ingénierie"],nodes:[["ACTIFS","PREUVES","RISQUE","RETEST"],["INVENTAIRE","PRÉ-TEST","CHANGEMENT","POST-TEST"],["ACCÈS","POLITIQUE","NAT / VPN","VÉRIFIER"],["ADMIN","FORTIGATE","POLITIQUE","JOURNAUX"],["PANORAMA","PAN-OS","POLITIQUE / LOG"],["GESTION","GATEWAY","GAIA / RÈGLES"],["CORE","DMZ","APP","DONNÉES"],["TRIAGE","ISOLER","REPRISE","REVUE"],["TRACE","CAPTURE","HYPOTHÈSE","RETEST"],["BASIQUE","IMPORTANT","ESSENTIEL"],["DESIGN","DNS / TLS","CHANGEMENT","PREUVES"]]}
   };
   const keys=["all","assessment","firewall","architecture","incident","compliance","guide"];
+  const journey={
+    en:{details:"What's included & scope",format:"Digital resource",framework:"Frameworks & guidance",buy:"Buy securely with Stripe",ask:"Ask about availability",priceNote:"Choose currency in secure checkout. Taxes and final total are shown before payment.",scope:["Requires environment-specific evidence; not an automated scanner.","Offline synthetic lab; no production device execution or hosted runner validation.","Vendor-neutral review; separate vendor procedures are not included.","No standalone FortiManager/FortiAnalyzer assessment or live HA validation.","Targeted Panorama governance only; no live commit/push or failover tests.","No installation, hotfix deployment or live ClusterXL tests.","No automatic discovery, configuration generation or proof of live isolation.","Owner review required for notification decisions; no staffed response or monitoring.","Commands and captures require an authorized operator.","Use the official DNSC instrument for full assessment and submission.","Reference guide; does not execute changes or certify compliance."]},
+    ro:{details:"Conținut și domeniu",format:"Resursă digitală",framework:"Standarde și recomandări",buy:"Cumpără securizat prin Stripe",ask:"Întreabă despre disponibilitate",priceNote:"Alege moneda în checkout. Taxele și totalul final sunt afișate înainte de plată.",scope:["Necesită dovezi specifice mediului; nu este un scanner automat.","Laborator sintetic offline; fără execuție pe echipamente de producție sau validare a runnerelor găzduite.","Revizuire neutră față de furnizor; nu include proceduri separate pe furnizori.","Fără evaluare autonomă FortiManager/FortiAnalyzer sau validare HA live.","Verificări Panorama punctuale; fără teste live de commit/push sau failover.","Fără instalare, hotfix sau teste ClusterXL live.","Fără descoperire automată, generare de configurații sau dovada izolării live.","Deciziile de notificare necesită revizuire; fără monitorizare sau echipă de intervenție.","Comenzile și capturile necesită un operator autorizat.","Utilizează instrumentul oficial DNSC pentru evaluarea completă și transmitere.","Ghid de referință; nu execută schimbări și nu certifică conformitatea."]},
+    fr:{details:"Contenu et périmètre",format:"Ressource numérique",framework:"Référentiels et recommandations",buy:"Acheter avec Stripe",ask:"Vérifier la disponibilité",priceNote:"Choisissez la devise au paiement sécurisé. Taxes et total sont affichés avant de payer.",scope:["Preuves propres à l’environnement requises ; pas de scanner automatisé.","Laboratoire synthétique hors ligne ; aucune exécution en production ni validation des runners hébergés.","Revue indépendante du fournisseur ; procédures spécifiques non incluses.","Pas d’évaluation autonome FortiManager/FortiAnalyzer ni de validation HA réelle.","Vérifications Panorama ciblées ; pas de tests réels de commit/push ou bascule.","Pas d’installation, de correctifs ni de tests ClusterXL réels.","Pas de découverte automatique, de génération de configurations ni de preuve d’isolation réelle.","Décisions de notification à valider ; pas de surveillance ni de service d’intervention.","Commandes et captures réservées à un opérateur autorisé.","Utilisez l’outil officiel DNSC pour l’évaluation complète et la soumission.","Guide de référence ; n’exécute pas de changements et ne certifie pas la conformité."]}
+  };
+  const journeyLang=()=>journey[document.documentElement.lang]||journey.en;
+  // Only the existing fail-closed checkout module may authorize a purchase URL.
+  function purchase(e){
+    const original=e.source.querySelector("[data-buy-key],[data-nis2-buy],[data-field-guide-buy]");
+    const code=document.documentElement.lang;
+    const fallback={href:"contact.html?lang="+encodeURIComponent(code),live:false};
+    if(!original||original.classList.contains("is-contact")||e.source.closest("[data-product-family]")?.hidden)return fallback;
+    try{
+      const url=new URL(original.href);
+      if(url.origin==="https://checkout.weownit.net"&&/^\/buy\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(url.pathname)&&url.searchParams.get("lang")===code&&!url.username&&!url.password&&!url.hash)
+        return {href:url.href,live:true};
+    }catch(_){}
+    return fallback;
+  }
   const lang=()=>words[document.documentElement.lang]||words.en;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   // Shared axonometric projection, matching the approved Motion Edition.
@@ -59,7 +78,7 @@
   q(".ei-hero-art").innerHTML='<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path class="ei-hero-connection" d="'+heroConnection+'" stroke="#457b77" fill="none"/><path class="ei-packet ei-hero-pulse" d="'+heroConnection+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+heroDrawing+'<path class="ei-hero-outline" d="M260 32 464 129 260 226 56 129Z" stroke="#6ce2c7" stroke-width="1" stroke-dasharray="3 6" fill="none" opacity=".7"/></svg>';
   q(".ei-filters").innerHTML=keys.map(k=>'<button type="button" data-ei-filter="'+k+'"></button>').join("");
   q(".ei-currency").innerHTML=["USD","EUR","RON"].map(k=>'<button type="button" data-ei-currency="'+k+'">'+k+'</button>').join("");
-  q(".ei-items").innerHTML=entries.map(e=>'<article class="ei-row" id="ei-product-'+e.i+'" data-ei-row="'+e.i+'"><div class="ei-entry"><span class="ei-num">'+pad(e.i)+'</span><div><div class="ei-title"><h2></h2><span class="ei-price"></span></div><p class="ei-description"></p><ul class="ei-deliverables"></ul><p class="ei-scope"></p><a class="ei-link"></a></div></div><div class="ei-mobile-scene"></div></article>').join("");
+  q(".ei-items").innerHTML=entries.map(e=>'<article class="ei-row" id="ei-product-'+e.i+'" data-ei-row="'+e.i+'"><div class="ei-entry"><span class="ei-num">'+pad(e.i)+'</span><div><div class="ei-title"><h2></h2><span class="ei-price"></span></div><p class="ei-description"></p><p class="ei-format ei-caption"></p><details class="ei-details"><summary></summary><div class="ei-details-body"><h3 class="ei-delivery-title"></h3><ul class="ei-deliverables"></ul><h3 class="ei-scope-title"></h3><p class="ei-scope"></p><div class="ei-framework"></div><p class="ei-checkout-note"></p><a class="ei-link ei-purchase"></a><p class="ei-price-note"></p></div></details></div></div><div class="ei-mobile-scene"></div></article>').join("");
   store.before(root);hero.classList.add("ei-replaced");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let filter="all",shown=[],cameraY=126,targetY=126,frame=0,playFrame=0,running=false,lastTime=0,previousLanguage="",queued=false;
@@ -77,21 +96,30 @@
   function focus(){if(!shown.length)return;const a=Math.max(230,innerHeight*.53),centers=shown.map(e=>{const r=row(e).getBoundingClientRect();return r.top+r.height/2});let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;const idx=p+frac,active=shown[Math.min(shown.length-1,Math.round(idx))];targetY=126-idx*spacing;const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
     entries.forEach(e=>row(e).classList.toggle("active",e===active));qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));q(".ei-stage h3").textContent=lang().scene[active.i];q(".ei-stage-count").textContent=pad(active.i)+" / 11";if(!frame)frame=requestAnimationFrame(draw)}
   function sync(){
-    const t=lang(),code=document.documentElement.lang,changed=code!==previousLanguage;previousLanguage=code;
+    const t=lang(),j=journeyLang(),code=document.documentElement.lang,changed=code!==previousLanguage;previousLanguage=code;
     if(changed){stop();q(".ei-tagline").textContent=t.tag;q(".ei-heading h1").innerHTML=esc(t.heading[0])+"<br><em>"+esc(t.heading[1])+"</em>";q(".ei-intro").textContent=t.intro;q(".ei-explore").textContent=t.explore+" ↓";q(".ei-more").textContent=t.more+" ↓";q(".ei-stage-label").textContent=t.stage;q(".ei-caption").textContent=t.hint;q(".ei-filters").setAttribute("aria-label",t.filter);q(".ei-currency").setAttribute("aria-label",t.currency);qa("[data-ei-filter]").forEach((b,i)=>b.textContent=t.categories[i])}
     const pricing=archive.querySelector('#store-currency-picker button[aria-pressed="true"]');
     qa("[data-ei-currency]").forEach(b=>{b.disabled=!pricing;b.setAttribute("aria-pressed",String(!!pricing&&b.textContent===pricing.textContent))});
     entries.forEach(e=>{
-      const r=row(e),s=e.source;const family=s.closest("[data-product-family]"),optionalHidden=!!family&&family.hidden;
+      const r=row(e),s=e.source;
       r.querySelector("h2").textContent=s.querySelector(".product-title").textContent;
       r.querySelector(".ei-price").textContent=s.querySelector(".price").textContent;
       r.querySelector(".ei-description").textContent=s.querySelector(".desc").textContent;
+      r.querySelector(".ei-format").textContent=s.querySelector(".status")?.textContent||j.format;
+      r.querySelector(".ei-details summary").textContent=j.details;
+      r.querySelector(".ei-delivery-title").textContent=t.deliver;
+      r.querySelector(".ei-scope-title").textContent=t.scope;
       const list=r.querySelector(".ei-deliverables");list.setAttribute("aria-label",t.deliver);list.replaceChildren(...Array.from(s.querySelectorAll(".features li")).map(x=>{const li=document.createElement("li");li.textContent=x.textContent;return li}));
-      const note=s.querySelector(".checkout-note");r.querySelector(".ei-scope").textContent=note?note.textContent:"";
-      const link=r.querySelector(".ei-link");
-      // Optional unreleased products may be previewed, but never expose their gated purchase links.
-      if(optionalHidden){link.href="contact.html?lang="+encodeURIComponent(code);link.textContent=t.ask+" ↗"}
-      else{link.href="#"+e.id;link.textContent=t.view+" ↗"}
+      r.querySelector(".ei-scope").textContent=j.scope[e.i];
+      const framework=r.querySelector(".ei-framework"),notice=s.querySelector(".notice");
+      const chips=notice?Array.from(notice.querySelectorAll(".framework-chip"),x=>x.textContent):[];
+      framework.textContent=chips.length?j.framework+": "+chips.join(" · "):notice?.textContent||"";
+      const note=s.querySelector(".checkout-note");
+      r.querySelector(".ei-checkout-note").textContent=note?.textContent||"";
+      const link=r.querySelector(".ei-link"),p=purchase(e);
+      link.href=p.href;link.textContent=(p.live?j.buy:j.ask)+" ↗";
+      link.classList.toggle("ei-contact",!p.live);
+      r.querySelector(".ei-price-note").textContent=p.live?j.priceNote:"";
       if(changed)r.querySelector(".ei-mobile-scene").innerHTML=svg(objects(e.i));
     });
     if(changed)world();
@@ -107,5 +135,29 @@
   let scrollQueued=false;addEventListener("scroll",()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}},{passive:true});addEventListener("resize",focus);
   const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;const old=previousLanguage;sync();if(old!==previousLanguage)applyFilter()})}};
   const observer=new MutationObserver(schedule);observer.observe(archive,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden","href","aria-pressed"]});observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  // Preserve old deep links without requiring a second visible catalogue.
+  function openLegacyProduct(){
+    let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){return}
+    if(id===archive.id){
+      requestAnimationFrame(()=>q("#engineering-products").scrollIntoView({block:"start",behavior:"instant"}));return;
+    }
+    const e=entries.find(x=>x.id===id);
+    if(!e)return;
+    if(row(e).hidden){filter="all";applyFilter()}
+    row(e).querySelector(".ei-details").open=true;
+    requestAnimationFrame(()=>{row(e).scrollIntoView({block:"start",behavior:"instant"});focus()});
+  }
+  qa(".ei-details").forEach(d=>d.addEventListener("toggle",()=>{
+    if(d.open){stop();qa(".ei-details").forEach(other=>{if(other!==d)other.open=false})}
+    focus();
+  }));
+  entries.forEach(e=>row(e).querySelector(".ei-link").addEventListener("click",ev=>{
+    stop();const p=purchase(e),link=ev.currentTarget;link.href=p.href;
+  }));
   sync();applyFilter();
+  // Keep the original localized data and pricing/checkout selectors intact, but
+  // remove the duplicate catalogue from layout and accessibility navigation.
+  archive.classList.add("ei-source");
+  addEventListener("hashchange",openLegacyProduct);
+  openLegacyProduct();
 })();
