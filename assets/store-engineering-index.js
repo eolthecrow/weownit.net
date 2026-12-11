@@ -1,0 +1,108 @@
+/* Progressive enhancement of the existing store. No independent prices, payment actions or availability gates. */
+(() => {
+  "use strict";
+  const archive=document.getElementById("planned-catalog"), hero=document.querySelector("main > .hero"), store=document.querySelector("main > .store");
+  if(!archive||!hero||!store)return;
+  const entries=[
+    ["network-security-assessment-toolkit","assessment"],["network-automation-compliance-toolkit","compliance"],
+    ["firewall-security-hardening-toolkit","firewall"],["fortinet-hardening-toolkit","firewall"],
+    ["palo-alto-hardening-toolkit","firewall"],["check-point-hardening-toolkit","firewall"],
+    ["network-architecture-segmentation-toolkit","architecture"],["incident-response-toolkit","incident"],
+    ["troubleshooting-diagnostics-toolkit","incident"],["nis2-ro","compliance"],
+    ["security-architecture-engineering-field-guide","guide"]
+  ].map(([id,category],i)=>({id,category,i,source:document.getElementById(id)}));
+  if(entries.some(e=>!e.source||!e.source.querySelector(".product-title")||!e.source.querySelector(".price")))return;
+  const words={
+    en:{heading:["Security work.","Made practical."],intro:"Technical resources for network security, architecture, hardening, compliance and incident response.",explore:"Explore all 11 products",more:"Free checks & ServiceWatch",tag:"Products / Engineering Index",categories:["All 11","Assessment","Firewall","Architecture","Response","Compliance","Field guide"],stage:"Connected engineering system",play:"Play journey",pause:"Pause journey",hint:"Scroll to move through the system. Select a step to jump.",view:"View product & availability",ask:"Ask about availability",scope:"Scope & limitations",deliver:"Deliverables",listed:"resources · Listed prices",currency:"Price currency",filter:"Product category",scene:["Evidence & assessment","Automation pipeline","Firewall boundary","FortiGate review","PAN-OS governance","Gateway & management","Network segmentation","Incident workflow","Diagnostic timeline","NIS2 assurance","Engineering reference"],nodes:[["ASSETS","EVIDENCE","RISK","RETEST"],["INVENTORY","PRE-CHECK","CHANGE","POST-CHECK"],["ACCESS","POLICY","NAT / VPN","VERIFY"],["ADMIN","FORTIGATE","POLICY","LOGS"],["PANORAMA","PAN-OS","POLICY / LOGS"],["MANAGEMENT","GATEWAY","GAIA / RULES"],["CORE","DMZ","APP","DATA"],["TRIAGE","CONTAIN","RECOVER","REVIEW"],["TRACE","CAPTURE","HYPOTHESIS","RETEST"],["BASIC","IMPORTANT","ESSENTIAL"],["DESIGN","DNS / TLS","CHANGE","EVIDENCE"]]},
+    ro:{heading:["Securitate.","Aplicată în practică."],intro:"Resurse tehnice pentru securitatea rețelelor, arhitectură, hardening, conformitate și răspuns la incidente.",explore:"Explorează toate cele 11 produse",more:"Verificări gratuite & ServiceWatch",tag:"Produse / Engineering Index",categories:["Toate 11","Evaluare","Firewall","Arhitectură","Incidente","Conformitate","Ghid"],stage:"Sistem de inginerie interconectat",play:"Pornește turul",pause:"Pauză",hint:"Derulează pentru a explora sistemul. Alege o etapă pentru navigare.",view:"Vezi produsul și disponibilitatea",ask:"Întreabă despre disponibilitate",scope:"Domeniu și limite",deliver:"Livrabile",listed:"resurse · Prețuri afișate",currency:"Moneda prețului",filter:"Categoria produsului",scene:["Dovezi și evaluare","Flux de automatizare","Perimetru firewall","Revizuire FortiGate","Guvernanță PAN-OS","Gateway și management","Segmentarea rețelei","Flux de incidente","Cronologie diagnostic","Evaluare NIS2","Ghid de inginerie"],nodes:[["ACTIVE","DOVEZI","RISC","RETEST"],["INVENTAR","PRE-TEST","SCHIMBARE","POST-TEST"],["ACCES","POLITICI","NAT / VPN","VERIFICĂ"],["ADMIN","FORTIGATE","POLITICI","JURNALE"],["PANORAMA","PAN-OS","POLITICI / LOG"],["MANAGEMENT","GATEWAY","GAIA / REGULI"],["CORE","DMZ","APP","DATE"],["TRIAJ","IZOLARE","RECUPERARE","REVIZUIRE"],["TRASĂ","CAPTURĂ","IPOTEZĂ","RETEST"],["BAZĂ","IMPORTANT","ESENȚIAL"],["DESIGN","DNS / TLS","SCHIMBARE","DOVEZI"]]},
+    fr:{heading:["La sécurité.","En pratique."],intro:"Ressources techniques pour la sécurité réseau, l’architecture, le durcissement, la conformité et la réponse aux incidents.",explore:"Explorer les 11 produits",more:"Contrôles gratuits & ServiceWatch",tag:"Produits / Engineering Index",categories:["Les 11","Évaluation","Firewall","Architecture","Incidents","Conformité","Guide"],stage:"Système d’ingénierie connecté",play:"Lancer le parcours",pause:"Pause",hint:"Faites défiler pour explorer le système. Sélectionnez une étape pour naviguer.",view:"Voir le produit et sa disponibilité",ask:"Vérifier la disponibilité",scope:"Périmètre et limites",deliver:"Livrables",listed:"ressources · Prix affichés",currency:"Devise du prix",filter:"Catégorie de produit",scene:["Preuves et évaluation","Flux d’automatisation","Périmètre firewall","Revue FortiGate","Gouvernance PAN-OS","Gateway et gestion","Segmentation réseau","Gestion des incidents","Chronologie diagnostic","Évaluation NIS2","Guide d’ingénierie"],nodes:[["ACTIFS","PREUVES","RISQUE","RETEST"],["INVENTAIRE","PRÉ-TEST","CHANGEMENT","POST-TEST"],["ACCÈS","POLITIQUE","NAT / VPN","VÉRIFIER"],["ADMIN","FORTIGATE","POLITIQUE","JOURNAUX"],["PANORAMA","PAN-OS","POLITIQUE / LOG"],["GESTION","GATEWAY","GAIA / RÈGLES"],["CORE","DMZ","APP","DONNÉES"],["TRIAGE","ISOLER","REPRISE","REVUE"],["TRACE","CAPTURE","HYPOTHÈSE","RETEST"],["BASIQUE","IMPORTANT","ESSENTIEL"],["DESIGN","DNS / TLS","CHANGEMENT","PREUVES"]]}
+  };
+  const keys=["all","assessment","firewall","architecture","incident","compliance","guide"];
+  const lang=()=>words[document.documentElement.lang]||words.en;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  // Shared axonometric projection, matching the approved Motion Edition.
+  const project=(x,y,z=0)=>[260+(x-y)*.90,126+(x+y)*.43-z];
+  const P=(...a)=>project(...a).map(n=>n.toFixed(1)).join(",");
+  const poly=(p,f,s="#426c6a")=>'<polygon points="'+p.map(a=>P(...a)).join(" ")+'" fill="'+f+'" stroke="'+s+'" stroke-width=".8" stroke-linejoin="round"/>';
+  function box(x,y,z,w,d,h,a="#6ce2c7",dark=false){
+    const t=[x,y,z+h],b=[x+w,y,z+h],c=[x+w,y+d,z+h],e=[x,y+d,z+h];
+    return poly([b,c,[x+w,y+d,z],[x+w,y,z]],dark?"#12282d":"#1a3e45",a)+poly([c,e,[x,y+d,z],[x+w,y+d,z]],dark?"#0c2027":"#102b33",a)+poly([t,b,c,e],dark?"#1a343b":"#23464b",a);
+  }
+  const line=(a,b,color="#6ce2c7",w=1)=>'<path d="M'+P(...a)+' L'+P(...b)+'" stroke="'+color+'" stroke-width="'+w+'" fill="none"/>';
+  function label(x,y,z,t){const [u,v]=project(x,y,z);return '<text x="'+u+'" y="'+v+'" text-anchor="middle">'+esc(t)+'</text>'}
+  function rack(x,y,z,w=42,d=34,h=45){let s=box(x,y,z,w,d,h,"#6ce2c7",true);for(let n=8;n<h;n+=9){s+=line([x+4,y+d+.3,z+n],[x+w-4,y+d+.3,z+n],"#3e7777",1.2)+line([x+w-9,y+d+.5,z+n+2],[x+w-5,y+d+.5,z+n+2],"#6ce2c7",2)}return s}
+  function board(x,y,z,w=60,d=30,h=3){let s=box(x,y,z,w,d,h);for(let j=7;j<w-5;j+=10)s+=line([x+j,y+5,z+h+.1],[x+j,y+d-5,z+h+.1],"#7ab5a8",.8);return s}
+  function screen(x,y,z,w=65,h=45){let s=box(x,y,z,w,4,h,"#76b7ad",true),v=[10,18,14,30,24,36];for(let j=0;j<5;j++)s+=line([x+8+j*(w-17)/5,y+4.3,z+v[j]],[x+8+(j+1)*(w-17)/5,y+4.3,z+v[j+1]],"#6ce2c7",1.5);return s}
+  function cable(a,b){return line(a,b,"#437e78",2)+'<path class="ei-packet" d="M'+P(...a)+' L'+P(...b)+'" fill="none" stroke="#6ce2c7" stroke-width="2"/>'}
+  function plinth(){let s=box(-122,-84,-12,244,168,12,"#457b77",true);for(let x=-100;x<=100;x+=25)s+=line([x,-81,.2],[x,81,.2],"#355d60",.6);for(let y=-75;y<=75;y+=25)s+=line([-119,y,.2],[119,y,.2],"#355d60",.6);return s}
+  function objects(i){let s="",n=lang().nodes[i];
+    if(i===0){s=screen(-90,-45,0,65,56)+board(-90,19,0,65,42)+board(17,-45,0,65,42)+board(17,19,0,65,42)+label(-57,-45,62,n[0])+label(-57,67,0,n[1])+label(49,-50,0,n[2])+label(49,67,0,n[3])}
+    else if(i===1){for(let j=0;j<4;j++){let x=-105+j*55;s+=rack(x,-18,0,38,38,24+j*5)+label(x+19,27,0,n[j]);if(j<3)s+=cable([x+38,0,2],[x+55,0,2])}}
+    else if(i===2){for(let j=0;j<3;j++)for(let k=0;k<5;k++)s+=box(-68+k*27,-8,j*13,26,12,12,"#b88369",true);s+=rack(-103,-67,0,35,34,26)+rack(62,34,0,35,34,28)+label(0,-10,47,n[1]+" / "+n[2])+label(-85,-28,0,n[0])+label(80,76,0,n[3])}
+    else if(i===3){s=rack(-65,-22,0,130,45,38)+label(0,3,47,n[1])+board(-100,-65,0,42,30)+board(60,40,0,42,30)+label(-79,-70,0,n[0])+label(81,78,0,n[3])+cable([-79,-35,1],[-32,-22,1])+cable([32,23,1],[81,40,1])}
+    else if(i===4||i===5){s=rack(-38,-60,0,76,33,49)+label(0,-43,58,n[0])+rack(-84,22,0,66,34,28)+rack(22,22,0,66,34,28)+label(-51,59,0,n[1])+label(55,59,0,n[2])+cable([0,-27,1],[0,9,1])+cable([0,9,1],[-51,22,1])+cable([0,9,1],[55,22,1])}
+    else if(i===6){s=rack(-25,-56,0,50,35,30)+label(0,-39,40,n[0]);for(let j=0;j<3;j++){let x=-105+j*70;s+=box(x,20,0,55,50,5,"#65a99e")+rack(x+11,29,5,32,28,21)+label(x+27,75,0,n[j+1])+cable([0,-21,1],[x+27,20,1])}}
+    else if(i===7){for(let j=0;j<4;j++){let x=j%2*104-76,y=Math.floor(j/2)*67-55;s+=box(x,y,0,55,39,12,j===1?"#e4ad85":"#6ce2c7",true)+label(x+28,y+20,19,n[j]);if(j%2===0)s+=cable([x+55,y+20,2],[x+104,y+20,2])}s+=cable([55,-16,2],[55,12,2])}
+    else if(i===8){s=screen(-65,-40,0,130,58)+label(0,-40,67,n[0]);for(let j=0;j<3;j++){let x=-90+j*66;s+=board(x,32,0,47,30)+label(x+23,68,0,n[j+1])}}
+    else if(i===9){for(let j=0;j<3;j++){let x=-100+j*70;s+=box(x,-20,0,52,55,15+j*16,"#70b3a5",true)+label(x+26,7,23+j*16,[13,22,29][j])+label(x+26,42,0,n[j])}}
+    else{for(let j=0;j<3;j++)s+=box(-76,-45,j*12,150,90,9,"#65a99e",true);s+=board(-54,-30,36,105,60)+label(0,0,48,n[0]) +label(0,52,1,n.slice(1).join(" / "))}
+    return s;
+  }
+  const svg=(drawing)=>'<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false">'+plinth()+drawing+'</svg>';
+  const root=document.createElement("section");root.id="engineering-index";root.className="wrap";
+  root.innerHTML='<div class="ei-heading"><div><div class="ei-tag ei-tagline"></div><h1></h1><p class="ei-intro"></p><a class="ei-action ei-explore" href="#engineering-products"></a><a class="ei-action secondary ei-more" href="#exposure-snapshot"></a></div><div class="ei-hero-art"></div></div><div id="engineering-products" class="ei-toolbar"><div class="ei-filters" role="group"></div><div class="ei-currency" role="group"></div></div><p class="ei-count"></p><div class="ei-layout"><div class="ei-items"></div><aside class="ei-stage"><div class="ei-stage-top"><div><div class="ei-tag ei-stage-label"></div><h3></h3></div><button type="button" class="ei-play" aria-pressed="false"></button></div><div class="ei-screen"><svg viewBox="0 0 520 520" aria-hidden="true" focusable="false"><defs><linearGradient id="eiFade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="black"/><stop offset=".13" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="eiMask"><rect width="520" height="520" fill="url(#eiFade)"/></mask></defs><g mask="url(#eiMask)"><g class="ei-camera"></g></g><path d="M16 40V18H38M482 18H504V40M16 480V502H38M482 480V502H504" fill="none" stroke="#48716f"/></svg></div><div class="ei-stage-foot"><div class="ei-steps"></div><span class="ei-tag ei-stage-count"></span></div><p class="ei-caption"></p></aside></div>';
+  const q=s=>root.querySelector(s),qa=s=>Array.from(root.querySelectorAll(s));
+  const pad=i=>String(i+1).padStart(2,"0");
+  q(".ei-hero-art").innerHTML=svg(box(-95,-62,0,190,124,20,"#5ea69e",true)+box(-70,-46,20,140,92,18,"#6ce2c7",true)+box(-44,-32,38,88,64,35,"#6ce2c7",true)+label(0,0,84,"ENGINEERING INDEX")+label(0,34,39,"11 RESOURCES"));
+  q(".ei-filters").innerHTML=keys.map(k=>'<button type="button" data-ei-filter="'+k+'"></button>').join("");
+  q(".ei-currency").innerHTML=["USD","EUR","RON"].map(k=>'<button type="button" data-ei-currency="'+k+'">'+k+'</button>').join("");
+  q(".ei-items").innerHTML=entries.map(e=>'<article class="ei-row" id="ei-product-'+e.i+'" data-ei-row="'+e.i+'"><div class="ei-entry"><span class="ei-num">'+pad(e.i)+'</span><div><div class="ei-title"><h2></h2><span class="ei-price"></span></div><p class="ei-description"></p><ul class="ei-deliverables"></ul><p class="ei-scope"></p><a class="ei-link"></a></div></div><div class="ei-mobile-scene"></div></article>').join("");
+  store.before(root);hero.classList.add("ei-replaced");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  let filter="all",shown=[],cameraY=126,targetY=126,frame=0,playFrame=0,running=false,lastTime=0,previousLanguage="",queued=false;
+  const spacing=258, row=e=>q('[data-ei-row="'+e.i+'"]');
+  function stop(){running=false;cancelAnimationFrame(playFrame);q(".ei-play").textContent=lang().play+" ▷";q(".ei-play").setAttribute("aria-pressed","false")}
+  function jump(e){stop();row(e).scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"center"})}
+  function world(){
+    shown=entries.filter(e=>!row(e).hidden);const end=(shown.length-1)*spacing+335,d="M260 -65 V"+end;
+    q(".ei-camera").innerHTML='<path d="'+d+'" stroke="#315c5c" stroke-width="4" fill="none"/><path class="ei-packet" d="'+d+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+shown.map((e,j)=>'<g transform="translate(0 '+j*spacing+')"><g class="ei-layer" data-ei-layer="'+e.i+'"><g class="ei-surface">'+plinth()+objects(e.i)+'</g><path class="ei-ring" d="M260 32 464 129 260 226 56 129Z" stroke="#6ce2c7" stroke-dasharray="3 7" fill="none"/><text x="260" y="245" text-anchor="middle">'+pad(e.i)+' / '+esc(lang().scene[e.i].toUpperCase())+'</text></g></g>').join("");
+    q(".ei-steps").innerHTML=shown.map(e=>'<button type="button" data-ei-jump="'+e.i+'" aria-label="'+esc(e.source.querySelector(".product-title").textContent)+'">'+pad(e.i)+'</button>').join("");
+    qa("[data-ei-jump]").forEach(b=>b.addEventListener("click",()=>jump(entries[+b.dataset.eiJump])));
+    focus();if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw();
+  }
+  function draw(){frame=0;cameraY=reduced.matches?targetY:cameraY+(targetY-cameraY)*.18;if(Math.abs(cameraY-targetY)<.12)cameraY=targetY;q(".ei-camera").setAttribute("transform","translate(0 "+cameraY.toFixed(2)+")");if(cameraY!==targetY)frame=requestAnimationFrame(draw)}
+  function focus(){if(!shown.length)return;const a=Math.max(230,innerHeight*.53),centers=shown.map(e=>{const r=row(e).getBoundingClientRect();return r.top+r.height/2});let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;const idx=p+frac,active=shown[Math.min(shown.length-1,Math.round(idx))];targetY=126-idx*spacing;const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
+    entries.forEach(e=>row(e).classList.toggle("active",e===active));qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));q(".ei-stage h3").textContent=lang().scene[active.i];q(".ei-stage-count").textContent=pad(active.i)+" / 11";if(!frame)frame=requestAnimationFrame(draw)}
+  function sync(){
+    const t=lang(),code=document.documentElement.lang,changed=code!==previousLanguage;previousLanguage=code;
+    if(changed){stop();q(".ei-tagline").textContent=t.tag;q(".ei-heading h1").innerHTML=esc(t.heading[0])+"<br><em>"+esc(t.heading[1])+"</em>";q(".ei-intro").textContent=t.intro;q(".ei-explore").textContent=t.explore+" ↓";q(".ei-more").textContent=t.more+" ↓";q(".ei-stage-label").textContent=t.stage;q(".ei-caption").textContent=t.hint;q(".ei-filters").setAttribute("aria-label",t.filter);q(".ei-currency").setAttribute("aria-label",t.currency);qa("[data-ei-filter]").forEach((b,i)=>b.textContent=t.categories[i])}
+    const pricing=archive.querySelector('#store-currency-picker button[aria-pressed="true"]');
+    qa("[data-ei-currency]").forEach(b=>{b.disabled=!pricing;b.setAttribute("aria-pressed",String(!!pricing&&b.textContent===pricing.textContent))});
+    entries.forEach(e=>{
+      const r=row(e),s=e.source;const family=s.closest("[data-product-family]"),optionalHidden=!!family&&family.hidden;
+      r.querySelector("h2").textContent=s.querySelector(".product-title").textContent;
+      r.querySelector(".ei-price").textContent=s.querySelector(".price").textContent;
+      r.querySelector(".ei-description").textContent=s.querySelector(".desc").textContent;
+      const list=r.querySelector(".ei-deliverables");list.setAttribute("aria-label",t.deliver);list.replaceChildren(...Array.from(s.querySelectorAll(".features li")).map(x=>{const li=document.createElement("li");li.textContent=x.textContent;return li}));
+      const note=s.querySelector(".checkout-note");r.querySelector(".ei-scope").textContent=note?note.textContent:"";
+      const link=r.querySelector(".ei-link");
+      // Optional unreleased products may be previewed, but never expose their gated purchase links.
+      if(optionalHidden){link.href="contact.html?lang="+encodeURIComponent(code);link.textContent=t.ask+" ↗"}
+      else{link.href="#"+e.id;link.textContent=t.view+" ↗"}
+      if(changed)r.querySelector(".ei-mobile-scene").innerHTML=svg(objects(e.i));
+    });
+    if(changed)world();
+  }
+  function applyFilter(){stop();entries.forEach(e=>row(e).hidden=filter!=="all"&&e.category!==filter);qa("[data-ei-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.eiFilter===filter)));q(".ei-count").textContent=entries.filter(e=>!row(e).hidden).length+" / 11 "+lang().listed;world()}
+  qa("[data-ei-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.eiFilter;applyFilter()}));
+  qa("[data-ei-currency]").forEach(b=>b.addEventListener("click",()=>{Array.from(archive.querySelectorAll("#store-currency-picker button")).find(x=>x.textContent===b.textContent)?.click();sync()}));
+  function play(t){if(!running)return;if(!lastTime)lastTime=t;const dt=Math.min(50,t-lastTime);lastTime=t;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-2){stop();return}window.scrollTo({top:Math.min(end,scrollY+dt*.19),behavior:"instant"});playFrame=requestAnimationFrame(play)}
+  q(".ei-play").addEventListener("click",()=>{if(running){stop();return}if(reduced.matches||!shown.length)return;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-3)window.scrollTo({top:row(shown[0]).getBoundingClientRect().top+scrollY-160,behavior:"instant"});running=true;lastTime=0;q(".ei-play").textContent=lang().pause+" Ⅱ";q(".ei-play").setAttribute("aria-pressed","true");playFrame=requestAnimationFrame(play)});
+  ["wheel","touchstart","keydown"].forEach(event=>addEventListener(event,stop,{passive:true}));
+  reduced.addEventListener("change",()=>{stop();q(".ei-play").disabled=reduced.matches;focus()});
+  q(".ei-play").disabled=reduced.matches;
+  let scrollQueued=false;addEventListener("scroll",()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}},{passive:true});addEventListener("resize",focus);
+  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;const old=previousLanguage;sync();if(old!==previousLanguage)applyFilter()})}};
+  const observer=new MutationObserver(schedule);observer.observe(archive,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden","href","aria-pressed"]});observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  sync();applyFilter();
+})();
