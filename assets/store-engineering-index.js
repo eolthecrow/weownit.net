@@ -79,7 +79,7 @@
   q(".ei-filters").innerHTML=keys.map(k=>'<button type="button" data-ei-filter="'+k+'"></button>').join("");
   q(".ei-currency").innerHTML=["USD","EUR","RON"].map(k=>'<button type="button" data-ei-currency="'+k+'">'+k+'</button>').join("");
   q(".ei-items").innerHTML=entries.map(e=>'<article class="ei-row" id="ei-product-'+e.i+'" data-ei-row="'+e.i+'"><div class="ei-entry"><span class="ei-num">'+pad(e.i)+'</span><div><div class="ei-title"><h2></h2><span class="ei-price"></span></div><p class="ei-description"></p><p class="ei-format ei-caption"></p><details class="ei-details"><summary></summary><div class="ei-details-body"><h3 class="ei-delivery-title"></h3><ul class="ei-deliverables"></ul><h3 class="ei-scope-title"></h3><p class="ei-scope"></p><div class="ei-framework"></div><p class="ei-checkout-note"></p><a class="ei-link ei-purchase"></a><p class="ei-price-note"></p></div></details></div></div><div class="ei-mobile-scene"></div></article>').join("");
-  store.before(root);hero.classList.add("ei-replaced");
+  store.before(root);
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   let filter="all",shown=[],cameraY=126,targetY=126,frame=0,playFrame=0,running=false,lastTime=0,previousLanguage="",queued=false;
   const spacing=258, row=e=>q('[data-ei-row="'+e.i+'"]');
@@ -158,6 +158,9 @@
   // Keep the original localized data and pricing/checkout selectors intact, but
   // remove the duplicate catalogue from layout and accessibility navigation.
   archive.classList.add("ei-source");
+  hero.classList.add("ei-replaced");
+  root.dataset.eiReady="true";
+  document.documentElement.classList.remove("ei-loading");
   addEventListener("hashchange",openLegacyProduct);
   openLegacyProduct();
 })();
