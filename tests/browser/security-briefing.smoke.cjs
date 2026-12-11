@@ -44,6 +44,8 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
       await page.goto(base+'/'+file+'?lang='+lang);
       const selector=file==='index.html'?'#rd-links a[data-rd-text="home"]':'[data-global-nav] a[data-nav-label="home"]';
       const home=page.locator(selector);
+      // About's legacy header has no Home navigation item. Its logo still participates in the comparison.
+      if(file!=='about.html'){
       const toggle=page.locator(file==='index.html'?'#rd-menu':'[data-nav-toggle]');
       if(await toggle.isVisible())await toggle.click();
       await home.waitFor({state:'visible'});
@@ -54,6 +56,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
       if(file!=='index.html'){
         const href=await home.evaluate(a=>new URL(a.href).href);
         assert.equal(href,base+'/index.html?lang='+lang+'#top');
+      }
       }
       const brand=page.locator(file==='index.html'?'#rd-root .rd-brand':'.global-header .global-nav-shell > .brand');
       const lockup=await brand.evaluate(el=>{
