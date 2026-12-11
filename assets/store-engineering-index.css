@@ -56,3 +56,10 @@
 @media(max-height:760px) and (min-width:851px){#engineering-index .ei-stage{top:132px}#engineering-index .ei-screen svg{height:44vh}}
 @media(max-width:850px){#engineering-index .ei-heading,#engineering-index .ei-layout{display:block}#engineering-index .ei-heading{padding-top:24px}#engineering-index .ei-hero-art{max-width:520px;margin:auto}#engineering-index .ei-toolbar{position:relative;top:auto}#engineering-index .ei-stage{display:none}#engineering-index .ei-row{min-height:0;display:block}#engineering-index .ei-entry{padding:22px 0 5px;grid-template-columns:22px minmax(0,1fr)}#engineering-index .ei-mobile-scene{display:block;max-width:500px;margin:auto}#engineering-index .ei-title{gap:7px}#engineering-index .ei-price{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#engineering-index *,#engineering-index *::before,#engineering-index *::after{animation:none!important;transition:none!important}}
+
+/* Keep the original localized hero in the DOM for existing i18n and no-script fallback. */
+main > .hero.ei-replaced{display:none!important}
+#engineering-index.wrap{max-width:1450px;width:100%;padding-inline:clamp(20px,5vw,76px)}
+#engineering-products{scroll-margin-top:90px}
+#engineering-index .ei-hero-art svg{transform:translateY(var(--ei-hero-y,0px)) scale(var(--ei-hero-scale,1));transform-origin:50% 50%}
+@media(max-width:850px),(prefers-reduced-motion:reduce){#engineering-index .ei-hero-art svg{transform:none}}
