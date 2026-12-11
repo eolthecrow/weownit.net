@@ -263,6 +263,50 @@ async function main(){
       }
       await context.close();
     }
+    // Exercise a cold render while the deferred enhancement is deliberately held.
+    for(const [width,lang] of [[1440,'en'],[390,'ro'],[360,'fr']]){
+      const context=await browser.newContext({viewport:{width,height:900}});
+      let release;const gate=new Promise(r=>{release=r});
+      await context.route('**/*',async route=>{
+        const url=route.request().url();
+        if(url.includes('/assets/store-engineering-index.js?')){await gate;return route.continue()}
+        return url.startsWith(base+'/')?route.continue():route.abort();
+      });
+      const page=await context.newPage();
+      try{
+        await page.goto(base+'/store.html?lang='+lang,{waitUntil:'commit'});
+        await page.waitForSelector('#ei-first-paint',{state:'visible'});
+        assert.equal(await page.locator('main > .hero').isVisible(),false);
+        assert.equal(await page.locator('main > .store').isVisible(),false);
+        const first=page.locator('#ei-first-paint [data-ei-first-lang="'+lang+'"]');
+        assert.equal(await first.isVisible(),true);
+        const title=await first.locator('.ei-first-title').innerText();
+        const geometry=await page.locator('#ei-first-paint .ei-hero-connection').getAttribute('d');
+        release();
+        await page.waitForSelector('#engineering-index[data-ei-ready="true"]');
+        assert.equal(await page.locator('#ei-first-paint').isVisible(),false);
+        assert.equal(await page.locator('#engineering-index h1').innerText(),title);
+        assert.equal(await page.locator('#engineering-index .ei-hero-connection').getAttribute('d'),geometry);
+        assert.equal(await page.locator('#engineering-index .ei-details').count(),11);
+        assert.equal(await page.locator('#planned-catalog').isVisible(),false);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      }finally{release();await context.close()}
+    }
+    // A missing enhancement must never leave the old catalogue inaccessible.
+    for(const javaScriptEnabled of [true,false]){
+      const context=await browser.newContext({javaScriptEnabled});
+      await context.route('**/*',route=>{
+        const url=route.request().url();
+        return url.startsWith(base+'/')&&!url.includes('/assets/store-engineering-index.js?')?route.continue():route.abort();
+      });
+      const page=await context.newPage();
+      await page.goto(base+'/store.html?lang=en',{waitUntil:'load'});
+      await page.waitForSelector('main > .hero',{state:'visible'});
+      assert.equal(await page.locator('#ei-first-paint').isVisible(),false);
+      await page.locator('#planned-catalog > summary').click();
+      assert.equal(await page.locator('#network-security-assessment-toolkit').isVisible(),true);
+      await context.close();
+    }
   }finally{await browser.close();server.close();}
   console.log(JSON.stringify({productJourneys:journeys,widths:[360,390,430,1440],languages:['en','ro','fr'],offers:4,checkout:'disabled',legacyProvider:'removed',overflow:'none'}));
 }
