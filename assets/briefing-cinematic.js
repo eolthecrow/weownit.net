@@ -95,10 +95,15 @@
     }
     if(motion.matches){p=target;paint();return;}manual=true;window.scrollTo({top:top()+span()*target,behavior:'instant'});manual=false;schedule()
   }
-  function goMain(focus=true){stop();main.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
+  function goMain(focus=true){stop();main.scrollIntoView({behavior:compact.matches||motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
   buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(i)));
   $('.bc-skip').addEventListener('click',event=>{event.preventDefault();goMain()});
-  $('.bc-explore').addEventListener('click',()=>{const search=document.getElementById('sb-search');if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}const filter=document.querySelector('[data-sb-cat="'+(active+1)+'"]');if(filter)filter.click();goMain()});
+  // Preserve the scene selected at the beginning of a mobile tap; browser
+  // chrome/scroll anchoring may move the sticky panel before click dispatch.
+  let tappedScene=null;
+  $('.bc-explore').addEventListener('pointerdown',()=>{if(compact.matches)tappedScene=active});
+  $('.bc-explore').addEventListener('pointercancel',()=>{tappedScene=null});
+  $('.bc-explore').addEventListener('click',()=>{const scene=compact.matches&&tappedScene!==null?tappedScene:active;tappedScene=null;const search=document.getElementById('sb-search');if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}const filter=document.querySelector('[data-sb-cat="'+(scene+1)+'"]');if(filter)filter.click();goMain()});
   $('.bc-play').addEventListener('click',()=>{if(playing){stop();return;}if(compact.matches||motion.matches)return;if(target>.98){seek(0);p=0;}playing=true;started=performance.now();from=target;labels();schedule()});
   for(const event of ['wheel','touchstart','keydown'])window.addEventListener(event,stop,{passive:true});
   window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',layout);
