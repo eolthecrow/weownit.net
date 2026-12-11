@@ -76,3 +76,26 @@
   .briefing-page .bc-chapter[aria-current=step]{background:#15302d;border-color:var(--accent)}
   .briefing-page .bc-chapter:focus-visible,.briefing-page .bc-btn:focus-visible,.briefing-page .bc-skip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 }
+
+/* Mobile four-scene journey: photographs are explicit, not heavily veiled
+   backgrounds. Only phone layouts are affected. */
+@media(max-width:780px){
+  .briefing-page .bc-screen{min-height:var(--bc-mobile-panel,0px);gap:8px;padding:12px 5vw 14px}
+  .briefing-page .bc-topline{order:0}
+  .briefing-page .bc-photos{order:1;position:relative;inset:auto;width:100%;height:clamp(112px,20svh,180px);flex:none;pointer-events:auto;touch-action:pan-y;overflow:hidden;border:1px solid #29404a;border-radius:4px;background:var(--bg2)}
+  .briefing-page .bc-photo{object-fit:cover;object-position:center;transition:opacity .18s ease}
+  .briefing-page .bc-veil{display:none}
+  .briefing-page .bc-copy{order:2;padding:3px 0 0}
+  .briefing-page .bc-copy .bc-kicker{margin-bottom:7px}
+  .briefing-page .bc-copy h2{font-size:clamp(1.8rem,7.5vw,3rem);margin-bottom:8px}
+  .briefing-page .bc-copy p{font-size:.86rem;line-height:1.45;margin-bottom:8px}
+  .briefing-page .bc-caption{order:3;align-self:flex-end;padding:2px 6px}
+  .briefing-page .bc-progress{order:4}
+  .briefing-page .bc-timeline{order:5;margin-top:auto}
+  .briefing-page .bc-chapter{min-height:44px}
+  .briefing-page .bc-journey.bc-mobile-scroll{height:calc(var(--bc-mobile-panel) + 165vh);height:calc(var(--bc-mobile-panel) + 165svh)}
+  .briefing-page .bc-mobile-scroll .bc-screen{position:sticky;top:var(--bc-top);height:var(--bc-mobile-panel);min-height:0}
+}
+@media(max-width:780px) and (prefers-reduced-motion:reduce){
+  .briefing-page .bc-photo{transition:none}
+}
