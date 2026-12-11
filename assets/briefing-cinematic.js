@@ -70,7 +70,7 @@
       // image/copy never changes the scroll-to-chapter mapping.
       const key=document.documentElement.clientWidth+'|'+lang;
       if(key!==mobileLayoutKey){
-        mobileLayoutKey=key;stage.style.removeProperty('--bc-mobile-panel');
+        mobileLayoutKey=key;stage.classList.remove('bc-mobile-scroll');stage.style.removeProperty('--bc-mobile-panel');
         const keep=active;
         mobilePanelHeight=0;
         for(let i=0;i<4;i++){active=i;labels();mobilePanelHeight=Math.max(mobilePanelHeight,screen.getBoundingClientRect().height)}
