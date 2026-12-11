@@ -166,3 +166,27 @@ main > .store.ei-source-store{display:none!important}
 #engineering-index .ei-assessment,#engineering-index .ei-closing{min-height:0;padding:24px 0}
 #engineering-index .ei-actions a{max-width:100%}
 }
+
+/* Mobile interaction: connected inline artwork instead of the desktop sticky camera. */
+#engineering-index .ei-mobile-nav{display:none}
+#engineering-index :is(.ei-hero-art,.ei-stage,.ei-mobile-scene,.ei-mobile-connection,.ei-outcome-art):not(.ei-in-view) .ei-packet{animation-play-state:paused}
+@media(max-width:850px){
+  #engineering-index .ei-mobile-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-top:12px}
+  #engineering-index .ei-mobile-active{grid-column:1/-1;font:11px/1.5 var(--ei-mono);color:var(--ei-mint);margin:0;min-height:18px}
+  #engineering-index .ei-mobile-play,#engineering-index .ei-mobile-sw{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border:1px solid #437a73;border-radius:3px;color:var(--ei-mint);font-size:12px;line-height:1.35}
+  #engineering-index .ei-mobile-play:disabled{opacity:.55}
+  #engineering-index .ei-filters button,#engineering-index .ei-currency button{min-height:44px;min-width:44px}
+  #engineering-index .ei-details>summary,#engineering-index .ei-faq summary{min-height:44px}
+  #engineering-index .ei-purchase,#engineering-index .ei-action,#engineering-index .offer-card .buy,#engineering-index [data-sample-download]{min-height:44px;align-content:center}
+  #engineering-index .ei-title h2,#engineering-index .ei-out-title,#engineering-index .ei-sw-feature h3{min-width:0;overflow-wrap:anywhere}
+  #engineering-index .ei-mobile-scene,#engineering-index .ei-mobile-connection{background:radial-gradient(ellipse at center,#15383c70,transparent 72%)}
+  #engineering-index .ei-mobile-scene svg,#engineering-index .ei-mobile-connection svg{opacity:.72;transition:opacity .25s ease}
+  #engineering-index .active .ei-mobile-scene svg,#engineering-index .active .ei-mobile-connection svg{opacity:1}
+  #engineering-index .ei-row{scroll-margin-top:90px}
+  #engineering-index .ei-continuation{scroll-margin-top:90px}
+  #engineering-index .ei-outcome-row,#engineering-index .offer-card,#engineering-index .ei-sample-slot .product{min-width:0}
+  #engineering-index .ei-cont-copy,#engineering-index .ei-outcome-copy{overflow-wrap:anywhere}
+  #engineering-index .ei-actions{gap:8px}
+  #engineering-index .ei-actions .ei-action{margin:0}
+}
+@media(prefers-reduced-motion:reduce){#engineering-index .ei-mobile-scene svg,#engineering-index .ei-mobile-connection svg{transition:none!important}}
