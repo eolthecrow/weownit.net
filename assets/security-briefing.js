@@ -48,9 +48,6 @@
         results.append(priorities);
       }
       section(t.currentEdition+' · '+data.currentEdition,currentRecords,true);
-      const priorities=results.querySelector('.sb-priorities');
-      const currentGrid=results.querySelector('.sb-edition > .sb-grid');
-      if(priorities&&currentGrid)currentGrid.before(priorities);
       const older=selected.filter(a=>!isCurrent(a));
       if(older.length){
         const details=document.createElement('details');

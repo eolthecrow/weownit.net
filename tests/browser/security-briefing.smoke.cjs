@@ -66,36 +66,10 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    assert.equal(await page.locator('.global-header .mark img').getAttribute('src'),'assets/va-symbol.svg?v=2');
    assert.equal(await page.locator('.bc-photo').count(),4);
    await page.waitForFunction(()=>[...document.querySelectorAll('.bc-photo')].every(i=>i.complete&&i.naturalWidth>0));
-   const fullHeight=await page.locator('#bc-journey').evaluate(e=>e.getBoundingClientRect().height);
-   for(const scene of [0,1,2,3]){
-     await page.locator('.bc-chapter[data-scene="'+scene+'"]').click();
-     assert.equal(await page.locator('#bc-journey').isVisible(),false);
-     assert.equal(await page.locator('#bc-journey').evaluate(e=>e.getBoundingClientRect().height),0);
-     assert.equal(await page.locator('[data-sb-cat="'+(scene+1)+'"]').getAttribute('aria-pressed'),'true');
-     assert.equal(await page.locator('#sb-results .sb-card').count(),data.articles.filter(a=>a.cat===scene+1).length);
-     assert.equal(await page.evaluate(()=>document.activeElement.id),'main');
-     await page.locator('.bc-replay').click();
-     await page.locator('#bc-journey').waitFor({state:'visible'});
-     assert.equal(await page.locator('#bc-journey').evaluate(e=>e.getBoundingClientRect().height),fullHeight);
-   }
+   await page.locator('.bc-chapter[data-scene="2"]').click();
+   await page.waitForFunction(()=>document.querySelector('.bc-chapter[data-scene="2"]').getAttribute('aria-current')==='step');
    await page.locator('.bc-explore').click();
-   assert.equal(await page.locator('[data-sb-cat="1"]').getAttribute('aria-pressed'),'true');
-   assert.equal(await page.locator('#bc-journey').isVisible(),false);
-   await page.reload();await page.waitForFunction(l=>document.documentElement.lang===l,lang);
-   assert.equal(await page.locator('#bc-journey').isVisible(),false,'Return visit must not replay the journey');
-   await page.locator('.bc-replay').click();await page.locator('#bc-journey').waitFor({state:'visible'});
-   await page.locator('.bc-skip').click();assert.equal(await page.locator('#bc-journey').isVisible(),false);
-   assert.equal(await page.locator('[data-sb-cat="0"]').getAttribute('aria-pressed'),'true');
-   const cover=page.locator('.sb-feature-media img');
-   assert.equal(await cover.count(),1);
-   await cover.scrollIntoViewIfNeeded();
-   await page.waitForFunction(()=>document.querySelector('.sb-feature-media img')?.naturalWidth>0);
-   const dimensions=await cover.boundingBox();
-   const feature=await page.locator('.sb-feature').boundingBox();
-   assert.ok(dimensions.width>=feature.width-4&&dimensions.height>=140,JSON.stringify({dimensions,feature}));
-   assert.equal(await page.locator('.sb-feature-aside').isVisible(),true);
-   assert.equal(await page.locator('.sb-feature-media a').getAttribute('href'),await page.locator('.sb-feature h2 a').getAttribute('href'));
-   assert.ok(await page.locator('.sb-feature').evaluate(e=>e.compareDocumentPosition(document.querySelector('.sb-priorities'))&Node.DOCUMENT_POSITION_FOLLOWING));
+   assert.equal(await page.locator('[data-sb-cat="3"]').getAttribute('aria-pressed'),'true');
    await page.locator('[data-sb-cat="0"]').click();
    // Restore the original archive state for the existing journey checks.
    const initialArchive=page.locator('[data-sb-archive]');

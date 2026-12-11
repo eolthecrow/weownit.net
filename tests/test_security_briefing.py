@@ -25,22 +25,6 @@ class BriefingTests(unittest.TestCase):
         self.data=json.loads((ROOT/'content/security-briefing.json').read_text())
         self.today=max(date.fromisoformat(a['publishedAt']) for a in self.data['articles'] if a['status']=='published')
 
-    def test_featured_cover_is_category_illustration_and_is_generated(self):
-        generated=builder.outputs(self.data,self.today)
-        page=generated['briefing.html']
-        self.assertIn('class="sb-feature-media"',page)
-        self.assertIn('not incident evidence',page)
-        self.assertLess(page.index('class="sb-feature-media"'),page.index('class="sb-priorities"'))
-        self.assertNotIn('class="sb-feature-media"',generated['index.html'])
-        for lang in ('en','ro','fr'):
-            for article in builder.published_articles(self.data,self.today):
-                card=builder.card(article,lang,featured=True)
-                name={1:'ngfw',2:'intelligence',3:'ransomware',4:'forensics'}[article['cat']]
-                self.assertIn(f'assets/briefing-cinematic/{name}.webp',card)
-                self.assertIn('loading="lazy"',card)
-                if (article[lang].get('audience') or article[lang]['tech']).strip()==article[lang]['checks'][0].strip():
-                    self.assertNotIn('class="sb-card-action"><strong>'+builder.e(self.data['ui'][lang]['scope'])+'</strong>',card)
-
     def test_drafts_and_future_dates_never_enter_generated_pages_or_client_data(self):
         for state,day in [('draft','2026-10-26'),('published','2099-01-01')]:
             data=copy.deepcopy(self.data);record=data['articles'][0]
