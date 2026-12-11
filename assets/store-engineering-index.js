@@ -110,7 +110,7 @@
   function observeMotion(){qa(".ei-hero-art,.ei-stage,.ei-mobile-scene,.ei-mobile-connection,.ei-outcome-art").forEach(el=>{if(motionObserver)motionObserver.observe(el);else el.classList.add("ei-in-view")})}
   let filter="all",shown=[],cameraY=126,targetY=126,frame=0,playFrame=0,running=false,lastTime=0,previousLanguage="",queued=false;
   const spacing=258, row=e=>q(e.i<11?'[data-ei-row="'+e.i+'"]':'[data-ei-ending="'+e.i+'"]');
-  function stop(){running=false;cancelAnimationFrame(playFrame);playButtons().forEach(b=>{b.textContent=lang().play+" ▷";b.setAttribute("aria-pressed","false")})}
+  function stop(){running=false;document.documentElement.classList.remove("ei-autoplay");cancelAnimationFrame(playFrame);playButtons().forEach(b=>{b.textContent=lang().play+" ▷";b.setAttribute("aria-pressed","false")})}
   function jump(e){stop();row(e).scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"center"})}
   function world(){
     shown=entries.filter(e=>!row(e).hidden).concat(endings);const end=(shown.length-1)*spacing+335,d="M260 -65 V"+end;
@@ -170,7 +170,7 @@
   qa("[data-ei-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.eiFilter;applyFilter()}));
   qa("[data-ei-currency]").forEach(b=>b.addEventListener("click",()=>{Array.from(archive.querySelectorAll("#store-currency-picker button")).find(x=>x.textContent===b.textContent)?.click();sync()}));
   function play(t){if(!running)return;if(!lastTime)lastTime=t;const dt=Math.min(50,t-lastTime);lastTime=t;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-2){stop();return}window.scrollTo({top:Math.min(end,scrollY+dt*.19),behavior:"auto"});playFrame=requestAnimationFrame(play)}
-  playButtons().forEach(button=>button.addEventListener("click",()=>{if(running){stop();return}if(reduced.matches||!shown.length)return;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-3)window.scrollTo({top:row(shown[0]).getBoundingClientRect().top+scrollY-160,behavior:"auto"});running=true;lastTime=0;playButtons().forEach(b=>{b.textContent=lang().pause+" Ⅱ";b.setAttribute("aria-pressed","true")});playFrame=requestAnimationFrame(play)}));
+  playButtons().forEach(button=>button.addEventListener("click",()=>{if(running){stop();return}if(reduced.matches||!shown.length)return;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-3)window.scrollTo({top:row(shown[0]).getBoundingClientRect().top+scrollY-160,behavior:"auto"});running=true;document.documentElement.classList.add("ei-autoplay");lastTime=0;playButtons().forEach(b=>{b.textContent=lang().pause+" Ⅱ";b.setAttribute("aria-pressed","true")});playFrame=requestAnimationFrame(play)}));
   ["wheel","touchstart","keydown"].forEach(event=>addEventListener(event,ev=>{if(ev.target instanceof Element&&ev.target.closest(".ei-play,.ei-mobile-play"))return;stop()},{passive:true}));
   reduced.addEventListener("change",()=>{stop();playButtons().forEach(b=>b.disabled=reduced.matches);focus()});
   playButtons().forEach(b=>b.disabled=reduced.matches);
