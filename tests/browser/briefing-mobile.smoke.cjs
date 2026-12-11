@@ -15,28 +15,26 @@ async function main(){
      await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
      const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
      await page.goto(base+'/briefing.html?lang='+lang);
-     await page.locator('#bc-journey').waitFor({state:'visible'});
-     await page.waitForFunction(()=>[...document.querySelectorAll('.bc-photo')].every(i=>i.complete&&i.naturalWidth>0));
-     assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
-     const dimensions=await page.evaluate(()=>({hero:document.querySelector('#bc-journey').offsetHeight,viewport:innerHeight,w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-     assert.ok(dimensions.hero<dimensions.viewport*2.7,JSON.stringify(dimensions));
-     assert.ok(dimensions.scroll<=dimensions.w+1,JSON.stringify(dimensions));
-     // Scroll alone must reveal every actual photograph, not just change a label.
+     await page.locator('.bc-mobile-list').waitFor({state:'visible'});
+     assert.equal(await page.locator('.bc-screen').isVisible(),false);
+     assert.equal(await page.locator('.bc-mobile-scene').count(),4);
+     await page.waitForFunction(()=>[...document.querySelectorAll('.bc-mobile-photo')].every(i=>i.complete&&i.naturalWidth>0));
+     const geometry=await page.evaluate(()=>[...document.querySelectorAll('.bc-mobile-photo')].map(img=>{const r=img.getBoundingClientRect(),s=getComputedStyle(img);return {top:r.top+scrollY,bottom:r.bottom+scrollY,width:r.width,height:r.height,opacity:s.opacity,position:s.position,src:img.getAttribute('src')}}));
+     assert.equal(new Set(geometry.map(x=>x.src)).size,4);
+     for(let i=0;i<4;i++){const g=geometry[i];assert.ok(g.width>250&&g.height>100&&g.opacity==='1'&&g.position==='static',JSON.stringify(g));if(i)assert.ok(g.top>geometry[i-1].bottom)}
+     // Every image must be independently visible after ordinary document scrolling.
      for(let i=0;i<4;i++){
-      await page.evaluate(n=>{const stage=document.getElementById('bc-journey'),screen=stage.querySelector('.bc-screen');const start=scrollY+stage.getBoundingClientRect().top-parseFloat(getComputedStyle(screen).top);window.scrollTo({top:start+(stage.offsetHeight-screen.offsetHeight)*n/3,behavior:'instant'})},i);
-      await page.waitForFunction(n=>{const photos=[...document.querySelectorAll('.bc-photo')];return photos[n].naturalWidth>0&&Number(getComputedStyle(photos[n]).opacity)>.98&&photos.every((p,j)=>j===n||Number(getComputedStyle(p).opacity)<.02)&&document.querySelector('.bc-chapter[data-scene="'+n+'"]').getAttribute('aria-current')==='step'},i);
-      assert.ok(await page.locator('.bc-photos').evaluate(el=>el.getBoundingClientRect().height>100));
+       const photo=page.locator('.bc-mobile-photo').nth(i);
+       await photo.scrollIntoViewIfNeeded();
+       assert.ok(await photo.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el}));
      }
-     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+     await page.locator('.bc-mobile-chapter').nth(0).tap();
+     await page.waitForFunction(()=>{const r=document.getElementById('bc-mobile-scene-0').getBoundingClientRect();return r.top>=0&&r.top<innerHeight});
+     // Verify each scene's own fixed category, not a mutable active chapter.
      for(let i=0;i<4;i++){
-      const button=page.locator('.bc-chapter[data-scene="'+i+'"]');
-      await button.tap();
-      await page.waitForFunction(n=>document.querySelector('.bc-chapter[data-scene="'+n+'"]').getAttribute('aria-current')==='step'&&Number(getComputedStyle(document.querySelectorAll('.bc-photo')[n]).opacity)>.98,i);
-      const overlap=await page.evaluate(()=>{const a=document.querySelector('.bc-copy').getBoundingClientRect(),b=document.querySelector('.bc-caption').getBoundingClientRect(),c=document.querySelector('.bc-timeline').getBoundingClientRect();return a.bottom>b.top+.5||b.bottom>c.top+.5});
-      assert.equal(overlap,false);
+       await page.locator('.bc-mobile-explore[data-scene="'+i+'"]').tap();
+       await page.waitForFunction(n=>document.querySelector('[data-sb-cat="'+(n+1)+'"]').getAttribute('aria-pressed')==='true',i);
      }
-     await page.locator('.bc-explore').tap();
-     assert.equal(await page.locator('[data-sb-cat="4"]').getAttribute('aria-pressed'),'true');
      await page.locator('[data-sb-cat="0"]').tap();
      await page.locator('#sb-search').fill('Microsoft');
      await page.waitForFunction(()=>document.querySelector('#sb-search').value==='Microsoft');
@@ -66,6 +64,7 @@ async function main(){
    assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
    assert.equal(await page.locator('.bc-copy').evaluate(el=>getComputedStyle(el).position),'absolute');
    assert.ok(await page.locator('.bc-play').isVisible());
+   assert.equal(await page.locator('.bc-mobile-list').isVisible(),false);
    assert.ok(await page.locator('#bc-journey').evaluate(el=>el.offsetHeight>innerHeight*3));
    await page.locator('.bc-chapter[data-scene="2"]').click();await page.waitForFunction(()=>document.querySelector('.bc-chapter[data-scene="2"]').getAttribute('aria-current')==='step');
    console.log('PASS desktop cinematic invariants');await ctx.close();

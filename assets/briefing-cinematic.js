@@ -32,7 +32,6 @@
   const buttons=names.map((_,i)=>{const b=document.createElement('button');b.type='button';b.className='bc-chapter';b.dataset.scene=String(i);chapters.append(b);return b;});
   let lang=SiteI18n.getInitialLanguage(),active=0,p=0,target=0,frame=0,playing=false,started=0,from=0,manual=false;
   const compact=matchMedia('(max-width:780px)');
-  let mobileLayoutKey='',mobilePanelHeight=0;
   const motion=matchMedia('(prefers-reduced-motion: reduce)'),clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),num=i=>'0'+(i+1),t=()=>copy[lang]||copy.en;
   function text(selector,value){$(selector).textContent=value}
   function labels(){
@@ -45,80 +44,64 @@
     chapters.setAttribute('aria-label',c.four);
     buttons.forEach((b,i)=>{const n=document.createElement('span');n.textContent=num(i);b.replaceChildren(n,document.createTextNode(c.scenes[i][0]));if(i===active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
   }
+  // A separate native document flow for phones. The desktop cinematic markup
+  // and scene controller remain unchanged; mobile never depends on opacity,
+  // sticky geometry, viewport height, or a changing active scene.
+  const mobile=document.createElement('div');mobile.className='bc-mobile-list';
+  const mobileHead=document.createElement('div');mobileHead.className='bc-mobile-head';
+  const mobileLabel=document.createElement('p');mobileLabel.className='bc-mobile-label';
+  const mobileSkip=document.createElement('a');mobileSkip.className='bc-mobile-skip';mobileSkip.href='#main';
+  mobileHead.append(mobileLabel,mobileSkip);mobile.append(mobileHead);
+  const mobileNav=document.createElement('nav');mobileNav.className='bc-mobile-chapters';mobile.append(mobileNav);
+  const mobileScenes=names.map((name,i)=>{
+    const article=document.createElement('article');article.className='bc-mobile-scene';article.id='bc-mobile-scene-'+i;
+    const link=document.createElement('a');link.className='bc-mobile-chapter';link.href='#'+article.id;mobileNav.append(link);
+    const figure=document.createElement('figure');figure.className='bc-mobile-figure';
+    const img=document.createElement('img');img.className='bc-mobile-photo';img.width=1648;img.height=928;img.alt='';img.decoding='async';img.loading='eager';img.src='assets/briefing-cinematic/'+name+'.webp';if(i===0)img.fetchPriority='high';
+    const caption=document.createElement('figcaption');figure.append(img,caption);
+    const kicker=document.createElement('p');kicker.className='bc-mobile-kicker';
+    const title=document.createElement('h2'),description=document.createElement('p');description.className='bc-mobile-description';
+    const action=document.createElement('button');action.type='button';action.className='bc-btn bc-mobile-explore';action.dataset.scene=String(i);
+    action.addEventListener('click',()=>openArticles(i));
+    article.append(kicker,figure,title,description,action);mobile.append(article);
+    link.addEventListener('click',e=>{e.preventDefault();article.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'})});
+    return {link,kicker,caption,title,description,action};
+  });
+  stage.append(mobile);
+  function mobileLabels(){
+    const c=t();mobileLabel.textContent='weownit.net / '+c.label;mobileSkip.textContent=c.skip+' ↓';mobileNav.setAttribute('aria-label',c.four);
+    mobileScenes.forEach((els,i)=>{const s=c.scenes[i];els.link.textContent=num(i)+' / '+s[0];els.kicker.textContent=num(i)+' / '+s[0];els.caption.textContent=s[4];const accent=document.createElement('span');accent.textContent=s[2];els.title.replaceChildren(document.createTextNode(s[1]+' '),accent);els.description.textContent=s[3];els.action.textContent=s[5]+' ↗'});
+  }
+  function openArticles(i){
+    const search=document.getElementById('sb-search');
+    if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}))}
+    const filter=document.querySelector('[data-sb-cat="'+(i+1)+'"]');if(filter)filter.click();
+    goMain();
+  }
+  mobileSkip.addEventListener('click',e=>{e.preventDefault();goMain()});
   function offset(){return getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height:0}
   function top(){return window.scrollY+stage.getBoundingClientRect().top-offset()}
   function span(){return Math.max(1,stage.offsetHeight-screen.offsetHeight)}
-  function paint(){const q=p*3,n=Math.round(q);images.forEach((img,i)=>{const a=Math.floor(q),b=Math.ceil(q);img.style.opacity=String(compact.matches||motion.matches?(i===n?1:0):i===a?1:i===b?q-a:0);img.style.transform=compact.matches||motion.matches?'none':'scale('+(1.03+.13*clamp(q-i+.5))+') translateX('+((i-q)*1.5)+'%)';});if(n!==active){active=n;labels()}$('.bc-progress span').style.width=(p*100)+'%'}
+  function paint(){const q=p*3,n=Math.round(q);images.forEach((img,i)=>{const a=Math.floor(q),b=Math.ceil(q);img.style.opacity=String(motion.matches?(i===n?1:0):i===a?1:i===b?q-a:0);img.style.transform=motion.matches?'none':'scale('+(1.03+.13*clamp(q-i+.5))+') translateX('+((i-q)*1.5)+'%)';});if(n!==active){active=n;labels()}$('.bc-progress span').style.width=(p*100)+'%'}
   function stop(){if(playing){playing=false;labels()}}
   function move(tick){frame=0;if(playing){target=clamp(from+(tick-started)/17000);window.scrollTo({top:top()+span()*target,behavior:'instant'});if(target>=1){stop();goMain(false);}}
     p=motion.matches?target:p+(target-p)*.18;if(Math.abs(target-p)<.001)p=target;paint();if(playing||Math.abs(p-target)>.001)schedule();}
   function schedule(){if(!frame)frame=requestAnimationFrame(move)}
-  function mobileScroll(){return compact.matches&&stage.classList.contains('bc-mobile-scroll')}
-  function measure(){
-    if(stage.hidden)return;
-    if(compact.matches){
-      if(mobileScroll()&&!manual){p=target=clamp((scrollY-top())/span());paint()}
-      return;
-    }
-    if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()
-  }
-  function layout(){
-    stage.style.setProperty('--bc-top',offset()+'px');main.style.scrollMarginTop=(offset()+12)+'px';
-    if(compact.matches){
-      stop();
-      // All four translated chapters share a stable panel height so changing
-      // image/copy never changes the scroll-to-chapter mapping.
-      const key=document.documentElement.clientWidth+'|'+lang;
-      if(key!==mobileLayoutKey){
-        mobileLayoutKey=key;stage.classList.remove('bc-mobile-scroll');stage.style.removeProperty('--bc-mobile-panel');
-        const keep=active;
-        mobilePanelHeight=0;
-        for(let i=0;i<4;i++){active=i;labels();mobilePanelHeight=Math.max(mobilePanelHeight,screen.getBoundingClientRect().height)}
-        active=keep;labels();
-        stage.style.setProperty('--bc-mobile-panel',Math.ceil(mobilePanelHeight)+'px');
-      }
-      // Short landscape screens and reduced-motion users retain instant
-      // tap/swipe navigation instead of trapping an oversized sticky panel.
-      const fits=mobilePanelHeight+offset()<=innerHeight+8;
-      stage.classList.toggle('bc-mobile-scroll',!motion.matches&&fits);
-      if(mobileScroll())measure();else{p=target=active/3;paint()}
-      return;
-    }
-    stage.classList.remove('bc-mobile-scroll');stage.style.removeProperty('--bc-mobile-panel');mobileLayoutKey='';measure()
-  }
-  function seek(i){
-    stop();target=i/3;
-    if(compact.matches){
-      p=target;paint();
-      if(mobileScroll()){manual=true;const position=i===0?.08:i===3?.92:i/3;window.scrollTo({top:top()+span()*position,behavior:'instant'});manual=false}
-      return;
-    }
-    if(motion.matches){p=target;paint();return;}manual=true;window.scrollTo({top:top()+span()*target,behavior:'instant'});manual=false;schedule()
-  }
+  function measure(){if(stage.hidden||compact.matches)return;if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()}
+  function layout(){stage.style.setProperty('--bc-top',offset()+'px');main.style.scrollMarginTop=(offset()+12)+'px';if(compact.matches){stop();cancelAnimationFrame(frame);frame=0;return;}measure()}
+  function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;window.scrollTo({top:top()+span()*target,behavior:'instant'});manual=false;schedule()}
   function goMain(focus=true){stop();main.scrollIntoView({behavior:compact.matches||motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
   buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(i)));
   $('.bc-skip').addEventListener('click',event=>{event.preventDefault();goMain()});
-  // Preserve the scene selected at the beginning of a mobile tap; browser
-  // chrome/scroll anchoring may move the sticky panel before click dispatch.
-  let tappedScene=null;
-  $('.bc-explore').addEventListener('pointerdown',()=>{if(compact.matches)tappedScene=active});
-  $('.bc-explore').addEventListener('pointercancel',()=>{tappedScene=null});
-  $('.bc-explore').addEventListener('click',()=>{const scene=compact.matches&&tappedScene!==null?tappedScene:active;tappedScene=null;const search=document.getElementById('sb-search');if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}const filter=document.querySelector('[data-sb-cat="'+(scene+1)+'"]');if(filter)filter.click();goMain()});
-  $('.bc-play').addEventListener('click',()=>{if(playing){stop();return;}if(compact.matches||motion.matches)return;if(target>.98){seek(0);p=0;}playing=true;started=performance.now();from=target;labels();schedule()});
+  $('.bc-explore').addEventListener('click',()=>{const search=document.getElementById('sb-search');if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}const filter=document.querySelector('[data-sb-cat="'+(active+1)+'"]');if(filter)filter.click();goMain()});
+  $('.bc-play').addEventListener('click',()=>{if(playing){stop();return;}if(motion.matches)return;if(target>.98){seek(0);p=0;}playing=true;started=performance.now();from=target;labels();schedule()});
   for(const event of ['wheel','touchstart','keydown'])window.addEventListener(event,stop,{passive:true});
   window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',layout);
   motion.addEventListener('change',()=>{stop();layout();paint()});
-  compact.addEventListener('change',()=>{stop();cancelAnimationFrame(frame);frame=0;layout();paint()});
-  document.addEventListener('site:languagechange',e=>{lang=e.detail.language;labels();if(compact.matches)layout()});
-  // Horizontal swipe on the picture is an optional shortcut. Ordinary
-  // vertical gestures remain native and drive the scroll-linked sequence.
-  let touchStart=null;
-  const photos=$('.bc-photos');
-  photos.addEventListener('touchstart',e=>{if(compact.matches&&e.touches.length===1){const x=e.touches[0];touchStart=[x.clientX,x.clientY]}else touchStart=null},{passive:true});
-  photos.addEventListener('touchend',e=>{if(!touchStart||!compact.matches)return;const x=e.changedTouches[0],dx=x.clientX-touchStart[0],dy=x.clientY-touchStart[1];touchStart=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.4*Math.abs(dy))seek(clamp(active+(dx<0?1:-1),0,3))},{passive:true});
-  photos.addEventListener('touchcancel',()=>{touchStart=null},{passive:true});
+  compact.addEventListener('change',()=>{if(compact.matches)enable();layout();if(!compact.matches)paint()});
+  document.addEventListener('site:languagechange',e=>{lang=e.detail.language;labels();mobileLabels()});
   // Only enable the large visual journey when the approved lead image is available.
   function enable(){if(!stage.hidden)return;stage.hidden=false;layout();labels();paint();}
-  header.insertAdjacentElement('afterend',stage);labels();
-  if(images[0].complete&&images[0].naturalWidth)enable();else images[0].addEventListener('load',enable,{once:true});
+  header.insertAdjacentElement('afterend',stage);labels();mobileLabels();
+  if(compact.matches||(images[0].complete&&images[0].naturalWidth))enable();else images[0].addEventListener('load',enable,{once:true});
 })();
