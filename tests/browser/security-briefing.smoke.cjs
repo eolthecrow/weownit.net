@@ -38,11 +38,14 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
     const context=await browser.newContext({viewport:{width,height:900}});
     await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
     const page=await context.newPage();
-    let reference;
-    for(const file of ['contact.html','store.html','briefing.html','index.html']){
+    let reference,brandReference;
+    for(const file of ['briefing.html','contact.html','store.html','tools.html','about.html','index.html']){
+
       await page.goto(base+'/'+file+'?lang='+lang);
       const selector=file==='index.html'?'#rd-links a[data-rd-text="home"]':'[data-global-nav] a[data-nav-label="home"]';
       const home=page.locator(selector);
+      // About's legacy header has no Home navigation item. Its logo still participates in the comparison.
+      if(file!=='about.html'){
       const toggle=page.locator(file==='index.html'?'#rd-menu':'[data-nav-toggle]');
       if(await toggle.isVisible())await toggle.click();
       await home.waitFor({state:'visible'});
@@ -54,6 +57,20 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
         const href=await home.evaluate(a=>new URL(a.href).href);
         assert.equal(href,base+'/index.html?lang='+lang+'#top');
       }
+      }
+      const brand=page.locator(file==='index.html'?'#rd-root .rd-brand':'.global-header .global-nav-shell > .brand');
+      const lockup=await brand.evaluate(el=>{
+        const img=el.querySelector('img'),mark=el.querySelector('.mark'),word=el.querySelector('[data-brand]');
+        const style=getComputedStyle(el),w=getComputedStyle(word),m=getComputedStyle(mark),i=getComputedStyle(img);
+        const box=x=>{const b=x.getBoundingClientRect();return [Math.round(b.width*100)/100,Math.round(b.height*100)/100]};
+        const mid=x=>{const b=x.getBoundingClientRect();return b.top+b.height/2};
+        return {image:img.getAttribute('src'),label:word.textContent,typography:[w.fontFamily,w.fontSize,w.fontWeight,w.lineHeight,w.letterSpacing,w.color],gap:style.columnGap,mark:[m.width,m.height],imageSize:[i.width,i.height],brandBox:box(el),imageBox:box(img),centered:Math.abs(mid(img)-mid(word))<1,divider:!!el.querySelector('.rd-divider')};
+      });
+      assert.equal(lockup.image,'assets/va-symbol.svg?v=2');
+      assert.equal(lockup.label,'weownit');
+      assert.equal(lockup.centered,true);
+      assert.equal(lockup.divider,false);
+      if(!brandReference)brandReference=lockup;else assert.deepEqual(lockup,brandReference,file+' brand '+width+' '+lang);
       await geometry(page);
     }
     await context.close();
