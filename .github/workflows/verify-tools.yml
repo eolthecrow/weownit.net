@@ -68,6 +68,12 @@ jobs:
         env:
           WIT_PLAYWRIGHT_MODULE: ${{ runner.temp }}/wit-browser/node_modules/playwright
         run: node tests/browser/store-p0.smoke.cjs
+      - name: Install WebKit for iPhone Safari compatibility tests
+        run: node "$RUNNER_TEMP/wit-browser/node_modules/playwright/cli.js" install --with-deps webkit
+      - name: Verify Android and iPhone touch journeys in EN RO FR
+        env:
+          WIT_PLAYWRIGHT_MODULE: ${{ runner.temp }}/wit-browser/node_modules/playwright
+        run: node tests/browser/store-mobile.smoke.cjs
       - name: Verify contact success and failure handling in EN RO FR without sending email
         env:
           WIT_PLAYWRIGHT_MODULE: ${{ runner.temp }}/wit-browser/node_modules/playwright
