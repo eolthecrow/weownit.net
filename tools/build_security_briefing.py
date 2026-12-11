@@ -110,12 +110,19 @@ def card(article, lang='en', prefix='', featured=False, editorial=True):
     if editorial:
         audience = c.get('audience')
         scope_label = ACTION_LABELS[lang]['audience'] if audience else t['scope']
-        guidance = f"""<p class="sb-card-action"><strong>{e(scope_label)}</strong><br>{e(audience or c['tech'])}</p>
+        scope = audience or c['tech']
+        scope_html = '' if scope.strip() == c['checks'][0].strip() else f'<p class="sb-card-action"><strong>{e(scope_label)}</strong><br>{e(scope)}</p>'
+        guidance = f"""{scope_html}
     <p class="sb-card-action"><strong>{e(ACTION_LABELS[lang]['firstAction'])}</strong><br>{e(c['checks'][0])}</p>
     <details class="sb-card-action"><summary>{e(verification_label(article, lang))}</summary><p>{e(c['take'])}</p></details>"""
     else:
         guidance = f"""<p class="sb-service"><strong>{e(t['help'])}</strong><br>{e(c['help'])}</p>"""
-    return f'''<article class="sb-card{' sb-feature' if featured else ''}"{f' id="story-{article["slug"]}"' if editorial else ''}>
+    cover = ''
+    if featured:
+        image = {1:'ngfw',2:'intelligence',3:'ransomware',4:'forensics'}[article['cat']]
+        credit = {'en':'AI-generated category illustration · not incident evidence','ro':'Ilustrație tematică generată cu AI · nu reprezintă dovezi ale incidentului','fr':'Illustration thématique générée par IA · ne représente pas une preuve de l’incident'}[lang]
+        cover = f'<figure class="sb-feature-media"><a href="{href}" aria-label="{e(c["title"], quote=True)}"><img src="{prefix}assets/briefing-cinematic/{image}.webp" width="1648" height="928" alt="" loading="lazy" decoding="async"></a><figcaption>{e(credit)}</figcaption></figure>'
+    return f'''<article class="sb-card{' sb-feature' if featured else ''}"{f' id="story-{article["slug"]}"' if editorial else ''}>{cover}
     <div class="sb-card-copy">{meta(article,lang)}<span class="sb-status">{e(c['status'])}</span>
     <h{'2' if featured else '3'}><a href="{href}">{e(c['title'])}</a></h{'2' if featured else '3'}>
     <p class="sb-summary">{e(c['desc'])}</p>{guidance}
@@ -130,7 +137,7 @@ def listing(articles, lang='en'):
         if not group: return ''
         first = card(group[0],lang,featured=True) if featured else ''
         rest = group[1:] if featured else group
-        return '<section class="sb-edition"><h2 class="sb-edition-title">'+e(title)+'</h2>'+first+'<div class="sb-grid">'+''.join(card(a,lang) for a in rest)+'</div></section>'
+        return '<section class="sb-edition"><h2 class="sb-edition-title">'+e(title)+'</h2>'+first+(priorities if featured else '')+'<div class="sb-grid">'+''.join(card(a,lang) for a in rest)+'</div></section>'
     archive_html = ''
     if archive:
         cards = ''.join(card(a,lang) for a in archive)
@@ -143,7 +150,7 @@ def listing(articles, lang='en'):
     if current:
         items = ''.join(f'<li><a href="#story-{a["slug"]}">{e(a[lang]["title"])}</a></li>' for a in current[:3])
         priorities = f'<section class="sb-priorities"><h2 class="sb-edition-title">{e(ACTION_LABELS[lang]["priorities"])}</h2><ul>{items}</ul></section>'
-    return priorities + (section(t['currentEdition']+' · '+latest, current, True) if latest else '')+archive_html
+    return (section(t['currentEdition']+' · '+latest, current, True) if latest else '')+archive_html
 
 
 
@@ -178,8 +185,8 @@ def shell(path, content, title, description, article=None):
     alternatives=''.join(f'<link rel="alternate" hreflang="{lang}" href="{PUBLIC+path}?lang={lang}">' for lang in LANGUAGES)
     structured_json = json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a151c"><title>{e(title)}</title><meta name="description" content="{e(description,quote=True)}"><link rel="icon" href="{prefix}assets/va-symbol.svg" type="image/svg+xml"><link rel="canonical" href="{canonical}">{alternatives}<link rel="alternate" hreflang="x-default" href="{canonical}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:site_name" content="weownit.net"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:description" content="{e(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="https://weownit.net/assets/og-card.png?v=2"><meta property="og:image:alt" content="weownit.net"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/rss+xml" title="Security Briefing — weownit.net" href="{prefix}briefing/feed-en.xml" id="sb-feed"><link rel="stylesheet" href="{prefix}assets/security-briefing.css?v=4"><link rel="stylesheet" href="{prefix}assets/site.css?v=25"><link rel="stylesheet" href="{prefix}assets/chatbox.css?v=11">{'' if article else '<link rel="stylesheet" href="assets/briefing-cinematic.css?v=1">'}<script src="{prefix}assets/i18n.js?v=13"></script><script type="application/ld+json">{structured_json}</script></head>
-<body class="briefing-page" data-sb-view="{'article' if article else 'listing'}" data-sb-slug="{article['slug'] if article else ''}"><a class="site-skip" href="#main">Skip to content</a>{header}<noscript><style>.briefing-page .global-nav-panel{{display:block}}.briefing-page .global-nav-toggle,.briefing-page .global-nav-actions,.briefing-page .sb-toolbar{{display:none}}</style></noscript><main class="sb-wrap" id="main" tabindex="-1">{content}</main><footer class="sb-footer sb-wrap"><span>© 2026 Vladimir Arjoca · weownit.net</span><a data-privacy-link href="{prefix}privacy.html">Privacy notice</a></footer><script src="{prefix}assets/security-briefing-data.js?v={data_cache_key()}" defer></script><script src="{prefix}assets/security-briefing.js?v=5" defer></script>{'' if article else '<script src="assets/briefing-cinematic.js?v=1" defer></script>'}<script>window.NETWORK_SECURITY_CHAT_ENDPOINT="https://network-security-assistant.vlad-network-security.workers.dev/chat";</script><script src="{prefix}assets/site-assistant-facts.js?v=1" defer></script><script src="{prefix}assets/chatbox.js?v=26" defer></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a151c"><title>{e(title)}</title><meta name="description" content="{e(description,quote=True)}"><link rel="icon" href="{prefix}assets/va-symbol.svg" type="image/svg+xml"><link rel="canonical" href="{canonical}">{alternatives}<link rel="alternate" hreflang="x-default" href="{canonical}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:site_name" content="weownit.net"><meta property="og:title" content="{e(title,quote=True)}"><meta property="og:description" content="{e(description,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="https://weownit.net/assets/og-card.png?v=2"><meta property="og:image:alt" content="weownit.net"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/rss+xml" title="Security Briefing — weownit.net" href="{prefix}briefing/feed-en.xml" id="sb-feed"><link rel="stylesheet" href="{prefix}assets/security-briefing.css?v=4"><link rel="stylesheet" href="{prefix}assets/site.css?v=25"><link rel="stylesheet" href="{prefix}assets/chatbox.css?v=11">{'' if article else '<link rel="stylesheet" href="assets/briefing-cinematic.css?v=2">'}<script src="{prefix}assets/i18n.js?v=13"></script><script type="application/ld+json">{structured_json}</script></head>
+<body class="briefing-page" data-sb-view="{'article' if article else 'listing'}" data-sb-slug="{article['slug'] if article else ''}"><a class="site-skip" href="#main">Skip to content</a>{header}<noscript><style>.briefing-page .global-nav-panel{{display:block}}.briefing-page .global-nav-toggle,.briefing-page .global-nav-actions,.briefing-page .sb-toolbar{{display:none}}</style></noscript><main class="sb-wrap" id="main" tabindex="-1">{content}</main><footer class="sb-footer sb-wrap"><span>© 2026 Vladimir Arjoca · weownit.net</span><a data-privacy-link href="{prefix}privacy.html">Privacy notice</a></footer><script src="{prefix}assets/security-briefing-data.js?v={data_cache_key()}" defer></script><script src="{prefix}assets/security-briefing.js?v={5 if article else 6}" defer></script>{'' if article else '<script src="assets/briefing-cinematic.js?v=2" defer></script>'}<script>window.NETWORK_SECURITY_CHAT_ENDPOINT="https://network-security-assistant.vlad-network-security.workers.dev/chat";</script><script src="{prefix}assets/site-assistant-facts.js?v=1" defer></script><script src="{prefix}assets/chatbox.js?v=26" defer></script></body></html>
 '''
 
 
