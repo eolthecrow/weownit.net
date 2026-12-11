@@ -88,7 +88,7 @@
     return s;
   }
   function continuationSVG(i){const d=i===17?"M260 0V126":"M260 0V270";return '<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path d="'+d+'" stroke="#457b77" fill="none"/><path class="ei-packet" d="'+d+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+nextArt(i)+'</svg>'}
-  const svg=(drawing)=>'<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false">'<path d="M260 0V270" stroke="#457b77" fill="none"/><path class="ei-packet" d="M260 0V270" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+drawing+'</svg>';
+  const svg=(drawing)=>'<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path d="M260 0V270" stroke="#457b77" fill="none"/><path class="ei-packet" d="M260 0V270" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+drawing+'</svg>';
   const root=document.createElement("section");root.id="engineering-index";root.className="wrap";
   root.innerHTML='<div class="ei-heading"><div><div class="ei-tag ei-tagline"></div><h1></h1><p class="ei-intro"></p><a class="ei-action ei-explore" href="#engineering-products"></a><a class="ei-action secondary ei-more" href="#exposure-snapshot"></a></div><div class="ei-hero-art"></div></div><div id="engineering-products" class="ei-toolbar"><div class="ei-filters" role="group"></div><div class="ei-currency" role="group"></div></div><div class="ei-mobile-nav"><p class="ei-mobile-active" aria-hidden="true"></p><button type="button" class="ei-mobile-play" aria-pressed="false"></button><a class="ei-mobile-sw" href="#servicewatch-product"></a></div><p class="ei-count" role="status"></p><div class="ei-layout"><div class="ei-items"></div><aside class="ei-stage"><div class="ei-stage-top"><div><div class="ei-tag ei-stage-label"></div><h3></h3></div><button type="button" class="ei-play" aria-pressed="false"></button></div><div class="ei-screen"><svg viewBox="0 0 520 520" aria-hidden="true" focusable="false"><defs><linearGradient id="eiFade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="black"/><stop offset=".13" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="eiMask"><rect width="520" height="520" fill="url(#eiFade)"/></mask></defs><g mask="url(#eiMask)"><g class="ei-camera"></g></g><path d="M16 40V18H38M482 18H504V40M16 480V502H38M482 480V502H504" fill="none" stroke="#48716f"/></svg></div><div class="ei-stage-foot"><div class="ei-steps"></div><span class="ei-tag ei-stage-count"></span></div><p class="ei-caption"></p></aside></div>';
   const q=s=>root.querySelector(s),qa=s=>Array.from(root.querySelectorAll(s));
@@ -169,8 +169,8 @@
   function applyFilter(){stop();entries.forEach(e=>row(e).hidden=filter!=="all"&&e.category!==filter);qa("[data-ei-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.eiFilter===filter)));q(".ei-count").textContent=entries.filter(e=>!row(e).hidden).length+" / 11 "+lang().listed;world()}
   qa("[data-ei-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.eiFilter;applyFilter()}));
   qa("[data-ei-currency]").forEach(b=>b.addEventListener("click",()=>{Array.from(archive.querySelectorAll("#store-currency-picker button")).find(x=>x.textContent===b.textContent)?.click();sync()}));
-  function play(t){if(!running)return;if(!lastTime)lastTime=t;const dt=Math.min(50,t-lastTime);lastTime=t;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-2){stop();return}window.scrollTo({top:Math.min(end,scrollY+dt*.19),behavior:"instant"});playFrame=requestAnimationFrame(play)}
-  playButtons().forEach(button=>button.addEventListener("click",()=>{if(running){stop();return}if(reduced.matches||!shown.length)return;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-3)window.scrollTo({top:row(shown[0]).getBoundingClientRect().top+scrollY-160,behavior:"instant"});running=true;lastTime=0;playButtons().forEach(b=>{b.textContent=lang().pause+" Ⅱ";b.setAttribute("aria-pressed","true")});playFrame=requestAnimationFrame(play)}));
+  function play(t){if(!running)return;if(!lastTime)lastTime=t;const dt=Math.min(50,t-lastTime);lastTime=t;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-2){stop();return}window.scrollTo({top:Math.min(end,scrollY+dt*.19),behavior:"auto"});playFrame=requestAnimationFrame(play)}
+  playButtons().forEach(button=>button.addEventListener("click",()=>{if(running){stop();return}if(reduced.matches||!shown.length)return;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-3)window.scrollTo({top:row(shown[0]).getBoundingClientRect().top+scrollY-160,behavior:"auto"});running=true;lastTime=0;playButtons().forEach(b=>{b.textContent=lang().pause+" Ⅱ";b.setAttribute("aria-pressed","true")});playFrame=requestAnimationFrame(play)}));
   ["wheel","touchstart","keydown"].forEach(event=>addEventListener(event,ev=>{if(ev.target instanceof Element&&ev.target.closest(".ei-play,.ei-mobile-play"))return;stop()},{passive:true}));
   reduced.addEventListener("change",()=>{stop();playButtons().forEach(b=>b.disabled=reduced.matches);focus()});
   playButtons().forEach(b=>b.disabled=reduced.matches);
@@ -182,13 +182,13 @@
   function openLegacyProduct(){
     let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){return}
     if(id===archive.id){
-      requestAnimationFrame(()=>q("#engineering-products").scrollIntoView({block:"start",behavior:"instant"}));return;
+      requestAnimationFrame(()=>q("#engineering-products").scrollIntoView({block:"start",behavior:"auto"}));return;
     }
     const e=entries.find(x=>x.id===id);
     if(!e)return;
     if(row(e).hidden){filter="all";applyFilter()}
     row(e).querySelector(".ei-details").open=true;
-    requestAnimationFrame(()=>{row(e).scrollIntoView({block:"start",behavior:"instant"});focus()});
+    requestAnimationFrame(()=>{row(e).scrollIntoView({block:"start",behavior:"auto"});focus()});
   }
   qa(".ei-details").forEach(d=>d.addEventListener("toggle",()=>{
     if(d.open){stop();qa(".ei-details").forEach(other=>{if(other!==d)other.open=false})}
