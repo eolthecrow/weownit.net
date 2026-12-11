@@ -38,6 +38,39 @@ async function main(){
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'/store.html?lang='+lang);
       await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+      // Motion Edition must reflect the original catalogue, not create independent checkout links.
+      await page.waitForSelector('#engineering-index');
+      const index=page.locator('#engineering-index');
+      assert.equal(await index.locator('[data-ei-row]').count(),11);
+      assert.equal(await index.locator('[data-ei-row]:visible').count(),11);
+      assert.equal(await index.locator('[data-buy-key]').count(),0);
+      assert.equal(await index.locator('[data-ei-row="0"] .ei-price').innerText(),'$33');
+      assert.equal(await index.locator('[data-ei-row="9"] .ei-price').innerText(),'$29');
+      assert.equal(await index.locator('[data-ei-row="10"] .ei-price').innerText(),'$19');
+      assert.equal(await index.locator('[data-ei-row="9"] .ei-link').getAttribute('href'),'contact.html?lang='+lang);
+      assert.equal(await index.locator('[data-ei-row="10"] .ei-link').getAttribute('href'),'contact.html?lang='+lang);
+      assert.equal(await index.locator('[data-ei-row="0"] .ei-description').textContent(),await page.locator('#network-security-assessment-toolkit .desc').textContent());
+      await index.locator('[data-ei-filter="firewall"]').click();
+      assert.equal(await index.locator('[data-ei-row]:visible').count(),4);
+      assert.equal(await index.locator('[data-ei-layer]').count(),4);
+      await index.locator('[data-ei-currency="EUR"]').click();
+      assert.equal(await index.locator('[data-ei-row="2"] .ei-price').innerText(),'€35');
+      await index.locator('[data-ei-filter="all"]').click();
+      await index.locator('[data-ei-currency="USD"]').click();
+      assert.equal(await index.locator('[data-ei-row]:visible').count(),11);
+      assert.equal(await index.locator('[data-ei-layer]').count(),11);
+      if(width===1440){
+        assert.equal(await index.locator('.ei-stage').isVisible(),true);
+        await index.locator('[data-ei-row="6"]').scrollIntoViewIfNeeded();
+        await index.locator('[data-ei-jump="6"]').click();
+        await page.waitForFunction(()=>document.querySelector('[data-ei-layer="6"]').classList.contains('active'));
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await page.waitForFunction(()=>document.querySelector('.ei-play').disabled);
+        await page.emulateMedia({reducedMotion:'no-preference'});
+      }else{
+        assert.equal(await index.locator('.ei-stage').isVisible(),false);
+        assert.equal(await index.locator('.ei-mobile-scene svg').count(),11);
+      }
       assert.equal(await page.locator('[data-offer-card]').count(),4);
       assert.equal(await page.locator('.offer-intro h2').innerText(),labels[lang].intro);
       assert.equal(await page.locator('#planned-catalog').evaluate(el=>el.open),false);
