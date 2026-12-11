@@ -13,7 +13,7 @@ const currentEditions = data.articles.filter(a => a.status === 'published' && !a
   .map(a => editionStart(a.publishedAt)).sort();
 const latestEdition = currentEditions.at(-1);
 const featuredCount = Math.min(3, currentEditions.filter(edition => edition === latestEdition).length);
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.xml':'application/xml'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.xml':'application/xml'};
 const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost'),file=path.resolve(root,'.'+decodeURIComponent(url.pathname));if(!file.startsWith(root+path.sep))throw Error('path');const bytes=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes);}catch(_){res.writeHead(404);res.end('Not found');}});
 async function geometry(page){const s=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert.ok(s.scroll<=s.width+1,JSON.stringify(s));}
 async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port,browser=await chromium.launch({headless:true});let journeys=0;
@@ -62,6 +62,19 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    const context=await browser.newContext({viewport:{width,height:900}});await context.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(15000);
    await page.goto(base+'/briefing.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);await geometry(page);
+   await page.locator('#bc-journey').waitFor({state:'visible'});
+   assert.equal(await page.locator('.global-header .mark img').getAttribute('src'),'assets/va-symbol.svg?v=2');
+   assert.equal(await page.locator('.bc-photo').count(),4);
+   await page.waitForFunction(()=>[...document.querySelectorAll('.bc-photo')].every(i=>i.complete&&i.naturalWidth>0));
+   await page.locator('.bc-chapter[data-scene="2"]').click();
+   await page.waitForFunction(()=>document.querySelector('.bc-chapter[data-scene="2"]').getAttribute('aria-current')==='step');
+   await page.locator('.bc-explore').click();
+   assert.equal(await page.locator('[data-sb-cat="3"]').getAttribute('aria-pressed'),'true');
+   await page.locator('[data-sb-cat="0"]').click();
+   // Restore the original archive state for the existing journey checks.
+   const initialArchive=page.locator('[data-sb-archive]');
+   if(await initialArchive.evaluate(e=>e.open))await initialArchive.locator(':scope > summary').click();
+   await geometry(page);
    assert.equal(await page.locator('#sb-results .sb-card').count(),data.articles.length);assert.equal(await page.locator('meta[name=description]').getAttribute('content'),data.ui[lang].intro);
    const priorities = page.locator('.sb-priorities a');
    assert.equal(await priorities.count(), featuredCount);
