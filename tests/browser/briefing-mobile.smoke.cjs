@@ -19,22 +19,29 @@ async function main(){
      assert.equal(await page.locator('.bc-screen').isVisible(),false);
      assert.equal(await page.locator('.bc-mobile-scene').count(),4);
      await page.waitForFunction(()=>[...document.querySelectorAll('.bc-mobile-photo')].every(i=>i.complete&&i.naturalWidth>0));
-     const geometry=await page.evaluate(()=>[...document.querySelectorAll('.bc-mobile-photo')].map(img=>{const r=img.getBoundingClientRect(),s=getComputedStyle(img);return {top:r.top+scrollY,bottom:r.bottom+scrollY,width:r.width,height:r.height,opacity:s.opacity,position:s.position,src:img.getAttribute('src')}}));
+     assert.equal(await page.locator('.bc-mobile-cinematic').count(),1);
+     const geometry=await page.evaluate(()=>[...document.querySelectorAll('.bc-mobile-photo')].map(img=>{const r=img.getBoundingClientRect(),s=getComputedStyle(img);return {width:r.width,height:r.height,opacity:s.opacity,position:s.position,src:img.getAttribute('src')}}));
      assert.equal(new Set(geometry.map(x=>x.src)).size,4);
-     for(let i=0;i<4;i++){const g=geometry[i];assert.ok(g.width>250&&g.height>100&&g.opacity==='1'&&g.position==='static',JSON.stringify(g));if(i)assert.ok(g.top>geometry[i-1].bottom)}
-     // Every image must be independently visible after ordinary document scrolling.
-     for(let i=0;i<4;i++){
-       const photo=page.locator('.bc-mobile-photo').nth(i);
-       await photo.scrollIntoViewIfNeeded();
-       assert.ok(await photo.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el}));
+     for(const g of geometry)assert.ok(g.width>250&&g.height>100&&g.opacity==='1'&&g.position==='static',JSON.stringify(g));
+     async function visit(i){
+       await page.evaluate(n=>{const stop=document.querySelector('.bc-mobile-stop[data-scene="'+n+'"]');stop.scrollIntoView({block:'start',behavior:'instant'})},i);
+       await page.waitForFunction(n=>{const el=document.querySelectorAll('.bc-mobile-photo')[n],r=el.getBoundingClientRect(),article=el.closest('article');return getComputedStyle(article).position==='sticky'&&r.top>=-1&&r.bottom<=innerHeight+1&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el},i);
      }
-     await page.locator('.bc-mobile-chapter').nth(0).tap();
-     await page.waitForFunction(()=>{const r=document.getElementById('bc-mobile-scene-0').getBoundingClientRect();return r.top>=0&&r.top<innerHeight});
-     // Verify each scene's own fixed category, not a mutable active chapter.
+     // The native sticky stack must expose every actual photo as the page scrolls.
+     for(let i=0;i<4;i++)await visit(i);
+     for(let i=3;i>=0;i--)await visit(i);
+     await page.locator('.bc-mobile-chapter').nth(2).tap();
+     await page.waitForFunction(()=>{const el=document.querySelectorAll('.bc-mobile-photo')[2],r=el.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el});
+     // Each scene keeps its own fixed article category, independent of scrolling.
      for(let i=0;i<4;i++){
+       await visit(i);
        await page.locator('.bc-mobile-explore[data-scene="'+i+'"]').tap();
        await page.waitForFunction(n=>document.querySelector('[data-sb-cat="'+(n+1)+'"]').getAttribute('aria-pressed')==='true',i);
      }
+     await page.emulateMedia({reducedMotion:'reduce'});
+     await page.waitForFunction(()=>!document.querySelector('.bc-mobile-stack').classList.contains('bc-mobile-cinematic'));
+     assert.equal(await page.locator('.bc-mobile-scene').first().evaluate(el=>getComputedStyle(el).position),'static');
+     assert.equal(await page.locator('.bc-mobile-photo').count(),4);
      await page.locator('[data-sb-cat="0"]').tap();
      await page.locator('#sb-search').fill('Microsoft');
      await page.waitForFunction(()=>document.querySelector('#sb-search').value==='Microsoft');

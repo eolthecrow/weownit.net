@@ -86,6 +86,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    if(width<=780){
      assert.equal(await page.locator('.bc-mobile-scene').count(),4);
      await page.locator('.bc-mobile-chapter').nth(2).click();
+     await page.waitForFunction(()=>{const el=document.querySelectorAll('.bc-mobile-photo')[2],r=el.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el});
      await page.locator('.bc-mobile-explore[data-scene="2"]').click();
    }else{
      await page.locator('.bc-chapter[data-scene="2"]').click();
