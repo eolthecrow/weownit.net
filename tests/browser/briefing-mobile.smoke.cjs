@@ -16,14 +16,22 @@ async function main(){
      const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
      await page.goto(base+'/briefing.html?lang='+lang);
      await page.locator('#bc-journey').waitFor({state:'visible'});
-     assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'relative');
+     await page.waitForFunction(()=>[...document.querySelectorAll('.bc-photo')].every(i=>i.complete&&i.naturalWidth>0));
+     assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
      const dimensions=await page.evaluate(()=>({hero:document.querySelector('#bc-journey').offsetHeight,viewport:innerHeight,w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
-     assert.ok(dimensions.hero<dimensions.viewport*1.35,JSON.stringify(dimensions));
+     assert.ok(dimensions.hero<dimensions.viewport*2.7,JSON.stringify(dimensions));
      assert.ok(dimensions.scroll<=dimensions.w+1,JSON.stringify(dimensions));
+     // Scroll alone must reveal every actual photograph, not just change a label.
+     for(let i=0;i<4;i++){
+      await page.evaluate(n=>{const stage=document.getElementById('bc-journey'),screen=stage.querySelector('.bc-screen');const start=scrollY+stage.getBoundingClientRect().top-parseFloat(getComputedStyle(screen).top);window.scrollTo({top:start+(stage.offsetHeight-screen.offsetHeight)*n/3,behavior:'instant'})},i);
+      await page.waitForFunction(n=>{const photos=[...document.querySelectorAll('.bc-photo')];return photos[n].naturalWidth>0&&Number(getComputedStyle(photos[n]).opacity)>.98&&photos.every((p,j)=>j===n||Number(getComputedStyle(p).opacity)<.02)&&document.querySelector('.bc-chapter[data-scene="'+n+'"]').getAttribute('aria-current')==='step'},i);
+      assert.ok(await page.locator('.bc-photos').evaluate(el=>el.getBoundingClientRect().height>100));
+     }
+     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
      for(let i=0;i<4;i++){
       const button=page.locator('.bc-chapter[data-scene="'+i+'"]');
       await button.tap();
-      assert.equal(await button.getAttribute('aria-current'),'step');
+      await page.waitForFunction(n=>document.querySelector('.bc-chapter[data-scene="'+n+'"]').getAttribute('aria-current')==='step'&&Number(getComputedStyle(document.querySelectorAll('.bc-photo')[n]).opacity)>.98,i);
       const overlap=await page.evaluate(()=>{const a=document.querySelector('.bc-copy').getBoundingClientRect(),b=document.querySelector('.bc-caption').getBoundingClientRect(),c=document.querySelector('.bc-timeline').getBoundingClientRect();return a.bottom>b.top+.5||b.bottom>c.top+.5});
       assert.equal(overlap,false);
      }
