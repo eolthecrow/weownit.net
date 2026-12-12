@@ -35,7 +35,10 @@ async function main(){
           await page.waitForSelector('#engineering-index[data-ei-ready="true"]');
           assert.equal(await page.locator('#ei-first-paint').isVisible(),false);
           assert.equal(await index.locator('[data-ei-row]').count(),11);
-          assert.equal(await index.locator('.ei-stage').isVisible(),false);
+          assert.equal(await index.locator('.ei-stage').isVisible(),true);
+          assert.equal(await index.locator('.ei-stage').evaluate(el=>getComputedStyle(el).position),'sticky');
+          assert.equal(await index.locator('.ei-camera [data-ei-layer]').count(),13);
+          assert.equal(await index.locator('.ei-mobile-scene').first().isVisible(),false);
           assert.equal(await index.locator('.ei-mobile-nav').isVisible(),true);
           assert.equal(await index.locator('.ei-mobile-scene svg path[d="M260 0V270"]').count(),22);
           assert.equal(await index.locator('.ei-mobile-connection svg').count(),2);
