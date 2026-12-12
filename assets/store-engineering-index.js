@@ -168,8 +168,8 @@
     const active=shown[Math.min(shown.length-1,Math.round(idx))];
     targetY=126-idx*spacing;
     const hp=reduced.matches?0:Math.min(1,Math.max(0,(compact.matches?mobileScroller().scrollTop:scrollY)/600));
-    q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*(compact.matches?8:24)+"px");
-    q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*(compact.matches ? .035 : .09));
+    q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");
+    q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
     const sceneChanged=lastActive!==active.i;
     if(sceneChanged){lastActive=active.i;[...entries,...endings].forEach(e=>row(e).classList.toggle("active",e===active));q(".ei-mobile-active").textContent=stepFor(active.i)+" / "+sceneFor(active.i)}
     qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));
@@ -253,7 +253,9 @@
   ["wheel","touchstart","keydown"].forEach(event=>addEventListener(event,ev=>{if(ev.target instanceof Element&&ev.target.closest(".ei-play,.ei-mobile-play"))return;stop()},{passive:true}));
   reduced.addEventListener("change",()=>{stop();playButtons().forEach(b=>b.disabled=reduced.matches);focus();if(reduced.matches){if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw()}});
   playButtons().forEach(b=>b.disabled=reduced.matches);
-  function stageViewport(){q(".ei-screen svg").setAttribute("viewBox",compact.matches?"0 64 520 392":"0 0 520 520")}
+  // The desktop viewport is the source of truth. Responsive CSS scales the
+  // entire 520×520 composition; no mobile crop, replacement or distortion.
+  function stageViewport(){q(".ei-screen svg").setAttribute("viewBox","0 0 520 520")}
   compact.addEventListener("change",()=>{stop();lastActive=-1;stageViewport();world();focus()});
   let scrollQueued=false;
   function queueFocus(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}}
