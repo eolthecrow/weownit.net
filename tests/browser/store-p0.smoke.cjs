@@ -156,9 +156,12 @@ async function main(){
       assert.equal(new URL(page.url()).hash,'#network-security-assessment-toolkit');
       await page.waitForFunction(()=>document.querySelector('[data-ei-row="0"] details').open);
       await page.waitForFunction(()=>{
-        const top=document.querySelector('[data-ei-row="0"]').getBoundingClientRect().top;
-        const headerBottom=document.querySelector('header').getBoundingClientRect().bottom;
-        return top>=headerBottom&&top<innerHeight*.6;
+        const row=document.querySelector('[data-ei-row="0"]').getBoundingClientRect(),headerBottom=document.querySelector('header').getBoundingClientRect().bottom;
+        if(matchMedia('(max-width:850px)').matches){
+          const stage=document.querySelector('.ei-stage').getBoundingClientRect(),body=document.body.getBoundingClientRect(),viewportBottom=Math.min(innerHeight,body.bottom);
+          return row.bottom>stage.bottom&&row.top<viewportBottom&&document.querySelector('[data-ei-layer="0"]').classList.contains('active');
+        }
+        return row.top>=headerBottom&&row.top<innerHeight*.6;
       });
       assert.equal(await page.locator('#planned-catalog').isVisible(),false);
       assert.equal(await index.locator('[data-ei-row="0"] .ei-purchase').isVisible(),true);
