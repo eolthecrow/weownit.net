@@ -111,3 +111,8 @@
   .briefing-page .bc-phone-cinema .bc-caption{display:none}
   .briefing-page .bc-phone-cinema .bc-chapter{font-size:.68rem}
 }
+
+/* Match the true phone scrolling viewport, excluding the existing assistant dock. */
+@media(max-width:640px){
+  html.va-mobile-dock .briefing-page .bc-phone-cinema{--bc-screen:calc(100vh - var(--va-dock-height) - var(--bc-top));--bc-screen:calc(100dvh - var(--va-dock-height) - var(--bc-top))}
+}

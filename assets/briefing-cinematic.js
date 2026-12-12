@@ -78,9 +78,23 @@
     mobileScenes.forEach((els,i)=>{const s=c.scenes[i];els.link.textContent=num(i)+' / '+s[0];els.kicker.textContent=num(i)+' / '+s[0];els.caption.textContent=s[4];const accent=document.createElement('span');accent.textContent=s[2];els.title.replaceChildren(document.createTextNode(s[1]+' '),accent);els.description.textContent=s[3];els.action.textContent=s[5]+' ↗'});
   }
   function mobileCinema(){return compact.matches&&stage.classList.contains('bc-phone-cinema')}
+  // The shared mobile voice dock makes BODY the scroll container at <=640px.
+  // Desktop and wider tablets continue using the document/window.
+  function phoneScrollRoot(){
+    return compact.matches&&document.documentElement.classList.contains('va-mobile-dock')&&getComputedStyle(document.body).overflowY==='auto'
+      ?document.body:null;
+  }
+  function phoneRootTop(){const root=phoneScrollRoot();return root?root.getBoundingClientRect().top+root.clientTop:0}
+  function phoneScrollTo(el,adjust=0){
+    const root=phoneScrollRoot();
+    const delta=el.getBoundingClientRect().top-phoneRootTop()+adjust;
+    if(root)root.scrollTo({top:root.scrollTop+delta,behavior:'instant'});
+    else window.scrollTo({top:window.scrollY+delta,behavior:'instant'});
+  }
   function fitMobile(){
     if(!compact.matches){stage.classList.remove('bc-phone-cinema');return}
-    const height=window.visualViewport?window.visualViewport.height:innerHeight;
+    const root=phoneScrollRoot();
+    const height=root?root.clientHeight:(window.visualViewport?window.visualViewport.height:innerHeight);
     const ready=images.every(img=>!(img.complete&&!img.naturalWidth));
     const supported=height>=420&&!motion.matches&&ready&&CSS.supports('position','sticky');
     const before=mobileCinema();
@@ -107,15 +121,15 @@
       if(manual||playing)return;
       // Use the real scroll position on every event. Do not retain desktop
       // interpolation state when jumping back from a filtered article list.
-      const progress=clamp((scrollY-top())/span());
+      const progress=clamp((phoneRootTop()+offset()-stage.getBoundingClientRect().top)/span());
       if(progress<.99&&document.activeElement===main)main.blur();
       p=target=progress;paint();return;
     }
     if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()
   }
   function layout(){stage.style.setProperty('--bc-top',offset()+'px');main.style.scrollMarginTop=(offset()+12)+'px';fitMobile();if(compact.matches&&!mobileCinema()){stop();cancelAnimationFrame(frame);frame=0;return;}measure()}
-  function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;const fraction=mobileCinema()?clamp(target,.02,.98):target;window.scrollTo({top:top()+span()*fraction,behavior:'instant'});manual=false;if(mobileCinema()){p=target=fraction;paint();return}schedule()}
-  function goMain(focus=true){stop();if(compact.matches){cancelAnimationFrame(frame);frame=0;if(focus)main.focus({preventScroll:true});main.scrollIntoView({behavior:'instant',block:'start'});return}main.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
+  function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;const fraction=mobileCinema()?clamp(target,.02,.98):target;if(mobileCinema())phoneScrollTo(stage,span()*fraction-offset());else window.scrollTo({top:top()+span()*fraction,behavior:'instant'});manual=false;if(mobileCinema()){p=target=fraction;paint();return}schedule()}
+  function goMain(focus=true){stop();if(compact.matches){cancelAnimationFrame(frame);frame=0;if(focus)main.focus({preventScroll:true});phoneScrollTo(main,-offset()-12);return}main.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
   buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(i)));
   $('.bc-skip').addEventListener('click',event=>{event.preventDefault();goMain()});
   let phoneTappedScene=null;
@@ -124,7 +138,11 @@
   $('.bc-explore').addEventListener('click',()=>{const scene=mobileCinema()&&phoneTappedScene!==null?phoneTappedScene:active;phoneTappedScene=null;openArticles(scene)});
   $('.bc-play').addEventListener('click',()=>{if(playing){stop();return;}if(motion.matches)return;if(target>.98){seek(0);p=0;}playing=true;started=performance.now();from=target;labels();schedule()});
   for(const event of ['wheel','touchstart','keydown'])window.addEventListener(event,stop,{passive:true});
-  window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',layout);
+  window.addEventListener('scroll',measure,{passive:true});
+  document.body.addEventListener('scroll',()=>{if(compact.matches)measure()},{passive:true});
+  window.addEventListener('resize',layout);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{if(compact.matches)layout()});
+  if(typeof MutationObserver==='function'){const dockObserver=new MutationObserver(()=>{if(compact.matches)layout()});dockObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']})}
   motion.addEventListener('change',()=>{stop();layout();paint()});
   compact.addEventListener('change',()=>{if(compact.matches)enable();layout();if(!compact.matches)paint()});
   document.addEventListener('site:languagechange',e=>{lang=e.detail.language;labels();mobileLabels();if(compact.matches)layout()});
