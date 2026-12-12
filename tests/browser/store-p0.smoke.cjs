@@ -82,9 +82,10 @@ async function main(){
         await page.waitForFunction(()=>document.querySelector('.ei-play').disabled);
         await page.emulateMedia({reducedMotion:'no-preference'});
       }else{
-        assert.equal(await index.locator('.ei-stage').isVisible(),false);
+        assert.equal(await index.locator('.ei-stage').isVisible(),true);
         assert.equal(await index.locator('.ei-mobile-scene svg').count(),11);
-        assert.equal(await index.locator('.ei-mobile-connection svg:visible').count(),2);
+        assert.equal(await index.locator('.ei-mobile-connection svg:visible').count(),0);
+        assert.equal(await index.locator('.ei-screen svg').getAttribute('viewBox'),'0 112 520 296');
       }
       assert.equal(await page.locator('[data-offer-card]').count(),4);
       assert.equal(await page.locator('.offer-intro h2').textContent(),labels[lang].intro);

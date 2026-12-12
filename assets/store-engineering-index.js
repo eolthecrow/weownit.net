@@ -123,7 +123,7 @@
   }
   function draw(){frame=0;cameraY=reduced.matches?targetY:cameraY+(targetY-cameraY)*.18;if(Math.abs(cameraY-targetY)<.12)cameraY=targetY;q(".ei-camera").setAttribute("transform","translate(0 "+cameraY.toFixed(2)+")");if(cameraY!==targetY)frame=requestAnimationFrame(draw)}
   function focusAnchor(){if(!compact.matches)return Math.max(230,innerHeight*.53);const stage=q(".ei-stage").getBoundingClientRect();const bottom=Math.max(0,Math.min(innerHeight*.8,stage.bottom));return stage.top<=2?bottom+(innerHeight-bottom)*.5:Math.max(230,innerHeight*.53)}
-  function focus(){if(!shown.length)return;const a=focusAnchor(),centers=shown.map(e=>{const r=row(e).getBoundingClientRect();return r.top+r.height/2});let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;const idx=p+frac,active=shown[Math.min(shown.length-1,Math.round(idx))];targetY=126-idx*spacing;const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
+  function focus(){if(!shown.length||!root.getClientRects().length)return;const a=focusAnchor(),rects=shown.map(e=>row(e).getBoundingClientRect()),centers=rects.map(r=>r.top+r.height/2);let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;let idx=p+frac;if(compact.matches){let best=Infinity;rects.forEach((r,j)=>{if(!r.height)return;const distance=a<r.top?r.top-a:a>r.bottom?a-r.bottom:0;if(distance<best){best=distance;idx=j}})}const active=shown[Math.min(shown.length-1,Math.round(idx))];targetY=126-idx*spacing;const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
     if(lastActive!==active.i){lastActive=active.i;[...entries,...endings].forEach(e=>row(e).classList.toggle("active",e===active));q(".ei-mobile-active").textContent=stepFor(active.i)+" / "+sceneFor(active.i)}
     qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));q(".ei-stage h3").textContent=sceneFor(active.i);q(".ei-stage-count").textContent=active.i<11?pad(active.i)+" / 11":active.i===11?outcomeLang().end:outcomeLang().pilot;if(!frame)frame=requestAnimationFrame(draw)}
   function syncOutcome(){
@@ -176,8 +176,12 @@
   ["wheel","touchstart","keydown"].forEach(event=>addEventListener(event,ev=>{if(ev.target instanceof Element&&ev.target.closest(".ei-play,.ei-mobile-play"))return;stop()},{passive:true}));
   reduced.addEventListener("change",()=>{stop();playButtons().forEach(b=>b.disabled=reduced.matches);focus()});
   playButtons().forEach(b=>b.disabled=reduced.matches);
-  compact.addEventListener("change",()=>{stop();lastActive=-1;world();focus()});
-  let scrollQueued=false;addEventListener("scroll",()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}},{passive:true});addEventListener("resize",focus);
+  function stageViewport(){q(".ei-screen svg").setAttribute("viewBox",compact.matches?"0 112 520 296":"0 0 520 520")}
+  compact.addEventListener("change",()=>{stop();lastActive=-1;stageViewport();world();focus()});
+  let scrollQueued=false;function queueFocus(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}}
+  addEventListener("scroll",queueFocus,{passive:true});document.addEventListener("scroll",queueFocus,{passive:true,capture:true});addEventListener("resize",queueFocus);
+  if(window.visualViewport){visualViewport.addEventListener("scroll",queueFocus,{passive:true});visualViewport.addEventListener("resize",queueFocus,{passive:true})}
+  if(typeof ResizeObserver==="function"){const layoutObserver=new ResizeObserver(queueFocus);layoutObserver.observe(q(".ei-items"));layoutObserver.observe(q(".ei-stage"))}
   const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;const old=previousLanguage;sync();if(old!==previousLanguage)applyFilter()})}};
   const observer=new MutationObserver(schedule);observer.observe(archive,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden","href","aria-pressed"]});observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   // Preserve old deep links without requiring a second visible catalogue.
@@ -218,6 +222,7 @@
   hero.classList.add("ei-replaced");
   root.dataset.eiReady="true";
   document.documentElement.classList.remove("ei-loading");
+  stageViewport();lastActive=-1;focus();queueFocus();
   addEventListener("hashchange",openLegacyProduct);
   openLegacyProduct();
 })();
