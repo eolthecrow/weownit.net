@@ -48,9 +48,13 @@ async function main(){
           const camera=index.locator('.ei-camera');
           for(const id of [3,9,2]){
             await page.evaluate(id=>{const scroller=document.body,stage=document.querySelector('.ei-stage'),r=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),h=stage.getBoundingClientRect().height;scroller.scrollTop+=r.top+r.height/2-(scroller.getBoundingClientRect().top+h+(scroller.clientHeight-h)*.5)},id);
-            await page.waitForFunction(id=>{const camera=document.querySelector('.ei-camera');return camera.querySelector('[data-ei-layer="'+id+'"]').classList.contains('active')&&camera.getAttribute('transform')==='translate(0 '+(126-id*258).toFixed(2)+')'},id);
+            await page.waitForFunction(id=>{const camera=document.querySelector('.ei-camera');return camera.querySelector('[data-ei-layer="'+id+'"]').classList.contains('active')&&Math.abs(Number(camera.getAttribute('transform').slice(12,-1))-(126-id*258))<2},id);
             assert.equal(await camera.locator('.ei-layer.active').getAttribute('data-ei-layer'),String(id));
           }
+          // Check a true intermediate camera position, not just discrete product snaps.
+          await page.evaluate(()=>{const scroller=document.body,stage=document.querySelector('.ei-stage'),a=document.querySelector('[data-ei-row="3"]').getBoundingClientRect(),b=document.querySelector('[data-ei-row="4"]').getBoundingClientRect(),h=stage.getBoundingClientRect().height,anchor=scroller.getBoundingClientRect().top+h+(scroller.clientHeight-h)*.5;scroller.scrollTop+=(a.top+a.height/2+b.top+b.height/2)/2-anchor});
+          await page.waitForFunction(()=>Math.abs(Number(document.querySelector('.ei-camera').getAttribute('transform').slice(12,-1))-(126-3.5*258))<3);
+          assert.equal(await camera.locator('.ei-layer.active').count(),1);
           await page.evaluate(()=>{document.body.scrollTop=0});
           await page.waitForFunction(()=>document.body.scrollTop<2);
           await index.locator('[data-ei-filter="firewall"]').tap();
@@ -81,7 +85,7 @@ async function main(){
           const dims=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
           assert.ok(dims.s<=dims.w+1,JSON.stringify({profile,lang,dims}));
           await page.emulateMedia({reducedMotion:'reduce'});
-          assert.ok(await index.locator('.ei-mobile-play').isDisabled());
+          await page.waitForFunction(()=>document.querySelector('.ei-mobile-play').disabled&&document.querySelector('.ei-play').disabled);
           assert.equal(await index.locator('.ei-hero-pulse').evaluate(el=>getComputedStyle(el).animationName),'none');
           assert.deepEqual(errors,[]);
           console.log('PASS '+profile+' / '+engine.name()+' / '+lang);
