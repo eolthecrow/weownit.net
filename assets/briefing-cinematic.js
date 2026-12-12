@@ -44,8 +44,8 @@
     chapters.setAttribute('aria-label',c.four);
     buttons.forEach((b,i)=>{const n=document.createElement('span');n.textContent=num(i);b.replaceChildren(n,document.createTextNode(c.scenes[i][0]));if(i===active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
   }
-  // Mobile uses four native scenes. When they fit, CSS stacks them as a
-  // scroll-driven cinematic sequence; every image and action stays independent.
+  // The desktop cinematic stage is also the primary phone experience.
+  // Retain four independent native scenes only as an accessibility/error fallback.
   const mobile=document.createElement('div');mobile.className='bc-mobile-list';
   const mobileHead=document.createElement('div');mobileHead.className='bc-mobile-head';
   const mobileLabel=document.createElement('p');mobileLabel.className='bc-mobile-label';
@@ -77,15 +77,29 @@
     const c=t();mobileLabel.textContent='weownit.net / '+c.label;mobileSkip.textContent=c.skip+' ↓';mobileNav.setAttribute('aria-label',c.four);mobileHint.textContent=c.hint;
     mobileScenes.forEach((els,i)=>{const s=c.scenes[i];els.link.textContent=num(i)+' / '+s[0];els.kicker.textContent=num(i)+' / '+s[0];els.caption.textContent=s[4];const accent=document.createElement('span');accent.textContent=s[2];els.title.replaceChildren(document.createTextNode(s[1]+' '),accent);els.description.textContent=s[3];els.action.textContent=s[5]+' ↗'});
   }
+  function mobileCinema(){return compact.matches&&stage.classList.contains('bc-phone-cinema')}
+  // The shared mobile voice dock makes BODY the scroll container at <=640px.
+  // Desktop and wider tablets continue using the document/window.
+  function phoneScrollRoot(){
+    return compact.matches&&document.documentElement.classList.contains('va-mobile-dock')&&getComputedStyle(document.body).overflowY==='auto'
+      ?document.body:null;
+  }
+  function phoneRootTop(){const root=phoneScrollRoot();return root?root.getBoundingClientRect().top+root.clientTop:0}
+  function phoneScrollTo(el,adjust=0){
+    const root=phoneScrollRoot();
+    const delta=el.getBoundingClientRect().top-phoneRootTop()+adjust;
+    if(root)root.scrollTo({top:root.scrollTop+delta,behavior:'instant'});
+    else window.scrollTo({top:window.scrollY+delta,behavior:'instant'});
+  }
   function fitMobile(){
-    if(!compact.matches||stage.hidden)return;
-    const available=mobileProbe.getBoundingClientRect().height;
-    const fits=available>0&&mobileScenes.every(({article,content})=>{
-      const style=getComputedStyle(article);
-      const inset=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,k)=>sum+(parseFloat(style[k])||0),0);
-      return content.getBoundingClientRect().height+inset<=available-2;
-    });
-    mobileStack.classList.toggle('bc-mobile-cinematic',!motion.matches&&fits&&CSS.supports('position','sticky'));
+    if(!compact.matches){stage.classList.remove('bc-phone-cinema');return}
+    const root=phoneScrollRoot();
+    const height=root?root.clientHeight:(window.visualViewport?window.visualViewport.height:innerHeight);
+    const ready=images.every(img=>!(img.complete&&!img.naturalWidth));
+    const supported=height>=420&&!motion.matches&&ready&&CSS.supports('position','sticky');
+    const before=mobileCinema();
+    stage.classList.toggle('bc-phone-cinema',supported);
+    if(before&&!supported){stop();cancelAnimationFrame(frame);frame=0}
   }
   function openArticles(i){
     const search=document.getElementById('sb-search');
@@ -102,22 +116,39 @@
   function move(tick){frame=0;if(playing){target=clamp(from+(tick-started)/17000);window.scrollTo({top:top()+span()*target,behavior:'instant'});if(target>=1){stop();goMain(false);}}
     p=motion.matches?target:p+(target-p)*.18;if(Math.abs(target-p)<.001)p=target;paint();if(playing||Math.abs(p-target)>.001)schedule();}
   function schedule(){if(!frame)frame=requestAnimationFrame(move)}
-  function measure(){if(stage.hidden||compact.matches)return;if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()}
-  function layout(){stage.style.setProperty('--bc-top',offset()+'px');main.style.scrollMarginTop=(offset()+12)+'px';if(compact.matches){stop();cancelAnimationFrame(frame);frame=0;fitMobile();return;}measure()}
-  function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;window.scrollTo({top:top()+span()*target,behavior:'instant'});manual=false;schedule()}
-  function goMain(focus=true){stop();main.scrollIntoView({behavior:compact.matches||motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
+  function measure(){if(stage.hidden||(compact.matches&&!mobileCinema()))return;
+    if(mobileCinema()){
+      if(manual||playing)return;
+      // Use the real scroll position on every event. Do not retain desktop
+      // interpolation state when jumping back from a filtered article list.
+      const progress=clamp((phoneRootTop()+offset()-stage.getBoundingClientRect().top)/span());
+      if(progress<.99&&document.activeElement===main)main.blur();
+      p=target=progress;paint();return;
+    }
+    if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()
+  }
+  function layout(){stage.style.setProperty('--bc-top',offset()+'px');main.style.scrollMarginTop=(offset()+12)+'px';fitMobile();if(compact.matches&&!mobileCinema()){stop();cancelAnimationFrame(frame);frame=0;return;}measure()}
+  function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;const fraction=mobileCinema()?clamp(target,.02,.98):target;if(mobileCinema())phoneScrollTo(stage,span()*fraction-offset());else window.scrollTo({top:top()+span()*fraction,behavior:'instant'});manual=false;if(mobileCinema()){p=target=fraction;paint();return}schedule()}
+  function goMain(focus=true){stop();if(compact.matches){cancelAnimationFrame(frame);frame=0;if(focus)main.focus({preventScroll:true});phoneScrollTo(main,-offset()-12);return}main.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
   buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(i)));
   $('.bc-skip').addEventListener('click',event=>{event.preventDefault();goMain()});
-  $('.bc-explore').addEventListener('click',()=>{const search=document.getElementById('sb-search');if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}const filter=document.querySelector('[data-sb-cat="'+(active+1)+'"]');if(filter)filter.click();goMain()});
+  let phoneTappedScene=null;
+  $('.bc-explore').addEventListener('pointerdown',()=>{if(mobileCinema())phoneTappedScene=active});
+  $('.bc-explore').addEventListener('pointercancel',()=>{phoneTappedScene=null});
+  $('.bc-explore').addEventListener('click',()=>{const scene=mobileCinema()&&phoneTappedScene!==null?phoneTappedScene:active;phoneTappedScene=null;openArticles(scene)});
   $('.bc-play').addEventListener('click',()=>{if(playing){stop();return;}if(motion.matches)return;if(target>.98){seek(0);p=0;}playing=true;started=performance.now();from=target;labels();schedule()});
   for(const event of ['wheel','touchstart','keydown'])window.addEventListener(event,stop,{passive:true});
-  window.addEventListener('scroll',measure,{passive:true});window.addEventListener('resize',layout);
+  window.addEventListener('scroll',measure,{passive:true});
+  document.body.addEventListener('scroll',()=>{if(compact.matches)measure()},{passive:true});
+  window.addEventListener('resize',layout);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{if(compact.matches)layout()});
+  if(typeof MutationObserver==='function'){const dockObserver=new MutationObserver(()=>{if(compact.matches)layout()});dockObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']})}
   motion.addEventListener('change',()=>{stop();layout();paint()});
   compact.addEventListener('change',()=>{if(compact.matches)enable();layout();if(!compact.matches)paint()});
-  document.addEventListener('site:languagechange',e=>{lang=e.detail.language;labels();mobileLabels();fitMobile()});
+  document.addEventListener('site:languagechange',e=>{lang=e.detail.language;labels();mobileLabels();if(compact.matches)layout()});
   // Only enable the large visual journey when the approved lead image is available.
   function enable(){if(!stage.hidden)return;stage.hidden=false;layout();labels();paint();}
   header.insertAdjacentElement('afterend',stage);labels();mobileLabels();
-  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>fitMobile());mobileScenes.forEach(({content})=>observer.observe(content));observer.observe(mobileProbe)}
+  images.forEach(img=>img.addEventListener('error',()=>{if(compact.matches)layout()}));
   if(compact.matches||(images[0].complete&&images[0].naturalWidth))enable();else images[0].addEventListener('load',enable,{once:true});
 })();

@@ -83,16 +83,9 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    assert.equal(await page.locator('.global-header .mark img').getAttribute('src'),'assets/va-symbol.svg?v=2');
    assert.equal(await page.locator('.bc-photo').count(),4);
    await page.waitForFunction(()=>[...document.querySelectorAll('.bc-photo')].every(i=>i.complete&&i.naturalWidth>0));
-   if(width<=780){
-     assert.equal(await page.locator('.bc-mobile-scene').count(),4);
-     await page.locator('.bc-mobile-chapter').nth(2).click();
-     await page.waitForFunction(()=>{const el=document.querySelectorAll('.bc-mobile-photo')[2],r=el.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el});
-     await page.locator('.bc-mobile-explore[data-scene="2"]').click();
-   }else{
-     await page.locator('.bc-chapter[data-scene="2"]').click();
-     await page.waitForFunction(()=>document.querySelector('.bc-chapter[data-scene="2"]').getAttribute('aria-current')==='step');
-     await page.locator('.bc-explore').click();
-   }
+   await page.locator('.bc-chapter[data-scene="2"]').click();
+   await page.waitForFunction(()=>document.querySelector('.bc-chapter[data-scene="2"]').getAttribute('aria-current')==='step');
+   await page.locator('.bc-explore').click();
    assert.equal(await page.locator('[data-sb-cat="3"]').getAttribute('aria-pressed'),'true');
    await page.locator('[data-sb-cat="0"]').click();
    // Restore the original archive state for the existing journey checks.

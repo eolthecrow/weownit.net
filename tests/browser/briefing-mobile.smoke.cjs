@@ -15,33 +15,32 @@ async function main(){
      await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
      const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
      await page.goto(base+'/briefing.html?lang='+lang);
-     await page.locator('.bc-mobile-list').waitFor({state:'visible'});
-     assert.equal(await page.locator('.bc-screen').isVisible(),false);
-     assert.equal(await page.locator('.bc-mobile-scene').count(),4);
-     await page.waitForFunction(()=>[...document.querySelectorAll('.bc-mobile-photo')].every(i=>i.complete&&i.naturalWidth>0));
-     assert.equal(await page.locator('.bc-mobile-cinematic').count(),1);
-     const geometry=await page.evaluate(()=>[...document.querySelectorAll('.bc-mobile-photo')].map(img=>{const r=img.getBoundingClientRect(),s=getComputedStyle(img);return {width:r.width,height:r.height,opacity:s.opacity,position:s.position,src:img.getAttribute('src')}}));
-     assert.equal(new Set(geometry.map(x=>x.src)).size,4);
-     for(const g of geometry)assert.ok(g.width>250&&g.height>100&&g.opacity==='1'&&g.position==='static',JSON.stringify(g));
-     async function visit(i){
-       await page.evaluate(n=>{const stop=document.querySelector('.bc-mobile-stop[data-scene="'+n+'"]');stop.scrollIntoView({block:'start',behavior:'instant'})},i);
-       await page.waitForFunction(n=>{const el=document.querySelectorAll('.bc-mobile-photo')[n],r=el.getBoundingClientRect(),article=el.closest('article');return getComputedStyle(article).position==='sticky'&&r.top>=-1&&r.bottom<=innerHeight+1&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el},i);
+     await page.waitForFunction(()=>document.documentElement.classList.contains('va-mobile-dock')&&getComputedStyle(document.body).overflowY==='auto');
+     await page.locator('#bc-journey.bc-phone-cinema').waitFor({state:'visible'});
+     assert.equal(await page.locator('.bc-mobile-list').isVisible(),false);
+     assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
+     await page.waitForFunction(()=>[...document.querySelectorAll('.bc-photo')].every(i=>i.complete&&i.naturalWidth>0));
+     async function verify(i){
+       await page.waitForFunction(n=>{const el=document.querySelectorAll('.bc-photo')[n],r=el.getBoundingClientRect(),b=document.querySelector('.bc-chapter[data-scene="'+n+'"]');return el.naturalWidth>0&&Number(getComputedStyle(el).opacity)>.9&&r.width>250&&r.height>300&&b.getAttribute('aria-current')==='step'},i);
+       const bounds=await page.evaluate(()=>{const screen=document.querySelector('.bc-screen').getBoundingClientRect(),copy=document.querySelector('.bc-copy').getBoundingClientRect(),nav=document.querySelector('.bc-timeline').getBoundingClientRect(),action=document.querySelector('.bc-explore').getBoundingClientRect();return {screen:screen.bottom,copy:copy.bottom,nav:nav.top,navBottom:nav.bottom,bodyBottom:document.body.getBoundingClientRect().bottom,action:document.elementFromPoint(action.left+action.width/2,action.top+action.height/2)?.closest('.bc-explore')!==null}});
+       assert.ok(bounds.copy<=bounds.nav+1&&bounds.navBottom<=bounds.screen+1&&bounds.navBottom<=bounds.bodyBottom+1&&bounds.action,JSON.stringify(bounds));
      }
-     // The native sticky stack must expose every actual photo as the page scrolls.
+     async function visit(i){
+       await page.evaluate(n=>{const stage=document.getElementById('bc-journey'),screen=stage.querySelector('.bc-screen'),root=document.body,start=root.scrollTop+stage.getBoundingClientRect().top-root.getBoundingClientRect().top-root.clientTop-parseFloat(getComputedStyle(screen).top);root.scrollTo({top:start+(stage.offsetHeight-screen.offsetHeight)*Math.max(.02,Math.min(.98,n/3)),behavior:'instant'})},i);
+       try{await verify(i)}catch(error){console.error('Scene return diagnostic',i,await page.evaluate(()=>{const s=document.querySelector('#bc-journey'),p=s.querySelector('.bc-screen');return {y:scrollY,bodyY:document.body.scrollTop,bodyHeight:document.body.clientHeight,top:s.getBoundingClientRect().top,height:s.offsetHeight,screenHeight:p.offsetHeight,active:s.querySelector('[aria-current=step]')?.dataset.scene,photos:[...s.querySelectorAll('.bc-photo')].map(e=>({opacity:getComputedStyle(e).opacity,height:e.getBoundingClientRect().height})),category:document.querySelector('[data-sb-cat][aria-pressed=true]')?.dataset.sbCat,focus:document.activeElement?.id,phone:s.className}}));throw error}
+     }
      for(let i=0;i<4;i++)await visit(i);
+     assert.ok(await page.evaluate(()=>document.body.scrollTop>100&&window.scrollY===0),'mobile dock uses body scroll, not window');
      for(let i=3;i>=0;i--)await visit(i);
-     await page.locator('.bc-mobile-chapter').nth(2).tap();
-     await page.waitForFunction(()=>{const el=document.querySelectorAll('.bc-mobile-photo')[2],r=el.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===el});
-     // Each scene keeps its own fixed article category, independent of scrolling.
+     await page.locator('.bc-chapter[data-scene="2"]').tap();await verify(2);
      for(let i=0;i<4;i++){
-       await visit(i);
-       await page.locator('.bc-mobile-explore[data-scene="'+i+'"]').tap();
+       await visit(i);await page.locator('.bc-explore').tap();
        await page.waitForFunction(n=>document.querySelector('[data-sb-cat="'+(n+1)+'"]').getAttribute('aria-pressed')==='true',i);
      }
      await page.emulateMedia({reducedMotion:'reduce'});
-     await page.waitForFunction(()=>!document.querySelector('.bc-mobile-stack').classList.contains('bc-mobile-cinematic'));
-     assert.equal(await page.locator('.bc-mobile-scene').first().evaluate(el=>getComputedStyle(el).position),'static');
+     await page.locator('.bc-mobile-list').waitFor({state:'visible'});
      assert.equal(await page.locator('.bc-mobile-photo').count(),4);
+     assert.equal(await page.locator('.bc-screen').isVisible(),false);
      await page.locator('[data-sb-cat="0"]').tap();
      await page.locator('#sb-search').fill('Microsoft');
      await page.waitForFunction(()=>document.querySelector('#sb-search').value==='Microsoft');
