@@ -17,6 +17,20 @@ async function main(){
      const page=await ctx.newPage();let reference;
      for(const file of pages){
       await page.goto(base+'/'+file+'?lang='+lang);const home=file==='index.html',menu=page.locator(home?'#rd-menu':'.global-nav-toggle'),panel=page.locator(home?'#rd-links':'.global-nav-panel'),header=page.locator(home?'.rd-header':'.global-header'),links=panel.locator('a:visible');
+      if(file==='store.html'){
+       await page.waitForFunction(()=>document.querySelector('#engineering-index')?.dataset.eiReady==='true'&&document.querySelectorAll('[data-ei-mobile-layer]').length===13);
+       const scenes=await page.evaluate(()=>[...document.querySelectorAll('[data-ei-mobile-layer]')].map(layer=>{const desktop=document.querySelector('[data-ei-layer="'+layer.dataset.eiMobileLayer+'"]'),surface=layer.querySelector('.ei-surface'),ring=layer.querySelector('.ei-ring');return {id:layer.dataset.eiMobileLayer,same:layer.innerHTML===desktop?.innerHTML,opacity:getComputedStyle(layer).opacity,svgOpacity:getComputedStyle(layer.ownerSVGElement).opacity,ring:getComputedStyle(ring).opacity,filter:getComputedStyle(surface).filter,visible:layer.ownerSVGElement.getBoundingClientRect().width>0}}));
+       assert.equal(scenes.length,13);
+       for(const scene of scenes){assert.ok(scene.same,'desktop/mobile SVG mismatch '+scene.id);assert.equal(scene.opacity,'1');assert.equal(scene.svgOpacity,'1');assert.equal(scene.ring,'1');assert.match(scene.filter,/drop-shadow/);assert.ok(scene.visible)}
+       const first=page.locator('[data-ei-mobile-layer="0"]');assert.equal(await first.getAttribute('transform'),'translate(0 0.00)');
+       await page.emulateMedia({reducedMotion:'no-preference'});
+       await first.evaluate(el=>el.ownerSVGElement.scrollIntoView({block:'center',behavior:'instant'}));
+       await page.waitForFunction(()=>{const el=document.querySelector('[data-ei-mobile-layer="0"]');const r=el.ownerSVGElement.getBoundingClientRect();return Math.abs(r.top+r.height/2-innerHeight/2)<20&&Math.abs(Number(el.getAttribute('transform')?.match(/translate\\(0 ([^)]*)\\)/)?.[1]))<5});
+       const initial=await first.getAttribute('transform');await page.evaluate(()=>window.scrollBy(0,100));
+       await page.waitForFunction(previous=>document.querySelector('[data-ei-mobile-layer="0"]').getAttribute('transform')!==previous,initial);
+       await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('[data-ei-mobile-layer="0"]').getAttribute('transform')==='translate(0 0.00)');
+       await page.evaluate(()=>window.scrollTo(0,0));
+      }
       await menu.waitFor({state:'visible'});assert.equal(await panel.isVisible(),false,file);
       const before=await header.evaluate(el=>el.getBoundingClientRect().height);
       await menu.tap();assert.equal(await menu.getAttribute('aria-expanded'),'true');assert.equal(await panel.isVisible(),true);
