@@ -203,7 +203,10 @@ html.ei-autoplay{scroll-behavior:auto!important}
   #engineering-index .ei-layout{display:flex;flex-direction:column;gap:0;align-items:stretch}
   #engineering-index .ei-items{min-width:0;width:100%}
   #engineering-index .ei-stage{display:block;order:-1;position:sticky;top:0;z-index:5;width:100%;padding:8px 0;background:#0a151c;border-bottom:1px solid var(--ei-line)}
-  #engineering-index .ei-stage h3{font-size:clamp(14px,4vw,20px);margin:2px 0}
+  #engineering-index .ei-stage-top>div{flex:1;min-width:0}
+  #engineering-index .ei-stage-label{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #engineering-index .ei-stage h3{font-size:clamp(14px,4vw,20px);line-height:1.15;height:2.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0}
+  #engineering-index .ei-stage .ei-play{flex:none}
   #engineering-index .ei-stage .ei-play{min-height:44px}
   #engineering-index .ei-screen{margin:2px 0}
   #engineering-index .ei-screen svg{height:clamp(120px,24vh,205px);height:clamp(120px,24svh,205px);min-height:0}
