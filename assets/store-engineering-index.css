@@ -167,7 +167,7 @@ main > .store.ei-source-store{display:none!important}
 #engineering-index .ei-actions a{max-width:100%}
 }
 
-/* Mobile interaction: connected inline artwork instead of the desktop sticky camera. */
+/* Mobile controls and accessibility; cinematic stage overrides inline fallback below. */
 #engineering-index .ei-mobile-nav{display:none}
 #engineering-index :is(.ei-hero-art,.ei-stage,.ei-mobile-scene,.ei-mobile-connection,.ei-outcome-art):not(.ei-in-view) .ei-packet{animation-play-state:paused}
 @media(max-width:850px){
@@ -197,7 +197,7 @@ html.ei-autoplay{scroll-behavior:auto!important}
 
 /* Mobile uses the same masked cinematic camera as desktop, above the catalogue. */
 @media(max-width:850px){
-  html:has(#engineering-index){scroll-behavior:auto!important}
+  html:has(#engineering-index),body.ei-connected-outcome{scroll-behavior:auto!important}
   #engineering-index .ei-stage{overflow-anchor:none}
   #engineering-index .ei-screen svg{touch-action:pan-y}
   #engineering-index .ei-layout{display:flex;flex-direction:column;gap:0;align-items:stretch}
@@ -206,7 +206,7 @@ html.ei-autoplay{scroll-behavior:auto!important}
   #engineering-index .ei-stage h3{font-size:clamp(14px,4vw,20px);margin:2px 0}
   #engineering-index .ei-stage .ei-play{min-height:44px}
   #engineering-index .ei-screen{margin:2px 0}
-  #engineering-index .ei-screen svg{height:clamp(105px,29vh,235px);height:clamp(105px,29svh,235px);min-height:0}
+  #engineering-index .ei-screen svg{height:clamp(120px,24vh,205px);height:clamp(120px,24svh,205px);min-height:0}
   #engineering-index .ei-stage .ei-steps,#engineering-index .ei-stage .ei-caption{display:none}
   #engineering-index .ei-stage-foot{justify-content:flex-end}
   #engineering-index .ei-row{min-height:250px;display:flex;align-items:center}
