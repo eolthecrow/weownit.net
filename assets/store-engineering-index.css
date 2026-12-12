@@ -179,9 +179,10 @@ main > .store.ei-source-store{display:none!important}
   #engineering-index .ei-details>summary,#engineering-index .ei-faq summary{min-height:44px}
   #engineering-index .ei-purchase,#engineering-index .ei-action,#engineering-index .offer-card .buy,#engineering-index [data-sample-download]{min-height:44px;align-content:center}
   #engineering-index .ei-title h2,#engineering-index .ei-out-title,#engineering-index .ei-sw-feature h3{min-width:0;overflow-wrap:anywhere}
-  #engineering-index .ei-mobile-scene,#engineering-index .ei-mobile-connection{background:radial-gradient(ellipse at center,#15383c70,transparent 72%)}
-  #engineering-index .ei-mobile-scene svg,#engineering-index .ei-mobile-connection svg{opacity:.72;transition:opacity .25s ease}
-  #engineering-index .active .ei-mobile-scene svg,#engineering-index .active .ei-mobile-connection svg{opacity:1}
+  #engineering-index .ei-mobile-scene,#engineering-index .ei-mobile-connection{background:radial-gradient(ellipse at center,#143238,transparent 72%)}
+  #engineering-index .ei-mobile-scene svg,#engineering-index .ei-mobile-connection svg{opacity:1}
+  #engineering-index .ei-mobile-scene .ei-layer,#engineering-index .ei-mobile-connection .ei-layer{opacity:1}
+  #engineering-index .ei-mobile-scene .ei-ring,#engineering-index .ei-mobile-connection .ei-ring{opacity:1}
   #engineering-index .ei-row{scroll-margin-top:90px}
   #engineering-index .ei-continuation{scroll-margin-top:90px}
   #engineering-index .ei-outcome-row,#engineering-index .offer-card,#engineering-index .ei-sample-slot .product{min-width:0}
