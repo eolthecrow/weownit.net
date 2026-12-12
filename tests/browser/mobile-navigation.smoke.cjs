@@ -27,10 +27,20 @@ async function main(){
        await page.waitForFunction(()=>document.querySelector('[data-ei-layer="0"]').classList.contains('active'));
        assert.equal(await camera.locator('.ei-layer.active .ei-ring').evaluate(el=>getComputedStyle(el).opacity),'1');
        assert.equal(await stage.locator('.ei-screen svg').getAttribute('viewBox'),'0 112 520 296');
+       const desktopContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});await desktopContext.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+       const desktop=await desktopContext.newPage();await desktop.goto(base+'/store.html?lang='+lang);await desktop.waitForFunction(()=>document.querySelector('#engineering-index')?.dataset.eiReady==='true');
+       const artwork=p=>p.locator('.ei-camera [data-ei-layer]').evaluateAll(layers=>layers.map(layer=>({id:layer.dataset.eiLayer,markup:layer.innerHTML})));
+       assert.deepEqual(await artwork(page),await artwork(desktop),profile+' '+lang+' desktop/mobile artwork');
+       await desktopContext.close();
+       console.log('PASS '+profile+' '+lang+' all 13 SVG layers equal desktop');
        for(const id of [3,6,10,1]){
         const before=await camera.getAttribute('transform');
+        const diagnostic=()=>page.evaluate(id=>{const stage=document.querySelector('.ei-stage').getBoundingClientRect(),row=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),camera=document.querySelector('.ei-camera');return {id,y:scrollY,rootScroll:document.scrollingElement.scrollTop,viewport:innerHeight,stage:{top:stage.top,bottom:stage.bottom,height:stage.height},row:{top:row.top,bottom:row.bottom,height:row.height},active:camera.querySelector('.ei-layer.active')?.dataset.eiLayer,transform:camera.getAttribute('transform'),label:document.querySelector('.ei-stage-count').textContent}},id);
+        console.log('BEFORE '+profile+' '+lang+' '+JSON.stringify(await diagnostic()));
         await page.evaluate(id=>{const stage=document.querySelector('.ei-stage'),row=document.querySelector('[data-ei-row="'+id+'"]'),r=row.getBoundingClientRect(),h=stage.getBoundingClientRect().height;window.scrollTo({top:scrollY+r.top+r.height/2-(h+(innerHeight-h)*.5),behavior:'instant'})},id);
-        await page.waitForFunction(({id,before})=>{const camera=document.querySelector('.ei-camera'),layer=camera.querySelector('[data-ei-layer="'+id+'"]'),r=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),stage=document.querySelector('.ei-stage').getBoundingClientRect();return camera.getAttribute('transform')!==before&&layer.classList.contains('active')&&r.bottom>stage.bottom&&r.top<innerHeight},{id,before});
+        try{await page.waitForFunction(({id,before})=>{const camera=document.querySelector('.ei-camera'),layer=camera.querySelector('[data-ei-layer="'+id+'"]'),r=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),stage=document.querySelector('.ei-stage').getBoundingClientRect();return camera.getAttribute('transform')!==before&&layer.classList.contains('active')&&r.bottom>stage.bottom&&r.top<innerHeight},{id,before},{timeout:8000})}
+        catch(error){console.error('SCROLL FAILURE '+profile+' '+lang+' '+JSON.stringify(await diagnostic()));throw error}
+        console.log('AFTER '+profile+' '+lang+' '+JSON.stringify(await diagnostic()));
         assert.equal(await stage.locator('.ei-stage-count').textContent(),String(id+1).padStart(2,'0')+' / 11');
        }
        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
