@@ -197,6 +197,9 @@ html.ei-autoplay{scroll-behavior:auto!important}
 
 /* Mobile uses the same masked cinematic camera as desktop, above the catalogue. */
 @media(max-width:850px){
+  html:has(#engineering-index){scroll-behavior:auto!important}
+  #engineering-index .ei-stage{overflow-anchor:none}
+  #engineering-index .ei-screen svg{touch-action:pan-y}
   #engineering-index .ei-layout{display:flex;flex-direction:column;gap:0;align-items:stretch}
   #engineering-index .ei-items{min-width:0;width:100%}
   #engineering-index .ei-stage{display:block;order:-1;position:sticky;top:0;z-index:5;width:100%;padding:8px 0;background:#0a151c;border-bottom:1px solid var(--ei-line)}
