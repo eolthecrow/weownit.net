@@ -193,7 +193,7 @@ main > .store.ei-source-store{display:none!important}
 @media(prefers-reduced-motion:reduce){#engineering-index .ei-mobile-scene svg,#engineering-index .ei-mobile-connection svg{transition:none!important}}
 
 html.ei-autoplay{scroll-behavior:auto!important}
-@media(max-width:850px){#engineering-index .ei-mobile-play[aria-pressed=true]{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:#10252c;box-shadow:0 3px 20px #0008;min-width:120px}}
+@media(max-width:850px){#engineering-index .ei-mobile-play[aria-pressed=true]{position:fixed;left:16px;bottom:calc(16px + var(--va-dock-height,env(safe-area-inset-bottom,0px)));z-index:90;background:#10252c;box-shadow:0 3px 20px #0008;min-width:120px}}
 
 /* Mobile uses the same masked cinematic camera as desktop, above the catalogue. */
 @media(max-width:850px){
