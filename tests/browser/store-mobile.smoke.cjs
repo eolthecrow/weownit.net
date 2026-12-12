@@ -55,8 +55,8 @@ async function main(){
           await item.locator('summary').tap();
           await index.locator('.ei-mobile-play').tap();
           await page.waitForFunction(()=>document.querySelector('.ei-mobile-play').getAttribute('aria-pressed')==='true');
-          const start=await page.evaluate(()=>scrollY);
-          await page.waitForFunction(y=>scrollY>y+8,start);
+          const start=await page.evaluate(()=>document.body.scrollTop);
+          await page.waitForFunction(y=>document.body.scrollTop>y+8,start);
           // Pause stays reachable after scrolling away from the toolbar.
           assert.equal(await index.locator('.ei-mobile-play').evaluate(el=>getComputedStyle(el).position),'fixed');
           await index.locator('.ei-mobile-play').tap();
