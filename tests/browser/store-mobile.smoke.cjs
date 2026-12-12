@@ -43,6 +43,16 @@ async function main(){
           assert.equal(await index.locator('.ei-mobile-scene svg path[d="M260 0V270"]').count(),22);
           assert.equal(await index.locator('.ei-mobile-connection svg').count(),2);
           assert.ok(await index.locator('.ei-mobile-play').evaluate(el=>el.getBoundingClientRect().height>=44));
+          // With motion enabled, scroll the same container as a real phone and
+          // wait for the cinematic camera to settle on the matching artwork.
+          const camera=index.locator('.ei-camera');
+          for(const id of [3,9,2]){
+            await page.evaluate(id=>{const scroller=document.body,stage=document.querySelector('.ei-stage'),r=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),h=stage.getBoundingClientRect().height;scroller.scrollTop+=r.top+r.height/2-(scroller.getBoundingClientRect().top+h+(scroller.clientHeight-h)*.5)},id);
+            await page.waitForFunction(id=>{const camera=document.querySelector('.ei-camera');return camera.querySelector('[data-ei-layer="'+id+'"]').classList.contains('active')&&camera.getAttribute('transform')==='translate(0 '+(126-id*258).toFixed(2)+')'},id);
+            assert.equal(await camera.locator('.ei-layer.active').getAttribute('data-ei-layer'),String(id));
+          }
+          await page.evaluate(()=>{document.body.scrollTop=0});
+          await page.waitForFunction(()=>document.body.scrollTop<2);
           await index.locator('[data-ei-filter="firewall"]').tap();
           assert.equal(await index.locator('[data-ei-row]:visible').count(),4);
           await index.locator('[data-ei-currency="EUR"]').tap();
