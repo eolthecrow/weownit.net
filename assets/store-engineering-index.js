@@ -88,7 +88,9 @@
     return s;
   }
   function continuationSVG(i){const d=i===17?"M260 0V126":"M260 0V270";return '<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path d="'+d+'" stroke="#457b77" fill="none"/><path class="ei-packet" d="'+d+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+nextArt(i)+'</svg>'}
-  const svg=(drawing)=>'<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path d="M260 0V270" stroke="#457b77" fill="none"/><path class="ei-packet" d="M260 0V270" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+drawing+'</svg>';
+  function sceneLayer(i){return '<g class="ei-surface">'+plinth()+(i<11?objects(i):nextArt(i))+'</g><path class="ei-ring" d="M260 32 464 129 260 226 56 129Z" stroke="#6ce2c7" stroke-dasharray="3 7" fill="none"/><text x="260" y="245" text-anchor="middle">'+stepFor(i)+' / '+esc(sceneFor(i).toUpperCase())+'</text>'}
+  function mobileScene(i){return '<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path d="M260 0V270" stroke="#315c5c" stroke-width="4" fill="none"/><path class="ei-packet" d="M260 0V270" stroke="#6ce2c7" stroke-width="2" fill="none"/><g class="ei-layer active" data-ei-mobile-layer="'+i+'">'+sceneLayer(i)+'</g></svg>'}
+  function mobileCamera(){const anchor=innerHeight*.53;qa("[data-ei-mobile-layer]").forEach(layer=>{const rect=layer.ownerSVGElement.getBoundingClientRect();const offset=reduced.matches||!rect.height?0:Math.max(-8,Math.min(8,(anchor-(rect.top+rect.height/2))*.045));layer.setAttribute("transform","translate(0 "+offset.toFixed(2)+")")})}
   const root=document.createElement("section");root.id="engineering-index";root.className="wrap";
   root.innerHTML='<div class="ei-heading"><div><div class="ei-tag ei-tagline"></div><h1></h1><p class="ei-intro"></p><a class="ei-action ei-explore" href="#engineering-products"></a><a class="ei-action secondary ei-more" href="#exposure-snapshot"></a></div><div class="ei-hero-art"></div></div><div id="engineering-products" class="ei-toolbar"><div class="ei-filters" role="group"></div><div class="ei-currency" role="group"></div></div><div class="ei-mobile-nav"><p class="ei-mobile-active" aria-hidden="true"></p><button type="button" class="ei-mobile-play" aria-pressed="false"></button><a class="ei-mobile-sw" href="#servicewatch-product"></a></div><p class="ei-count" role="status"></p><div class="ei-layout"><div class="ei-items"></div><aside class="ei-stage"><div class="ei-stage-top"><div><div class="ei-tag ei-stage-label"></div><h3></h3></div><button type="button" class="ei-play" aria-pressed="false"></button></div><div class="ei-screen"><svg viewBox="0 0 520 520" aria-hidden="true" focusable="false"><defs><linearGradient id="eiFade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="black"/><stop offset=".13" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="eiMask"><rect width="520" height="520" fill="url(#eiFade)"/></mask></defs><g mask="url(#eiMask)"><g class="ei-camera"></g></g><path d="M16 40V18H38M482 18H504V40M16 480V502H38M482 480V502H504" fill="none" stroke="#48716f"/></svg></div><div class="ei-stage-foot"><div class="ei-steps"></div><span class="ei-tag ei-stage-count"></span></div><p class="ei-caption"></p></aside></div>';
   const q=s=>root.querySelector(s),qa=s=>Array.from(root.querySelectorAll(s));
@@ -114,7 +116,7 @@
   function jump(e){stop();row(e).scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"center"})}
   function world(){
     shown=entries.filter(e=>!row(e).hidden).concat(endings);const end=(shown.length-1)*spacing+335,d="M260 -65 V"+end;
-    q(".ei-camera").innerHTML='<path d="'+d+'" stroke="#315c5c" stroke-width="4" fill="none"/><path class="ei-packet" d="'+d+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+shown.map((e,j)=>'<g transform="translate(0 '+j*spacing+')"><g class="ei-layer" data-ei-layer="'+e.i+'"><g class="ei-surface">'+plinth()+(e.i<11?objects(e.i):nextArt(e.i))+'</g><path class="ei-ring" d="M260 32 464 129 260 226 56 129Z" stroke="#6ce2c7" stroke-dasharray="3 7" fill="none"/><text x="260" y="245" text-anchor="middle">'+stepFor(e.i)+' / '+esc(sceneFor(e.i).toUpperCase())+'</text></g></g>').join("");
+    q(".ei-camera").innerHTML='<path d="'+d+'" stroke="#315c5c" stroke-width="4" fill="none"/><path class="ei-packet" d="'+d+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+shown.map((e,j)=>'<g transform="translate(0 '+j*spacing+')"><g class="ei-layer" data-ei-layer="'+e.i+'">'+sceneLayer(e.i)+'</g></g>').join("");
     q(".ei-steps").innerHTML=shown.map(e=>'<button type="button" data-ei-jump="'+e.i+'" aria-label="'+esc(e.i<11?e.source.querySelector(".product-title").textContent:sceneFor(e.i))+'">'+stepFor(e.i)+'</button>').join("");
     qa("[data-ei-jump]").forEach(b=>b.addEventListener("click",()=>jump([...entries,...endings][+b.dataset.eiJump])));
     focus();if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw();
@@ -122,14 +124,14 @@
   function draw(){frame=0;if(compact.matches){cameraY=targetY;return}cameraY=reduced.matches?targetY:cameraY+(targetY-cameraY)*.18;if(Math.abs(cameraY-targetY)<.12)cameraY=targetY;q(".ei-camera").setAttribute("transform","translate(0 "+cameraY.toFixed(2)+")");if(cameraY!==targetY)frame=requestAnimationFrame(draw)}
   function focus(){if(!shown.length)return;const a=Math.max(230,innerHeight*.53),centers=shown.map(e=>{const r=row(e).getBoundingClientRect();return r.top+r.height/2});let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;const idx=p+frac,active=shown[Math.min(shown.length-1,Math.round(idx))];targetY=126-idx*spacing;const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
     if(lastActive!==active.i){lastActive=active.i;[...entries,...endings].forEach(e=>row(e).classList.toggle("active",e===active));q(".ei-mobile-active").textContent=stepFor(active.i)+" / "+sceneFor(active.i)}
-    if(compact.matches)return;
+    if(compact.matches){mobileCamera();return}
     qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));q(".ei-stage h3").textContent=sceneFor(active.i);q(".ei-stage-count").textContent=active.i<11?pad(active.i)+" / 11":active.i===11?outcomeLang().end:outcomeLang().pilot;if(!frame)frame=requestAnimationFrame(draw)}
   function syncOutcome(){
     const t=outcomeLang(),code=document.documentElement.lang;
     qa("[data-ei-copy]").forEach(el=>el.textContent=t[el.dataset.eiCopy]);
     q('[data-ei-pair="terminal"]').innerHTML=esc(t.from)+"<br><em>"+esc(t.to)+"</em>";
     q('[data-ei-pair="end"]').innerHTML=esc(t.endTitle)+" <em>"+esc(t.endEm)+"</em>";
-    qa("[data-ei-art]").forEach(el=>el.innerHTML=continuationSVG(+el.dataset.eiArt));
+    qa("[data-ei-art]").forEach(el=>{const i=+el.dataset.eiArt;el.innerHTML=i===11||i===12?mobileScene(i):continuationSVG(i)});
     const faq=q(".ei-faq"),old=Array.from(faq.querySelectorAll("details"),x=>x.open);
     faq.replaceChildren(...t.faq.map(([title,body],i)=>{const d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");s.textContent=title;p.textContent=body;d.open=!!old[i];d.append(s,p);return d}));
     q(".ei-discuss").href="contact.html?lang="+encodeURIComponent(code);
@@ -162,7 +164,7 @@
       link.href=p.href;link.textContent=(p.live?j.buy:j.ask)+" ↗";
       link.classList.toggle("ei-contact",!p.live);
       r.querySelector(".ei-price-note").textContent=p.live?j.priceNote:"";
-      if(changed)r.querySelector(".ei-mobile-scene").innerHTML=svg(objects(e.i));
+      if(changed)r.querySelector(".ei-mobile-scene").innerHTML=mobileScene(e.i);
     });
     if(changed){lastActive=-1;q(".ei-mobile-sw").textContent=outcomeLang().explore+" ↓";syncOutcome();world();observeMotion()}
   }
