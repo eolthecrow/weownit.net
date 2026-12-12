@@ -145,39 +145,35 @@
     focus();if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw();
   }
   function draw(){frame=0;cameraY=reduced.matches?targetY:cameraY+(targetY-cameraY)*.18;if(Math.abs(cameraY-targetY)<.12)cameraY=targetY;q(".ei-camera").setAttribute("transform","translate(0 "+cameraY.toFixed(2)+")");if(cameraY!==targetY)frame=requestAnimationFrame(draw)}
-  // Separate mobile controller: a stable viewport anchor selects an actual
-  // visible row. Only the shared SVG camera transform is animated.
-  function mobileIndex(){
+  // One continuous cinematic timeline on both layouts. The mobile anchor
+  // is the readable area below the sticky SVG stage in the actual scroll root.
+  function mobileAnchor(){
     const view=mobileViewport(),stage=q(".ei-stage").getBoundingClientRect();
     const start=stage.top<=view.top+2?Math.min(view.bottom-48,Math.max(view.top,stage.bottom)):view.top;
-    const anchor=start+(view.bottom-start)*.5;
-    let selected=0,best=Infinity;
-    shown.forEach((entry,index)=>{
-      const r=row(entry).getBoundingClientRect();
-      if(r.height<=0)return;
-      const distance=anchor<r.top?r.top-anchor:anchor>r.bottom?anchor-r.bottom:0;
-      if(distance<best){best=distance;selected=index}
-    });
-    return selected;
+    return start+(view.bottom-start)*.5;
+  }
+  function timelineIndex(anchor,centers){
+    if(centers.length<2||anchor<=centers[0])return 0;
+    let p=0;while(p<centers.length-1&&centers[p+1]<anchor)p++;
+    return p+(p<centers.length-1?Math.max(0,Math.min(1,(anchor-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0);
   }
   function focus(){
     if(!shown.length||!root.getClientRects().length)return;
-    let idx;
-    if(compact.matches)idx=mobileIndex();
-    else{
-      const a=Math.max(230,innerHeight*.53),centers=shown.map(e=>{const r=row(e).getBoundingClientRect();return r.top+r.height/2});
-      let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;
-      const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;
-      idx=p+frac;
-    }
+    const rects=shown.map(e=>row(e).getBoundingClientRect());
+    if(!rects.some(r=>r.height>0))return;
+    const centers=rects.map(r=>r.top+r.height/2);
+    let idx=timelineIndex(compact.matches?mobileAnchor():Math.max(230,innerHeight*.53),centers);
+    // Reduced motion removes continuous movement on phones but retains scene identity.
+    if(compact.matches&&reduced.matches)idx=Math.round(idx);
     const active=shown[Math.min(shown.length-1,Math.round(idx))];
     targetY=126-idx*spacing;
-    const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));
-    q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");
-    q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
+    const hp=reduced.matches?0:Math.min(1,Math.max(0,(compact.matches?mobileScroller().scrollTop:scrollY)/600));
+    q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*(compact.matches?8:24)+"px");
+    q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*(compact.matches?.035:.09));
     if(lastActive!==active.i){lastActive=active.i;[...entries,...endings].forEach(e=>row(e).classList.toggle("active",e===active));q(".ei-mobile-active").textContent=stepFor(active.i)+" / "+sceneFor(active.i)}
     qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));
     qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));
+    if(compact.matches){const rail=q(".ei-steps"),step=rail.querySelector('[aria-current="true"]');if(step){const a=rail.getBoundingClientRect(),b=step.getBoundingClientRect();if(b.left<a.left)rail.scrollLeft-=a.left-b.left;else if(b.right>a.right)rail.scrollLeft+=b.right-a.right}}
     const title=sceneFor(active.i),count=active.i<11?pad(active.i)+" / 11":active.i===11?outcomeLang().end:outcomeLang().pilot;
     if(q(".ei-stage h3").textContent!==title)q(".ei-stage h3").textContent=title;
     if(q(".ei-stage-count").textContent!==count)q(".ei-stage-count").textContent=count;
@@ -254,9 +250,9 @@
     playButtons().forEach(b=>{b.textContent=lang().pause+" Ⅱ";b.setAttribute("aria-pressed","true")});playFrame=requestAnimationFrame(play)
   }));
   ["wheel","touchstart","keydown"].forEach(event=>addEventListener(event,ev=>{if(ev.target instanceof Element&&ev.target.closest(".ei-play,.ei-mobile-play"))return;stop()},{passive:true}));
-  reduced.addEventListener("change",()=>{stop();playButtons().forEach(b=>b.disabled=reduced.matches);focus()});
+  reduced.addEventListener("change",()=>{stop();playButtons().forEach(b=>b.disabled=reduced.matches);focus();if(reduced.matches){if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw()}});
   playButtons().forEach(b=>b.disabled=reduced.matches);
-  function stageViewport(){q(".ei-screen svg").setAttribute("viewBox",compact.matches?"0 112 520 296":"0 0 520 520")}
+  function stageViewport(){q(".ei-screen svg").setAttribute("viewBox",compact.matches?"0 64 520 392":"0 0 520 520")}
   compact.addEventListener("change",()=>{stop();lastActive=-1;stageViewport();world();focus()});
   let scrollQueued=false;
   function queueFocus(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}}
