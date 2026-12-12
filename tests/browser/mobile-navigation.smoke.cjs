@@ -26,13 +26,18 @@ async function main(){
        assert.equal(await page.locator('.ei-mobile-scene').first().isVisible(),false);
        await page.waitForFunction(()=>document.querySelector('[data-ei-layer="0"]').classList.contains('active'));
        assert.equal(await camera.locator('.ei-layer.active .ei-ring').evaluate(el=>getComputedStyle(el).opacity),'1');
-       assert.equal(await stage.locator('.ei-screen svg').getAttribute('viewBox'),'0 64 520 392');
+       assert.equal(await stage.locator('.ei-screen svg').getAttribute('viewBox'),'0 0 520 520');
        assert.ok(await stage.locator('.ei-steps').isVisible());
        assert.ok(await stage.locator('.ei-steps button').first().evaluate(el=>el.getBoundingClientRect().width>=44));
        const desktopContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});await desktopContext.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
        const desktop=await desktopContext.newPage();await desktop.goto(base+'/store.html?lang='+lang);await desktop.waitForFunction(()=>document.querySelector('#engineering-index')?.dataset.eiReady==='true');
        const artwork=p=>p.locator('.ei-camera [data-ei-layer]').evaluateAll(layers=>layers.map(layer=>({id:layer.dataset.eiLayer,markup:layer.innerHTML})));
        assert.deepEqual(await artwork(page),await artwork(desktop),profile+' '+lang+' desktop/mobile artwork');
+       const composition=p=>p.locator('.ei-screen svg').evaluate(svg=>({viewBox:svg.getAttribute('viewBox'),aspect:svg.preserveAspectRatio.baseVal.align,scale:svg.preserveAspectRatio.baseVal.meetOrSlice,markup:svg.innerHTML.replace(/class="ei-layer active"/g,'class="ei-layer"').replace(/(<g class="ei-camera") transform="[^"]*"/,'$1')}));
+       assert.deepEqual(await composition(page),await composition(desktop),profile+' '+lang+' full desktop SVG composition, mask, frame and scene proportions');
+       const scale=await stage.locator('.ei-screen svg').evaluate(svg=>{const m=svg.getScreenCTM();return {x:Math.hypot(m.a,m.b),y:Math.hypot(m.c,m.d)}});
+       assert.ok(scale.x>0&&Math.abs(scale.x-scale.y)<.00001,'mobile artwork scales uniformly');
+
        await desktopContext.close();
        console.log('PASS '+profile+' '+lang+' all 13 SVG layers equal desktop');
        const rootMetrics=await page.evaluate(()=>({bodyScroll:getComputedStyle(document.body).overflowY,bodyRange:document.body.scrollHeight-document.body.clientHeight,documentRange:document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight,dock:document.documentElement.classList.contains('va-mobile-dock')}));
