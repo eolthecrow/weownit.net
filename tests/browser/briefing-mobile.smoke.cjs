@@ -26,7 +26,7 @@ async function main(){
      }
      async function visit(i){
        await page.evaluate(n=>{const stage=document.getElementById('bc-journey'),screen=stage.querySelector('.bc-screen'),start=scrollY+stage.getBoundingClientRect().top-parseFloat(getComputedStyle(screen).top);window.scrollTo({top:start+(stage.offsetHeight-screen.offsetHeight)*Math.max(.02,Math.min(.98,n/3)),behavior:'instant'})},i);
-       await verify(i);
+       try{await verify(i)}catch(error){console.error('Scene return diagnostic',i,await page.evaluate(()=>{const s=document.querySelector('#bc-journey'),p=s.querySelector('.bc-screen');return {y:scrollY,top:s.getBoundingClientRect().top,height:s.offsetHeight,screenHeight:p.offsetHeight,active:s.querySelector('[aria-current=step]')?.dataset.scene,photos:[...s.querySelectorAll('.bc-photo')].map(e=>({opacity:getComputedStyle(e).opacity,height:e.getBoundingClientRect().height})),category:document.querySelector('[data-sb-cat][aria-pressed=true]')?.dataset.sbCat,focus:document.activeElement?.id,phone:s.className}}));throw error}
      }
      for(let i=0;i<4;i++)await visit(i);
      for(let i=3;i>=0;i--)await visit(i);

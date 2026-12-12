@@ -102,10 +102,20 @@
   function move(tick){frame=0;if(playing){target=clamp(from+(tick-started)/17000);window.scrollTo({top:top()+span()*target,behavior:'instant'});if(target>=1){stop();goMain(false);}}
     p=motion.matches?target:p+(target-p)*.18;if(Math.abs(target-p)<.001)p=target;paint();if(playing||Math.abs(p-target)>.001)schedule();}
   function schedule(){if(!frame)frame=requestAnimationFrame(move)}
-  function measure(){if(stage.hidden||(compact.matches&&!mobileCinema()))return;if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()}
+  function measure(){if(stage.hidden||(compact.matches&&!mobileCinema()))return;
+    if(mobileCinema()){
+      if(manual||playing)return;
+      // Use the real scroll position on every event. Do not retain desktop
+      // interpolation state when jumping back from a filtered article list.
+      const progress=clamp((scrollY-top())/span());
+      if(progress<.99&&document.activeElement===main)main.blur();
+      p=target=progress;paint();return;
+    }
+    if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()
+  }
   function layout(){stage.style.setProperty('--bc-top',offset()+'px');main.style.scrollMarginTop=(offset()+12)+'px';fitMobile();if(compact.matches&&!mobileCinema()){stop();cancelAnimationFrame(frame);frame=0;return;}measure()}
-  function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;const fraction=mobileCinema()?clamp(target,.02,.98):target;window.scrollTo({top:top()+span()*fraction,behavior:'instant'});manual=false;if(mobileCinema()){p=target=fraction;paint()}schedule()}
-  function goMain(focus=true){stop();main.scrollIntoView({behavior:compact.matches||motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
+  function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;const fraction=mobileCinema()?clamp(target,.02,.98):target;window.scrollTo({top:top()+span()*fraction,behavior:'instant'});manual=false;if(mobileCinema()){p=target=fraction;paint();return}schedule()}
+  function goMain(focus=true){stop();if(compact.matches){cancelAnimationFrame(frame);frame=0;if(focus)main.focus({preventScroll:true});main.scrollIntoView({behavior:'instant',block:'start'});return}main.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
   buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(i)));
   $('.bc-skip').addEventListener('click',event=>{event.preventDefault();goMain()});
   let phoneTappedScene=null;
