@@ -207,8 +207,14 @@ html.ei-autoplay{scroll-behavior:auto!important}
   #engineering-index .ei-stage .ei-play{min-height:44px}
   #engineering-index .ei-screen{margin:2px 0}
   #engineering-index .ei-screen svg{height:clamp(120px,24vh,205px);height:clamp(120px,24svh,205px);min-height:0}
-  #engineering-index .ei-stage .ei-steps,#engineering-index .ei-stage .ei-caption{display:none}
-  #engineering-index .ei-stage-foot{justify-content:flex-end}
+  #engineering-index .ei-stage .ei-caption{display:none}
+  #engineering-index .ei-stage-foot{justify-content:space-between;min-width:0}
+  #engineering-index .ei-stage .ei-steps{display:flex;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:3px;touch-action:pan-x}
+  #engineering-index .ei-stage .ei-steps::-webkit-scrollbar{display:none}
+  #engineering-index .ei-stage .ei-steps button{flex:0 0 44px;min-height:44px;padding:8px 0}
+  #engineering-index .ei-stage-count{flex:none;white-space:nowrap;font-size:10px}
+  #engineering-index .ei-hero-art{overflow:hidden}
+  #engineering-index .ei-row{scroll-margin-top:clamp(160px,42vh,330px)}
   #engineering-index .ei-row{min-height:250px;display:flex;align-items:center}
   #engineering-index .ei-mobile-scene,#engineering-index .ei-mobile-connection{display:none}
   #engineering-index .ei-row,#engineering-index .ei-continuation,#engineering-index .ei-row :is(summary,a){scroll-margin-top:clamp(160px,42vh,330px)}
@@ -217,4 +223,13 @@ html.ei-autoplay{scroll-behavior:auto!important}
   #engineering-index .ei-stage{padding:3px 0}
   #engineering-index .ei-screen svg{height:100px}
   #engineering-index .ei-stage .ei-tag{font-size:9px}
+}
+
+/* Desktop camera composition, reframed to preserve the neighboring scenes on
+   portrait phones. Only the mobile stage and motion are adapted. */
+@media(max-width:850px) and (prefers-reduced-motion:no-preference){
+  #engineering-index .ei-hero-art svg{transform:translateY(var(--ei-hero-y,0px)) scale(var(--ei-hero-scale,1))}
+}
+@media(max-width:850px) and (max-height:450px){
+  #engineering-index .ei-stage .ei-steps button{min-height:36px}
 }
