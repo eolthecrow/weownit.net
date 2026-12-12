@@ -90,7 +90,6 @@
   function continuationSVG(i){const d=i===17?"M260 0V126":"M260 0V270";return '<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path d="'+d+'" stroke="#457b77" fill="none"/><path class="ei-packet" d="'+d+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+nextArt(i)+'</svg>'}
   function sceneLayer(i){return '<g class="ei-surface">'+plinth()+(i<11?objects(i):nextArt(i))+'</g><path class="ei-ring" d="M260 32 464 129 260 226 56 129Z" stroke="#6ce2c7" stroke-dasharray="3 7" fill="none"/><text x="260" y="245" text-anchor="middle">'+stepFor(i)+' / '+esc(sceneFor(i).toUpperCase())+'</text>'}
   function mobileScene(i){return '<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path d="M260 0V270" stroke="#315c5c" stroke-width="4" fill="none"/><path class="ei-packet" d="M260 0V270" stroke="#6ce2c7" stroke-width="2" fill="none"/><g class="ei-layer active" data-ei-mobile-layer="'+i+'">'+sceneLayer(i)+'</g></svg>'}
-  function mobileCamera(){const anchor=innerHeight*.53;qa("[data-ei-mobile-layer]").forEach(layer=>{const rect=layer.ownerSVGElement.getBoundingClientRect();const offset=reduced.matches||!rect.height?0:Math.max(-8,Math.min(8,(anchor-(rect.top+rect.height/2))*.045));layer.setAttribute("transform","translate(0 "+offset.toFixed(2)+")")})}
   const root=document.createElement("section");root.id="engineering-index";root.className="wrap";
   root.innerHTML='<div class="ei-heading"><div><div class="ei-tag ei-tagline"></div><h1></h1><p class="ei-intro"></p><a class="ei-action ei-explore" href="#engineering-products"></a><a class="ei-action secondary ei-more" href="#exposure-snapshot"></a></div><div class="ei-hero-art"></div></div><div id="engineering-products" class="ei-toolbar"><div class="ei-filters" role="group"></div><div class="ei-currency" role="group"></div></div><div class="ei-mobile-nav"><p class="ei-mobile-active" aria-hidden="true"></p><button type="button" class="ei-mobile-play" aria-pressed="false"></button><a class="ei-mobile-sw" href="#servicewatch-product"></a></div><p class="ei-count" role="status"></p><div class="ei-layout"><div class="ei-items"></div><aside class="ei-stage"><div class="ei-stage-top"><div><div class="ei-tag ei-stage-label"></div><h3></h3></div><button type="button" class="ei-play" aria-pressed="false"></button></div><div class="ei-screen"><svg viewBox="0 0 520 520" aria-hidden="true" focusable="false"><defs><linearGradient id="eiFade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="black"/><stop offset=".13" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="eiMask"><rect width="520" height="520" fill="url(#eiFade)"/></mask></defs><g mask="url(#eiMask)"><g class="ei-camera"></g></g><path d="M16 40V18H38M482 18H504V40M16 480V502H38M482 480V502H504" fill="none" stroke="#48716f"/></svg></div><div class="ei-stage-foot"><div class="ei-steps"></div><span class="ei-tag ei-stage-count"></span></div><p class="ei-caption"></p></aside></div>';
   const q=s=>root.querySelector(s),qa=s=>Array.from(root.querySelectorAll(s));
@@ -113,7 +112,31 @@
   let filter="all",shown=[],cameraY=126,targetY=126,frame=0,playFrame=0,running=false,lastTime=0,playPosition=0,previousLanguage="",queued=false;
   const spacing=258, row=e=>q(e.i<11?'[data-ei-row="'+e.i+'"]':'[data-ei-ending="'+e.i+'"]');
   function stop(){running=false;document.documentElement.classList.remove("ei-autoplay");cancelAnimationFrame(playFrame);playButtons().forEach(b=>{b.textContent=lang().play+" ▷";b.setAttribute("aria-pressed","false")})}
-  function jump(e){stop();if(compact.matches){const r=row(e).getBoundingClientRect(),h=q(".ei-stage").getBoundingClientRect().height;mobileScroll((document.scrollingElement||document.documentElement).scrollTop+r.top+r.height/2-(h+(innerHeight-h)*.5))}else row(e).scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"center"})}
+  // The assistant dock deliberately scrolls the body on phones; the document
+  // has zero scroll range there. Resolve the actual scroll root every time.
+  function mobileScroller(){
+    const doc=document.scrollingElement||document.documentElement;
+    for(let el=root.parentElement;el;el=el.parentElement){
+      if(el===doc)break;
+      if(/^(auto|scroll|overlay)$/.test(getComputedStyle(el).overflowY)&&el.scrollHeight>el.clientHeight+1)return el;
+    }
+    return doc;
+  }
+  function mobileViewport(){
+    const scroller=mobileScroller(),doc=document.scrollingElement||document.documentElement,visual=window.visualViewport;
+    const rect=scroller===doc?null:scroller.getBoundingClientRect(),top=Math.max(visual?.offsetTop||0,rect?.top||0);
+    const bottom=Math.max(top+1,Math.min((visual?.offsetTop||0)+(visual?.height||innerHeight),rect?rect.top+scroller.clientHeight:innerHeight));
+    return {scroller,top,bottom,height:bottom-top};
+  }
+  function scrollMobileTo(top){
+    const scroller=mobileScroller(),max=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+    scroller.scrollTop=Math.max(0,Math.min(max,top));queueFocus();
+  }
+  function jump(e){stop();if(compact.matches){
+    const view=mobileViewport(),stage=q(".ei-stage").getBoundingClientRect(),r=row(e).getBoundingClientRect();
+    const available=Math.max(64,view.height-stage.height),anchor=view.top+Math.min(stage.height,view.height-64)+available/2;
+    scrollMobileTo(view.scroller.scrollTop+r.top+Math.min(r.height/2,available/2)-anchor);
+  }else row(e).scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"center"})}
   function world(){
     shown=entries.filter(e=>!row(e).hidden).concat(endings);const end=(shown.length-1)*spacing+335,d="M260 -65 V"+end;
     q(".ei-camera").innerHTML='<path d="'+d+'" stroke="#315c5c" stroke-width="4" fill="none"/><path class="ei-packet" d="'+d+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+shown.map((e,j)=>'<g transform="translate(0 '+j*spacing+')"><g class="ei-layer" data-ei-layer="'+e.i+'">'+sceneLayer(e.i)+'</g></g>').join("");
@@ -122,11 +145,44 @@
     focus();if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw();
   }
   function draw(){frame=0;cameraY=reduced.matches?targetY:cameraY+(targetY-cameraY)*.18;if(Math.abs(cameraY-targetY)<.12)cameraY=targetY;q(".ei-camera").setAttribute("transform","translate(0 "+cameraY.toFixed(2)+")");if(cameraY!==targetY)frame=requestAnimationFrame(draw)}
-  function focusAnchor(){if(!compact.matches)return Math.max(230,innerHeight*.53);const viewport=window.visualViewport,top=viewport?.offsetTop||0,bottom=top+(viewport?.height||innerHeight),stage=q(".ei-stage").getBoundingClientRect();const contentTop=stage.top<=top+2?Math.max(top,Math.min(bottom,stage.bottom)):top;return contentTop+(bottom-contentTop)*.5}
-  function mobileScroll(top){const scroller=document.scrollingElement||document.documentElement;scroller.scrollTop=Math.max(0,Math.min(top,scroller.scrollHeight-scroller.clientHeight));queueFocus()}
-  function focus(){if(!shown.length||!root.getClientRects().length)return;const a=focusAnchor(),rects=shown.map(e=>row(e).getBoundingClientRect()),centers=rects.map(r=>r.top+r.height/2);let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;let idx=p+frac;if(compact.matches){let best=Infinity;rects.forEach((r,j)=>{if(!r.height)return;const distance=a<r.top?r.top-a:a>r.bottom?a-r.bottom:0;if(distance<best){best=distance;idx=j}});if(!Number.isFinite(best))return}const active=shown[Math.min(shown.length-1,Math.round(idx))];targetY=126-idx*spacing;const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
+  // Separate mobile controller: a stable viewport anchor selects an actual
+  // visible row. Only the shared SVG camera transform is animated.
+  function mobileIndex(){
+    const view=mobileViewport(),stage=q(".ei-stage").getBoundingClientRect();
+    const start=stage.top<=view.top+2?Math.min(view.bottom-48,Math.max(view.top,stage.bottom)):view.top;
+    const anchor=start+(view.bottom-start)*.5;
+    let selected=0,best=Infinity;
+    shown.forEach((entry,index)=>{
+      const r=row(entry).getBoundingClientRect();
+      if(r.height<=0)return;
+      const distance=anchor<r.top?r.top-anchor:anchor>r.bottom?anchor-r.bottom:0;
+      if(distance<best){best=distance;selected=index}
+    });
+    return selected;
+  }
+  function focus(){
+    if(!shown.length||!root.getClientRects().length)return;
+    let idx;
+    if(compact.matches)idx=mobileIndex();
+    else{
+      const a=Math.max(230,innerHeight*.53),centers=shown.map(e=>{const r=row(e).getBoundingClientRect();return r.top+r.height/2});
+      let p=0;while(p<centers.length-1&&centers[p+1]<a)p++;
+      const frac=p<centers.length-1?Math.max(0,Math.min(1,(a-centers[p])/Math.max(1,centers[p+1]-centers[p]))):0;
+      idx=p+frac;
+    }
+    const active=shown[Math.min(shown.length-1,Math.round(idx))];
+    targetY=126-idx*spacing;
+    const hp=reduced.matches?0:Math.min(1,Math.max(0,scrollY/600));
+    q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*24+"px");
+    q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*.09);
     if(lastActive!==active.i){lastActive=active.i;[...entries,...endings].forEach(e=>row(e).classList.toggle("active",e===active));q(".ei-mobile-active").textContent=stepFor(active.i)+" / "+sceneFor(active.i)}
-    qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));q(".ei-stage h3").textContent=sceneFor(active.i);q(".ei-stage-count").textContent=active.i<11?pad(active.i)+" / 11":active.i===11?outcomeLang().end:outcomeLang().pilot;if(!frame)frame=requestAnimationFrame(draw)}
+    qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));
+    qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));
+    const title=sceneFor(active.i),count=active.i<11?pad(active.i)+" / 11":active.i===11?outcomeLang().end:outcomeLang().pilot;
+    if(q(".ei-stage h3").textContent!==title)q(".ei-stage h3").textContent=title;
+    if(q(".ei-stage-count").textContent!==count)q(".ei-stage-count").textContent=count;
+    if(!frame&&cameraY!==targetY)frame=requestAnimationFrame(draw);
+  }
   function syncOutcome(){
     const t=outcomeLang(),code=document.documentElement.lang;
     qa("[data-ei-copy]").forEach(el=>el.textContent=t[el.dataset.eiCopy]);
@@ -172,26 +228,48 @@
   function applyFilter(){stop();entries.forEach(e=>row(e).hidden=filter!=="all"&&e.category!==filter);qa("[data-ei-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.eiFilter===filter)));q(".ei-count").textContent=entries.filter(e=>!row(e).hidden).length+" / 11 "+lang().listed;world()}
   qa("[data-ei-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.eiFilter;applyFilter()}));
   qa("[data-ei-currency]").forEach(b=>b.addEventListener("click",()=>{Array.from(archive.querySelectorAll("#store-currency-picker button")).find(x=>x.textContent===b.textContent)?.click();sync()}));
-  function play(t){if(!running)return;const dt=lastTime?Math.min(50,Math.max(1,t-lastTime)):16;lastTime=t;const scroller=document.scrollingElement||document.documentElement;const y=scroller.scrollTop;const end=Math.min(scroller.scrollHeight-scroller.clientHeight,row(shown.at(-1)).getBoundingClientRect().bottom+y-innerHeight*.56);if(y>=end-2){stop();return}playPosition=Math.max(y,playPosition)+dt*.19;const next=Math.min(end,Math.max(y+1,Math.round(playPosition)));if(compact.matches)mobileScroll(next);else scroller.scrollTop=next;playFrame=requestAnimationFrame(play)}
-  playButtons().forEach(button=>button.addEventListener("click",()=>{if(running){stop();return}if(reduced.matches||!shown.length)return;const end=row(shown.at(-1)).getBoundingClientRect().bottom+scrollY-innerHeight*.56;if(scrollY>=end-3){const top=row(shown[0]).getBoundingClientRect().top+scrollY-160;if(compact.matches)mobileScroll(top);else window.scrollTo({top,behavior:"auto"})};running=true;document.documentElement.classList.add("ei-autoplay");lastTime=0;playPosition=(document.scrollingElement||document.documentElement).scrollTop;playButtons().forEach(b=>{b.textContent=lang().pause+" Ⅱ";b.setAttribute("aria-pressed","true")});playFrame=requestAnimationFrame(play)}));
+  function playbackBounds(){
+    if(compact.matches){const view=mobileViewport();return {scroller:view.scroller,bottom:view.bottom,top:view.top,height:view.height}}
+    const scroller=document.scrollingElement||document.documentElement;
+    return {scroller,bottom:innerHeight,top:0,height:innerHeight};
+  }
+  function play(t){
+    if(!running)return;
+    const dt=lastTime?Math.min(50,Math.max(1,t-lastTime)):16;lastTime=t;
+    const view=playbackBounds(),scroller=view.scroller,y=scroller.scrollTop;
+    const end=Math.min(scroller.scrollHeight-scroller.clientHeight,row(shown.at(-1)).getBoundingClientRect().bottom+y-(view.top+view.height*.56));
+    if(y>=end-2){stop();return}
+    playPosition=Math.max(y,playPosition)+dt*.19;
+    const next=Math.min(end,Math.max(y+1,Math.round(playPosition)));
+    scroller.scrollTop=next;if(compact.matches)queueFocus();
+    playFrame=requestAnimationFrame(play);
+  }
+  playButtons().forEach(button=>button.addEventListener("click",()=>{
+    if(running){stop();return}
+    if(reduced.matches||!shown.length)return;
+    const view=playbackBounds(),scroller=view.scroller,y=scroller.scrollTop;
+    const end=row(shown.at(-1)).getBoundingClientRect().bottom+y-(view.top+view.height*.56);
+    if(y>=end-3){const top=row(shown[0]).getBoundingClientRect().top+y-160;if(compact.matches)scrollMobileTo(top);else window.scrollTo({top,behavior:"auto"})}
+    running=true;document.documentElement.classList.add("ei-autoplay");lastTime=0;playPosition=scroller.scrollTop;
+    playButtons().forEach(b=>{b.textContent=lang().pause+" Ⅱ";b.setAttribute("aria-pressed","true")});playFrame=requestAnimationFrame(play)
+  }));
   ["wheel","touchstart","keydown"].forEach(event=>addEventListener(event,ev=>{if(ev.target instanceof Element&&ev.target.closest(".ei-play,.ei-mobile-play"))return;stop()},{passive:true}));
   reduced.addEventListener("change",()=>{stop();playButtons().forEach(b=>b.disabled=reduced.matches);focus()});
   playButtons().forEach(b=>b.disabled=reduced.matches);
   function stageViewport(){q(".ei-screen svg").setAttribute("viewBox",compact.matches?"0 112 520 296":"0 0 520 520")}
   compact.addEventListener("change",()=>{stop();lastActive=-1;stageViewport();world();focus()});
-  let scrollQueued=false;function queueFocus(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}}
-  addEventListener("scroll",queueFocus,{passive:true});document.addEventListener("scroll",queueFocus,{passive:true,capture:true});addEventListener("resize",queueFocus);
-  addEventListener("pageshow",queueFocus);document.addEventListener("visibilitychange",queueFocus);
-  document.addEventListener("touchmove",queueFocus,{passive:true});document.addEventListener("touchend",queueFocus,{passive:true});
-  if(typeof IntersectionObserver==="function"){const productObserver=new IntersectionObserver(()=>{if(compact.matches)queueFocus()},{threshold:[0,.15,.4,.6,.85,1]});[...entries,...endings].forEach(e=>productObserver.observe(row(e)))}
-  // A low-frequency viewport check while the mobile stage is on screen also
-  // covers browser address-bar changes and missed scroll events during momentum.
-  let mobileSample=0,mobileSampleAt=0,mobileGeometry="";
-  function sampleMobile(t){mobileSample=0;if(!compact.matches||document.hidden||!root.getClientRects().length)return;const stage=q(".ei-stage").getBoundingClientRect();if(t-mobileSampleAt>=100){mobileSampleAt=t;const first=shown.length?row(shown[0]).getBoundingClientRect():null;const key=[stage.top,stage.bottom,first?.top,window.visualViewport?.height,innerHeight].join("|");if(key!==mobileGeometry){mobileGeometry=key;queueFocus()}}if(stage.bottom>0&&stage.top<innerHeight)mobileSample=requestAnimationFrame(sampleMobile)}
-  function ensureMobileSample(){if(compact.matches&&!mobileSample&&!document.hidden)mobileSample=requestAnimationFrame(sampleMobile)}
-  addEventListener("scroll",ensureMobileSample,{passive:true});document.addEventListener("scroll",ensureMobileSample,{passive:true,capture:true});addEventListener("resize",ensureMobileSample);addEventListener("pageshow",ensureMobileSample);document.addEventListener("visibilitychange",ensureMobileSample);document.addEventListener("touchmove",ensureMobileSample,{passive:true});
+  let scrollQueued=false;
+  function queueFocus(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;focus()})}}
+  // Capturing element scroll events handles the body dock, document and
+  // orientation-dependent scroll roots without polling or scroll hijacking.
+  window.addEventListener("scroll",queueFocus,{passive:true});
+  document.addEventListener("scroll",queueFocus,{passive:true,capture:true});
+  document.body.addEventListener("scroll",queueFocus,{passive:true});
+  window.addEventListener("resize",queueFocus);
+  window.addEventListener("pageshow",queueFocus);
   if(window.visualViewport){visualViewport.addEventListener("scroll",queueFocus,{passive:true});visualViewport.addEventListener("resize",queueFocus,{passive:true})}
-  if(typeof ResizeObserver==="function"){const layoutObserver=new ResizeObserver(queueFocus);layoutObserver.observe(q(".ei-items"));layoutObserver.observe(q(".ei-stage"))}
+  if(typeof ResizeObserver==="function"){const observer=new ResizeObserver(queueFocus);[document.body,q(".ei-items"),q(".ei-stage")].forEach(el=>observer.observe(el))}
+  if(typeof IntersectionObserver==="function"){const observer=new IntersectionObserver(()=>{if(compact.matches)queueFocus()},{threshold:[0,.25,.5,.75,1]});[...entries,...endings].forEach(e=>observer.observe(row(e)))}
   const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;const old=previousLanguage;sync();if(old!==previousLanguage)applyFilter()})}};
   const observer=new MutationObserver(schedule);observer.observe(archive,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["hidden","href","aria-pressed"]});observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   // Preserve old deep links without requiring a second visible catalogue.
@@ -232,7 +310,7 @@
   hero.classList.add("ei-replaced");
   root.dataset.eiReady="true";
   document.documentElement.classList.remove("ei-loading");
-  stageViewport();lastActive=-1;focus();queueFocus();ensureMobileSample();
+  stageViewport();lastActive=-1;focus();if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw();queueFocus();
   addEventListener("hashchange",openLegacyProduct);
   openLegacyProduct();
 })();
