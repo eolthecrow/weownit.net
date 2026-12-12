@@ -19,17 +19,17 @@ async function main(){
       await page.goto(base+'/'+file+'?lang='+lang);const home=file==='index.html',menu=page.locator(home?'#rd-menu':'.global-nav-toggle'),panel=page.locator(home?'#rd-links':'.global-nav-panel'),header=page.locator(home?'.rd-header':'.global-header'),links=panel.locator('a:visible');
       if(file==='store.html'){
        await page.waitForFunction(()=>document.querySelector('#engineering-index')?.dataset.eiReady==='true'&&document.querySelectorAll('[data-ei-mobile-layer]').length===13);
-       const scenes=await page.evaluate(()=>[...document.querySelectorAll('[data-ei-mobile-layer]')].map(layer=>{const desktop=document.querySelector('[data-ei-layer="'+layer.dataset.eiMobileLayer+'"]'),surface=layer.querySelector('.ei-surface'),ring=layer.querySelector('.ei-ring');return {id:layer.dataset.eiMobileLayer,same:layer.innerHTML===desktop?.innerHTML,opacity:getComputedStyle(layer).opacity,svgOpacity:getComputedStyle(layer.ownerSVGElement).opacity,ring:getComputedStyle(ring).opacity,filter:getComputedStyle(surface).filter,visible:layer.ownerSVGElement.getBoundingClientRect().width>0}}));
-       assert.equal(scenes.length,13);
-       for(const scene of scenes){assert.ok(scene.same,'desktop/mobile SVG mismatch '+scene.id);assert.equal(scene.opacity,'1');assert.equal(scene.svgOpacity,'1');assert.equal(scene.ring,'1');assert.match(scene.filter,/drop-shadow/);assert.ok(scene.visible)}
-       const first=page.locator('[data-ei-mobile-layer="0"]');assert.equal(await first.getAttribute('transform'),'translate(0 0.00)');
-       await page.emulateMedia({reducedMotion:'no-preference'});
-       await first.evaluate(el=>el.ownerSVGElement.scrollIntoView({block:'center',behavior:'instant'}));
-       await page.waitForFunction(()=>{const el=document.querySelector('[data-ei-mobile-layer="0"]');const r=el.ownerSVGElement.getBoundingClientRect();return Math.abs(r.top+r.height/2-innerHeight/2)<20&&Math.abs(Number(el.getAttribute('transform')?.match(/translate\\(0 ([^)]*)\\)/)?.[1]))<5});
-       const initial=await first.getAttribute('transform');await page.evaluate(()=>window.scrollBy(0,100));
-       await page.waitForFunction(previous=>document.querySelector('[data-ei-mobile-layer="0"]').getAttribute('transform')!==previous,initial);
-       await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('[data-ei-mobile-layer="0"]').getAttribute('transform')==='translate(0 0.00)');
-       await page.evaluate(()=>window.scrollTo(0,0));
+       const stage=page.locator('.ei-stage'),camera=page.locator('.ei-camera');
+       assert.ok(await stage.isVisible());
+       assert.equal(await stage.evaluate(el=>getComputedStyle(el).position),'sticky');
+       assert.equal(await camera.locator('[data-ei-layer]').count(),13);
+       assert.equal(await page.locator('.ei-mobile-scene').first().isVisible(),false);
+       assert.ok(await camera.locator('.ei-layer.active .ei-ring').evaluate(el=>getComputedStyle(el).opacity==='1'));
+       const first=await camera.getAttribute('transform');
+       await page.evaluate(()=>{const stage=document.querySelector('.ei-stage'),row=document.querySelector('[data-ei-row="2"]'),r=row.getBoundingClientRect(),h=stage.getBoundingClientRect().height;window.scrollTo({top:scrollY+r.top+r.height/2-(h+(innerHeight-h)*.5),behavior:'instant'})});
+       await page.waitForFunction(previous=>document.querySelector('.ei-camera').getAttribute('transform')!==previous&&Math.abs(document.querySelector('.ei-stage').getBoundingClientRect().top)<3&&document.querySelector('[data-ei-layer="2"]').classList.contains('active'),first);
+       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+       await page.waitForFunction(()=>scrollY<2);
       }
       await menu.waitFor({state:'visible'});assert.equal(await panel.isVisible(),false,file);
       const before=await header.evaluate(el=>el.getBoundingClientRect().height);
