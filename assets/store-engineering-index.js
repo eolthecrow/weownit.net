@@ -169,11 +169,12 @@
     targetY=126-idx*spacing;
     const hp=reduced.matches?0:Math.min(1,Math.max(0,(compact.matches?mobileScroller().scrollTop:scrollY)/600));
     q(".ei-hero-art").style.setProperty("--ei-hero-y",hp*(compact.matches?8:24)+"px");
-    q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*(compact.matches?.035:.09));
-    if(lastActive!==active.i){lastActive=active.i;[...entries,...endings].forEach(e=>row(e).classList.toggle("active",e===active));q(".ei-mobile-active").textContent=stepFor(active.i)+" / "+sceneFor(active.i)}
+    q(".ei-hero-art").style.setProperty("--ei-hero-scale",1+hp*(compact.matches ? .035 : .09));
+    const sceneChanged=lastActive!==active.i;
+    if(sceneChanged){lastActive=active.i;[...entries,...endings].forEach(e=>row(e).classList.toggle("active",e===active));q(".ei-mobile-active").textContent=stepFor(active.i)+" / "+sceneFor(active.i)}
     qa("[data-ei-layer]").forEach(e=>e.classList.toggle("active",+e.dataset.eiLayer===active.i));
     qa("[data-ei-jump]").forEach(b=>b.setAttribute("aria-current",String(+b.dataset.eiJump===active.i)));
-    if(compact.matches){const rail=q(".ei-steps"),step=rail.querySelector('[aria-current="true"]');if(step){const a=rail.getBoundingClientRect(),b=step.getBoundingClientRect();if(b.left<a.left)rail.scrollLeft-=a.left-b.left;else if(b.right>a.right)rail.scrollLeft+=b.right-a.right}}
+    if(compact.matches&&sceneChanged){const rail=q(".ei-steps"),step=rail.querySelector('[aria-current="true"]');if(step){const a=rail.getBoundingClientRect(),b=step.getBoundingClientRect();if(b.left<a.left)rail.scrollLeft-=a.left-b.left;else if(b.right>a.right)rail.scrollLeft+=b.right-a.right}}
     const title=sceneFor(active.i),count=active.i<11?pad(active.i)+" / 11":active.i===11?outcomeLang().end:outcomeLang().pilot;
     if(q(".ei-stage h3").textContent!==title)q(".ei-stage h3").textContent=title;
     if(q(".ei-stage-count").textContent!==count)q(".ei-stage-count").textContent=count;
