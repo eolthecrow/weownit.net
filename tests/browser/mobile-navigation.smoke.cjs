@@ -26,7 +26,9 @@ async function main(){
        assert.equal(await page.locator('.ei-mobile-scene').first().isVisible(),false);
        await page.waitForFunction(()=>document.querySelector('[data-ei-layer="0"]').classList.contains('active'));
        assert.equal(await camera.locator('.ei-layer.active .ei-ring').evaluate(el=>getComputedStyle(el).opacity),'1');
-       assert.equal(await stage.locator('.ei-screen svg').getAttribute('viewBox'),'0 112 520 296');
+       assert.equal(await stage.locator('.ei-screen svg').getAttribute('viewBox'),'0 64 520 392');
+       assert.ok(await stage.locator('.ei-steps').isVisible());
+       assert.ok(await stage.locator('.ei-steps button').first().evaluate(el=>el.getBoundingClientRect().width>=44));
        const desktopContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});await desktopContext.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
        const desktop=await desktopContext.newPage();await desktop.goto(base+'/store.html?lang='+lang);await desktop.waitForFunction(()=>document.querySelector('#engineering-index')?.dataset.eiReady==='true');
        const artwork=p=>p.locator('.ei-camera [data-ei-layer]').evaluateAll(layers=>layers.map(layer=>({id:layer.dataset.eiLayer,markup:layer.innerHTML})));
