@@ -33,20 +33,20 @@ async function main(){
        assert.deepEqual(await artwork(page),await artwork(desktop),profile+' '+lang+' desktop/mobile artwork');
        await desktopContext.close();
        console.log('PASS '+profile+' '+lang+' all 13 SVG layers equal desktop');
+       const rootMetrics=await page.evaluate(()=>({bodyScroll:getComputedStyle(document.body).overflowY,bodyRange:document.body.scrollHeight-document.body.clientHeight,documentRange:document.scrollingElement.scrollHeight-document.scrollingElement.clientHeight,dock:document.documentElement.classList.contains('va-mobile-dock')}));
+       console.log('SCROLL ROOT '+profile+' '+lang+' '+JSON.stringify(rootMetrics));
+       assert.ok(rootMetrics.bodyRange>1000&&rootMetrics.dock,'mobile assistant dock must use scrollable body');
        for(const id of [3,6,10,1]){
         const before=await camera.getAttribute('transform');
-        const diagnostic=()=>page.evaluate(id=>{const stage=document.querySelector('.ei-stage').getBoundingClientRect(),row=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),camera=document.querySelector('.ei-camera'),scroller=document.scrollingElement;return {id,y:scrollY,rootScroll:scroller.scrollTop,scrollHeight:scroller.scrollHeight,clientHeight:scroller.clientHeight,scrollBehavior:getComputedStyle(scroller).scrollBehavior,viewport:innerHeight,visualViewport:window.visualViewport?.height,stage:{top:stage.top,bottom:stage.bottom,height:stage.height},row:{top:row.top,bottom:row.bottom,height:row.height},active:camera.querySelector('.ei-layer.active')?.dataset.eiLayer,transform:camera.getAttribute('transform'),label:document.querySelector('.ei-stage-count').textContent}},id);
-        console.log('BEFORE '+profile+' '+lang+' '+JSON.stringify(await diagnostic()));
-        await page.locator('[data-ei-row="'+id+'"]').scrollIntoViewIfNeeded();
-        const moved=await page.evaluate(id=>{const stage=document.querySelector('.ei-stage'),row=document.querySelector('[data-ei-row="'+id+'"]'),r=row.getBoundingClientRect(),h=stage.getBoundingClientRect().height,scroller=document.scrollingElement,old=scroller.scrollTop;const target=Math.max(0,Math.min(scroller.scrollHeight-scroller.clientHeight,old+r.top+r.height/2-(h+(innerHeight-h)*.5)));scroller.scrollTop=target;return {old,target,actual:scroller.scrollTop}},id);
-        console.log('NATIVE SCROLL '+JSON.stringify(moved));
-        try{await page.waitForFunction(({id,before})=>{const camera=document.querySelector('.ei-camera'),layer=camera.querySelector('[data-ei-layer="'+id+'"]'),r=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),stage=document.querySelector('.ei-stage').getBoundingClientRect();return camera.getAttribute('transform')!==before&&layer.classList.contains('active')&&r.bottom>stage.bottom&&r.top<innerHeight},{id,before},{timeout:8000})}
-        catch(error){console.error('SCROLL FAILURE '+profile+' '+lang+' '+JSON.stringify(await diagnostic()));throw error}
-        console.log('AFTER '+profile+' '+lang+' '+JSON.stringify(await diagnostic()));
+        const moved=await page.evaluate(id=>{const scroller=document.body,stage=document.querySelector('.ei-stage'),r=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),top=scroller.getBoundingClientRect().top,h=stage.getBoundingClientRect().height,old=scroller.scrollTop,anchor=top+h+(scroller.clientHeight-h)*.5;scroller.scrollTop=old+r.top+r.height/2-anchor;return {old,actual:scroller.scrollTop}},id);
+        assert.ok(Math.abs(moved.actual-moved.old)>8,'native body scroll must move');
+        await page.waitForFunction(({id,before})=>{const camera=document.querySelector('.ei-camera'),layer=camera.querySelector('[data-ei-layer="'+id+'"]'),r=document.querySelector('[data-ei-row="'+id+'"]').getBoundingClientRect(),stage=document.querySelector('.ei-stage').getBoundingClientRect();return camera.getAttribute('transform')!==before&&layer.classList.contains('active')&&r.bottom>stage.bottom&&r.top<document.body.getBoundingClientRect().bottom},{id,before},{timeout:8000});
+        assert.equal(await camera.getAttribute('transform'),'translate(0 '+(126-id*258).toFixed(2)+')');
         assert.equal(await stage.locator('.ei-stage-count').textContent(),String(id+1).padStart(2,'0')+' / 11');
+        console.log('PASS '+profile+' '+lang+' native body scroll scene '+id);
        }
-       await page.evaluate(()=>{document.scrollingElement.scrollTop=0});
-       await page.waitForFunction(()=>scrollY<2&&document.querySelector('[data-ei-layer="0"]').classList.contains('active'));
+       await page.evaluate(()=>{document.body.scrollTop=0;document.scrollingElement.scrollTop=0});
+       await page.waitForFunction(()=>document.body.scrollTop<2&&document.querySelector('[data-ei-layer="0"]').classList.contains('active'));
       }
       await menu.waitFor({state:'visible'});assert.equal(await panel.isVisible(),false,file);
       const before=await header.evaluate(el=>el.getBoundingClientRect().height);
