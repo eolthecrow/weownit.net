@@ -75,24 +75,24 @@ async function main(){
    await page.route(/briefing-cinematic\.[a-f0-9]+\.js$/,async r=>{await gate;await r.continue()});
    try{
     await page.goto(base+'/briefing.html?lang=en',{waitUntil:'commit'});
-    await page.locator('.bc-boot').waitFor({state:'visible'});
-    assert.ok(await page.locator('#main').evaluate(el=>el.getBoundingClientRect().top>=innerHeight),'old listing must remain below the initial viewport');
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').content!=='none'&&getComputedStyle(document.querySelector('#main'),'::before').visibility==='visible');
+    assert.ok(await page.locator('.sb-heading').evaluate(el=>el.getBoundingClientRect().top>=innerHeight-1),'old listing must remain below the initial viewport');
    }finally{release()}
    await page.locator('#bc-journey').waitFor({state:'visible'});
-   await page.locator('.bc-boot').waitFor({state:'hidden'});
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').content==='none');
    await ctx.close();
    const failed=await firstPaintBrowser.newContext({viewport:{width:1440,height:900}});
    await failed.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
    await failed.route(/briefing-cinematic\.[a-f0-9]+\.js$/,r=>r.abort());
    const fallback=await failed.newPage();await fallback.goto(base+'/briefing.html?lang=en');
-   await fallback.locator('.bc-boot').waitFor({state:'hidden',timeout:7000});
+   await fallback.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').visibility==='hidden',{},{timeout:7000});
    assert.ok(await fallback.locator('#main').isVisible());
    await fallback.goto(base+'/briefing.html?lang=en#main');
-   assert.equal(await fallback.locator('.bc-boot').isVisible(),false);
+   assert.equal(await fallback.locator('#main').evaluate(el=>getComputedStyle(el,'::before').content),'none');
    await failed.close();
    const noJS=await firstPaintBrowser.newContext({javaScriptEnabled:false});
    const staticPage=await noJS.newPage();await staticPage.goto(base+'/briefing.html?lang=en');
-   assert.equal(await staticPage.locator('.bc-boot').isVisible(),false);
+   assert.equal(await staticPage.locator('#main').evaluate(el=>getComputedStyle(el,'::before').content),'none');
    assert.ok(await staticPage.locator('#main').isVisible());
    await noJS.close();
    console.log('PASS briefing initial render and fallback invariants');
