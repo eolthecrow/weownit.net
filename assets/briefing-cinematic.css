@@ -116,3 +116,24 @@
 @media(max-width:640px){
   html.va-mobile-dock .briefing-page .bc-phone-cinema{--bc-screen:calc(100vh - var(--va-dock-height) - var(--bc-top));--bc-screen:calc(100dvh - var(--va-dock-height) - var(--bc-top))}
 }
+
+/* First-paint guard: the static listing must not flash above the cinematic
+   journey while deferred scripts or the lead image are loading. No-JS,
+   deep links and keyboard navigation keep the normal article experience. */
+@supports selector(body:has(*)){
+  @media (scripting:enabled){
+    body[data-sb-view="listing"]:not(:has(#bc-journey:not([hidden]))):not(:has(:target)):not(:has(#main:focus-within)) #main::before{
+      content:"";display:block;width:100%;height:100vh;height:100svh;
+      background:linear-gradient(90deg,#0a151c 0%,#0a151ce0 26%,#0a151c38 70%),url("briefing-cinematic/ngfw.webp") center/cover no-repeat #0a151c;
+      animation:bc-first-paint-expire 4s step-end forwards;
+    }
+    /* The shared desktop stylesheet uses body zoom .9. */
+    @media(min-width:1024px){
+      body[data-sb-view="listing"]:not(:has(#bc-journey:not([hidden]))):not(:has(:target)):not(:has(#main:focus-within)) #main::before{height:112vh;height:112svh}
+    }
+    @media(max-width:780px){
+      body[data-sb-view="listing"]:not(:has(#bc-journey:not([hidden]))):not(:has(:target)):not(:has(#main:focus-within)) #main::before{background-image:linear-gradient(180deg,#0a151cfa 0%,#0a151ce0 28%,#0a151c38 55%,#0a151cf5 92%),url("briefing-cinematic/ngfw.webp")}
+    }
+    @keyframes bc-first-paint-expire{to{height:0;visibility:hidden}}
+  }
+}
