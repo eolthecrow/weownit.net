@@ -3,26 +3,53 @@
 'use strict';
 const root = document.getElementById('rd-root');
 if (!root) return;
-var txt={
-en:{"rd-service0strong": "Incident Response", "rd-service0small": "Contain, investigate and recover.", "rd-service1strong": "Network Security Assessment", "rd-service1small": "Assess and prioritize risks.", "rd-service2strong": "Firewall Security & Hardening", "rd-service2small": "Review and validate controls.", "rd-service3strong": "Network Architecture & Segmentation", "rd-service3small": "Design and segment for security.", "rd-mini0strong": "Firewall Security & Hardening Toolkit", "rd-mini0small": "Assessment and hardening guidance.", "rd-mini1strong": "Network Architecture & Segmentation Toolkit", "rd-mini1small": "Design and segmentation templates.", "rd-mini2strong": "Incident Response Toolkit", "rd-mini2small": "Runbooks and evidence worksheets.", "rd-mini3strong": "Network Security Assessment Toolkit", "rd-mini3small": "Assessment controls and reporting.",overview:'Overview',monitorLabel:'Monitoring',home:'Home',tools:'Tools',products:'Products',services:'Services',briefing:'Briefing',about:'About',contact:'Contact',meeting:'Schedule a meeting',eyebrow:'NETWORK & SECURITY CONSULTING / DIGITAL PRODUCTS / PRACTICAL TOOLS',headline:'Network expertise.',headlineAccent:'Security insights.',headlineThird:'Practical tools.',lead:'Expert consulting, digital toolkits and security tools to assess, harden and monitor your network, infrastructure and external exposure.',assessment:'Book a 30-minute assessment call',sampleAssessment:'View a sample assessment report',explore:'Explore Products',assess:'Assess',harden:'Harden',monitor:'Monitor',respond:'Respond',reduce:'Reduce Risk',toolkits:'Digital Toolkits',toolkitsCount:'toolkits',toolkitsIntro:'Practical digital resources for network and security teams.',allProducts:'View all products',pilot:'Controlled pilot',swIntro:'External exposure review and validation for your public assets.',essential:'Essential Exposure Review',essentialDesc:'Initial view of external exposure.',monitoring:'Continuous Monitoring',monitoringDesc:'Proposed recurring monitoring.',advanced:'Advanced Validation',advancedDesc:'Scoped engineer-led validation.',findings:'Findings',assets:'Assets',risk:'Risk',medium:'Medium',demo:'Illustrative figures — not live monitoring data',askPilot:'Ask about the pilot',howWorks:'Watch the demo',consultingTitle:'Consulting Services',consultingIntro:'Hands-on cybersecurity expertise, from assessment to design and implementation.',discussion:'Request a discussion',securityBriefing:'Security Briefing',briefingIntro:'Selected cybersecurity news, advisories and practical insights.',latest:'Latest edition',briefingFocus:'Cybersecurity updates with actionable guidance',briefingDesc:'Current articles and source dates are available in the live archive.',readBriefing:'Read the Briefing'},
-ro:{"rd-service0strong": "Răspuns la incidente", "rd-service0small": "Limitare, investigare și recuperare.", "rd-service1strong": "Evaluarea securității rețelei", "rd-service1small": "Identificarea și prioritizarea riscurilor.", "rd-service2strong": "Securizarea firewallurilor", "rd-service2small": "Verificarea și întărirea controalelor.", "rd-service3strong": "Arhitectură și segmentare", "rd-service3small": "Proiectarea și izolarea zonelor de rețea.", "rd-mini0strong": "Kit pentru securizarea firewallurilor", "rd-mini0small": "Evaluare și configurare sigură.", "rd-mini1strong": "Kit de arhitectură și segmentare", "rd-mini1small": "Modele de proiectare și segmentare.", "rd-mini2strong": "Kit de răspuns la incidente", "rd-mini2small": "Proceduri și fișe pentru dovezi.", "rd-mini3strong": "Kit de evaluare a securității rețelei", "rd-mini3small": "Controale și modele de raport.",overview:'Sumar',monitorLabel:'Monitorizare',home:'Acasă',tools:'Instrumente',products:'Produse',services:'Servicii',briefing:'Briefing',about:'Despre',contact:'Contact',meeting:'Programează o discuție',eyebrow:'CONSULTANȚĂ REȚELE ȘI SECURITATE / PRODUSE DIGITALE / INSTRUMENTE',headline:'Expertiză în rețele.',headlineAccent:'Perspective de securitate.',headlineThird:'Instrumente practice.',lead:'Consultanță, kituri digitale și instrumente pentru evaluarea, securizarea și monitorizarea rețelei, infrastructurii și expunerii externe.',assessment:'Programează o discuție de 30 de minute',sampleAssessment:'Vezi un exemplu de raport de evaluare',explore:'Explorează produsele',assess:'Evaluează',harden:'Securizează',monitor:'Monitorizează',respond:'Răspunde',reduce:'Reduce riscul',toolkits:'Kituri digitale',toolkitsCount:'kituri',toolkitsIntro:'Resurse digitale pentru echipe de rețea și securitate.',allProducts:'Vezi toate produsele',pilot:'Pilot controlat',swIntro:'Evaluarea expunerii externe și validarea activelor publice.',essential:'Evaluare expunere',essentialDesc:'Imagine inițială a expunerii.',monitoring:'Monitorizare continuă',monitoringDesc:'Monitorizare periodică propusă.',advanced:'Validare avansată',advancedDesc:'Validare cu scop agreat.',findings:'Constatări',assets:'Active',risk:'Risc',medium:'Mediu',demo:'Date ilustrative — nu sunt rezultate live',askPilot:'Întreabă despre pilot',howWorks:'Vezi demonstrația',consultingTitle:'Servicii de consultanță',consultingIntro:'Expertiză practică, de la evaluare până la proiectare și implementare.',discussion:'Solicită o discuție',securityBriefing:'Security Briefing',briefingIntro:'Știri selectate și recomandări practice.',latest:'Ultima ediție',briefingFocus:'Noutăți cybersecurity cu recomandări aplicabile',briefingDesc:'Articolele și datele surselor sunt disponibile în arhivă.',readBriefing:'Citește briefingul'},
-fr:{"rd-service0strong": "Réponse aux incidents", "rd-service0small": "Contenir, analyser et rétablir.", "rd-service1strong": "Évaluation de la sécurité réseau", "rd-service1small": "Identifier et prioriser les risques.", "rd-service2strong": "Durcissement des pare-feu", "rd-service2small": "Vérifier et renforcer les contrôles.", "rd-service3strong": "Architecture et segmentation", "rd-service3small": "Concevoir et isoler les zones réseau.", "rd-mini0strong": "Kit de durcissement des pare-feu", "rd-mini0small": "Évaluation et configuration sécurisée.", "rd-mini1strong": "Kit architecture et segmentation", "rd-mini1small": "Modèles de conception réseau.", "rd-mini2strong": "Kit de réponse aux incidents", "rd-mini2small": "Procédures et fiches de preuves.", "rd-mini3strong": "Kit d’évaluation de sécurité réseau", "rd-mini3small": "Contrôles et modèles de rapport.",overview:'Aperçu',monitorLabel:'Suivi',home:'Accueil',tools:'Outils',products:'Produits',services:'Services',briefing:'Briefing',about:'À propos',contact:'Contact',meeting:'Prendre rendez-vous',eyebrow:'CONSEIL RÉSEAU ET SÉCURITÉ / PRODUITS NUMÉRIQUES / OUTILS',headline:'Expertise réseau.',headlineAccent:'Analyses de sécurité.',headlineThird:'Outils pratiques.',lead:'Conseil, kits numériques et outils pour évaluer, renforcer et surveiller votre réseau, votre infrastructure et votre exposition externe.',assessment:'Réserver un échange de 30 minutes',sampleAssessment:'Voir un exemple de rapport d’évaluation',explore:'Explorer les produits',assess:'Évaluer',harden:'Renforcer',monitor:'Surveiller',respond:'Réagir',reduce:'Réduire les risques',toolkits:'Kits numériques',toolkitsCount:'kits',toolkitsIntro:'Ressources pratiques pour les équipes réseau et sécurité.',allProducts:'Voir tous les produits',pilot:'Pilote contrôlé',swIntro:'Examen de l’exposition externe des actifs publics.',essential:'Examen initial',essentialDesc:'Vue initiale de l’exposition.',monitoring:'Surveillance continue',monitoringDesc:'Surveillance récurrente proposée.',advanced:'Validation avancée',advancedDesc:'Validation à périmètre convenu.',findings:'Constats',assets:'Actifs',risk:'Risque',medium:'Moyen',demo:'Chiffres illustratifs — pas de données en direct',askPilot:'Se renseigner sur le pilote',howWorks:'Voir la démo',consultingTitle:'Services de conseil',consultingIntro:'Expertise pratique de l’évaluation à la mise en œuvre.',discussion:'Demander un échange',securityBriefing:'Security Briefing',briefingIntro:'Actualités et conseils pratiques sélectionnés.',latest:'Dernière édition',briefingFocus:'Actualités cybersécurité et conseils concrets',briefingDesc:'Les articles et les dates des sources sont dans les archives.',readBriefing:'Lire le briefing'}
-};
-// The inactive translations reserve the tallest copy at each viewport width.
-const heroCopy = root.querySelector('.rd-hero-copy');
-const copyStack = heroCopy.parentElement;
-for (const [language, strings] of Object.entries(txt)) {
-  const measure = heroCopy.cloneNode(true);
-  measure.lang = language;
-  measure.inert = true;
-  measure.setAttribute('aria-hidden', 'true');
-  measure.querySelector('[id]').removeAttribute('id');
-  for (const node of measure.querySelectorAll('[data-rd-text]')) {
-    node.textContent = strings[node.dataset.rdText];
-    node.removeAttribute('data-rd-text');
+const txt={
+  "en": {
+    "home": "Home",
+    "products": "Products",
+    "services": "Services",
+    "briefing": "Briefing",
+    "contact": "Contact",
+    "eyebrow": "NETWORK & SECURITY CONSULTING / DIGITAL PRODUCTS / PRACTICAL TOOLS",
+    "headline": "Network expertise.",
+    "headlineAccent": "Security insights.",
+    "headlineThird": "Practical tools.",
+    "lead": "My focus is technical security: networks, firewalls, data-center infrastructure, monitoring, automation, and incident response. Weownit.net brings together consulting, practical tools, and guides to help teams make and verify better decisions.",
+    "assessment": "Book a 30-minute assessment call",
+    "explore": "Explore Products",
+    "briefingFocus": "Cybersecurity updates with actionable guidance"
+  },
+  "ro": {
+    "home": "Acasă",
+    "products": "Produse",
+    "services": "Servicii",
+    "briefing": "Briefing",
+    "contact": "Contact",
+    "eyebrow": "CONSULTANȚĂ REȚELE ȘI SECURITATE / PRODUSE DIGITALE / INSTRUMENTE",
+    "headline": "Expertiză în rețele.",
+    "headlineAccent": "Perspective de securitate.",
+    "headlineThird": "Instrumente practice.",
+    "lead": "Mă concentrez pe securitatea tehnică: rețele, firewalluri, infrastructură de data center, monitorizare, automatizare și răspuns la incidente. Weownit.net reunește consultanța, instrumentele practice și ghidurile care ajută echipele să ia decizii mai bune și să verifice rezultatele.",
+    "assessment": "Programează o discuție de 30 de minute",
+    "explore": "Explorează produsele",
+    "briefingFocus": "Noutăți cybersecurity cu recomandări aplicabile"
+  },
+  "fr": {
+    "home": "Accueil",
+    "products": "Produits",
+    "services": "Services",
+    "briefing": "Briefing",
+    "contact": "Contact",
+    "eyebrow": "CONSEIL RÉSEAU ET SÉCURITÉ / PRODUITS NUMÉRIQUES / OUTILS",
+    "headline": "Expertise réseau.",
+    "headlineAccent": "Analyses de sécurité.",
+    "headlineThird": "Outils pratiques.",
+    "lead": "Mon domaine est la sécurité technique : réseaux, pare-feu, infrastructures de data center, supervision, automatisation et réponse aux incidents. Weownit.net réunit conseil, outils pratiques et guides pour aider les équipes à prendre de meilleures décisions et à en vérifier les résultats.",
+    "assessment": "Réserver un échange de 30 minutes",
+    "explore": "Explorer les produits",
+    "briefingFocus": "Actualités cybersécurité et conseils concrets"
   }
-  copyStack.append(measure);
-}
+};
 function current(){var lang=document.documentElement.lang;return txt[lang]?lang:'en'}
 function updateEdition(lang){
   const edition=window.SecurityBriefingData && window.SecurityBriefingData.currentEdition;
@@ -40,11 +67,6 @@ function localize(lang){
     const value=t[node.dataset.rdText];
     if(value!==undefined)node.textContent=value;
   });
-  const report=root.querySelector('.rd-assessment-sample');
-  if(report){
-    const language=txt[lang]?lang:'en';
-    report.href='downloads/WeOwnIT_Network_Security_Assessment_Sample_'+language.toUpperCase()+'_2026.pdf';
-  }
   root.querySelectorAll('[data-rd-lang]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.rdLang===lang));
   });
@@ -53,17 +75,4 @@ function localize(lang){
 }
 document.addEventListener('site:languagechange',function(e){localize(e.detail&&e.detail.language||current())});
 localize(current());
-const pathLabel = root.querySelector('#rd-sw-label');
-const demoLink = root.querySelector('[data-sw-demo-link]');
-for (const button of root.querySelectorAll('[data-rd-path]')) {
-  button.addEventListener('click', function () {
-    for (const choice of root.querySelectorAll('[data-rd-path]')) {
-      choice.setAttribute('aria-pressed', String(choice === button));
-    }
-    demoLink.hash = button.dataset.rdPath === 'advanced' ? 'advanced-validation-demo' : 'demo';
-    pathLabel.dataset.rdText = button.dataset.rdPath;
-    pathLabel.textContent = txt[current()][button.dataset.rdPath];
-  });
-}
-// Decorative particle waves are now a reusable external SVG; no 2,000-node runtime SVG.
 })();

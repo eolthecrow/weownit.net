@@ -28,7 +28,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
     assert.equal(await heading.count(), 1);
     assert.match(await heading.innerText(), /Network expertise\./);
     assert.equal(await page.locator('.rail, #hero-title').count(), 0);
-    assert.equal(await page.locator('.rd-hero-shield').isVisible(), true);
+    assert.equal(await page.locator('.rack img').isVisible(), true);
     assert.equal(await page.locator('#rd-links a[href="store.html"]').isVisible(), true);
     await geometry(page);
     await context.close();
@@ -113,13 +113,20 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    await page.locator('#sb-results a[href*="briefing/gheist-github-actions.html"]').first().click();await page.waitForURL('**/briefing/gheist-github-actions.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('h1').innerText(),gheist[lang].title);await geometry(page);
    const next=lang==='fr'?'ro':'fr';await page.locator('[data-lang="'+next+'"]').click();assert.equal(await page.locator('h1').innerText(),gheist[next].title);assert.ok((await page.locator('.sb-support .sb-button').getAttribute('href')).includes('lang='+next));assert.ok((await page.locator('link[rel=canonical]').getAttribute('href')).includes('/briefing/gheist-github-actions.html?lang='+next));await geometry(page);
    const menu=page.locator('[data-nav-toggle]');if(await menu.isVisible()){await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await geometry(page);await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');}
-   await page.goto(base+'/index.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('#sb-home-cards .sb-card').count(),featuredCount);assert.equal(await page.locator('#sb-home-title').innerText(),data.ui[lang].homeNews);assert.ok(!(await page.locator('#sb-home-cards').innerText()).includes('Akira'));assert.equal(await page.locator('#rd-root').count(),1);
-   // Approved horizontal homepage integration: real VA SVG, responsive nav, safe product links.
+   await page.goto(base+'/index.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('#sb-home-cards .sb-card').count(),featuredCount);assert.equal(await page.locator('#rd-root').count(),1);
+   // One cinematic, one sample and one service or resource view across breakpoints.
    assert.equal(await page.locator('#rd-root .rd-brand img').getAttribute('src'),'assets/va-symbol.svg?v=2');
-   assert.equal(await page.locator('#rd-root .rd-offer').count(),3);
-   assert.equal(await page.locator('#rd-root .rd-mini').count(),4);
-   assert.equal(await page.locator('#rd-root .rd-path').count(),3);
-   assert.equal(await page.locator('#rd-root .rd-demo').isVisible(),true);
+   assert.equal(await page.locator('.f-journey').count(),1);
+   assert.equal(await page.locator('.f-image').count(),5);
+   assert.equal(await page.locator('.f-seek').count(),5);
+   assert.equal(await page.locator('.f-image.on').count(),1);
+   assert.equal(await page.locator('.f-description').isVisible(),true);
+   assert.match(await page.locator('.f-description').innerText(),/Weownit\.net/);
+   assert.equal(await page.locator('.path-picker [role=tab]').count(),3);
+   assert.equal(await page.locator('.sample [role=tabpanel]:visible').count(),1);
+   assert.equal(await page.locator('#work-panel-0 .entry-button').count(),4);
+   assert.equal(await page.locator('.book-link').count(),6);
+   assert.equal(await page.locator('.rd-header .join').getAttribute('href'),'#updates');
    const menuLabels = {
      en: ['Home','Services','Products','Briefing','Contact'],
      ro: ['Acasă','Servicii','Produse','Briefing','Contact'],
@@ -133,120 +140,56 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
      await page.keyboard.press('Escape');
      assert.equal(await page.locator('#rd-links').isVisible(),false);
    }else assert.equal(await page.locator('#rd-links').isVisible(),true);
-   const demoLink = page.locator('[data-sw-demo-link]');
-   await page.locator('[data-rd-path="advanced"]').click();
-   assert.equal(await demoLink.evaluate(a => a.hash), '#advanced-validation-demo');
-   assert.equal(await demoLink.evaluate(a => new URL(a.href).searchParams.get('lang')), lang);
-   const pilotPath=page.locator('#rd-root [data-rd-path="monitoring"]');
-   await pilotPath.click();assert.equal(await pilotPath.getAttribute('aria-pressed'),'true');
-   assert.equal(await demoLink.evaluate(a => a.hash), '#demo');
-   assert.equal(await page.locator('#rd-sw-label').innerText(),await pilotPath.locator('strong').innerText());
-   assert.equal(await page.locator('#rd-root #rd-h1').isVisible(),true);
-   const expectedHeadlines={
-     en:['Network expertise.','Security insights.','Practical tools.','Expert consulting, digital toolkits and security tools to assess, harden and monitor your network, infrastructure and external exposure.'],
-     ro:['Expertiză în rețele.','Perspective de securitate.','Instrumente practice.','Consultanță, kituri digitale și instrumente pentru evaluarea, securizarea și monitorizarea rețelei, infrastructurii și expunerii externe.'],
-     fr:['Expertise réseau.','Analyses de sécurité.','Outils pratiques.','Conseil, kits numériques et outils pour évaluer, renforcer et surveiller votre réseau, votre infrastructure et votre exposition externe.']
+   const words = {
+     en:['Network expertise.','Security insights.','Practical tools.'],
+     ro:['Expertiză în rețele.','Perspective de securitate.','Instrumente practice.'],
+     fr:['Expertise réseau.','Analyses de sécurité.','Outils pratiques.']
    };
-   const headlineText=async()=>Promise.all(['headline','headlineAccent','headlineThird','lead'].map(k=>page.locator('#rd-root [data-rd-text="'+k+'"]').innerText()));
-   assert.deepEqual(await headlineText(),expectedHeadlines[lang]);
-
-   const h1Lines=await page.locator('#rd-root #rd-h1').evaluate(el=>{
-     const p=el.querySelector('.rd-heading-primary'),a=el.querySelector('.rd-heading-accent');
-     return {p:getComputedStyle(p).display,a:getComputedStyle(a).display,
-       third:getComputedStyle(el.querySelector('[data-rd-text="headlineThird"]')).display};
-   });
-   assert.equal(h1Lines.p,'block');
-   assert.equal(h1Lines.a,'block');
-   assert.equal(h1Lines.third,width>=1121?'inline':'block');
-
-   const expectedTaglines={
-     en:'NETWORK & SECURITY CONSULTING / DIGITAL PRODUCTS / PRACTICAL TOOLS',
-     ro:'CONSULTANȚĂ REȚELE ȘI SECURITATE / PRODUSE DIGITALE / INSTRUMENTE',
-     fr:'CONSEIL RÉSEAU ET SÉCURITÉ / PRODUITS NUMÉRIQUES / OUTILS'
-   };
-   assert.equal(await page.locator('#rd-root [data-rd-text="eyebrow"]').innerText(),expectedTaglines[lang]);
-   const labels={en:['Assess','Harden','Monitor','Respond','Reduce Risk'],
-     ro:['Evaluează','Securizează','Monitorizează','Răspunde','Reduce riscul'],
-     fr:['Évaluer','Renforcer','Surveiller','Réagir','Réduire les risques']};
-   async function checkVectorHero(){
-     const state=await page.locator('#rd-root .rd-hero').evaluate(el=>{
-       const wave=el.querySelector('.rd-wave'),shield=el.querySelector('.rd-hero-shield');
-       const svg=shield.getBoundingClientRect(),copy=el.querySelector('.rd-hero-copy').getBoundingClientRect(),right=el.querySelector('.rd-hero-right').getBoundingClientRect();
-       return {image:getComputedStyle(wave).backgroundImage,
-         foreground:Number(getComputedStyle(el.querySelector('.rd-hero-copy')).zIndex),background:Number(getComputedStyle(wave).zIndex),
-         ratio:svg.width/svg.height,visible:getComputedStyle(el.querySelector('.rd-hero-right')).opacity,
-         noBitmap:getComputedStyle(el,'::before').content,
-         separate:copy.right<=right.left+1||copy.bottom<=right.top+1};
-     });
-     assert.ok(state.image.includes('home-ridges.svg'),JSON.stringify(state));
-     assert.ok(state.foreground>state.background,'Writing must be above decorative art');
-     const offsets=await page.locator('.rd-shield-frame').evaluate(frame=>{
-       const f=frame.getBoundingClientRect(),s=frame.querySelector('.rd-hero-shield').getBoundingClientRect();
-       return [s.left+s.width/2-f.left-f.width/2,s.top+s.height/2-f.top-f.height/2];
-     });
-     assert.ok(offsets.every(n=>Math.abs(n)<1),'Shield must be centered within its four corners');
-     assert.ok(Math.abs(state.ratio-100/112)<.01,'Shield proportions must survive resizing');
-     assert.equal(state.visible,'1');assert.ok(state.separate,'Hero writing overlaps the illustration');
-     assert.ok(state.noBitmap==='none'||state.noBitmap==='normal');
+   for(const next of ['fr','ro','en',lang]){
+     await page.locator('[data-rd-lang="'+next+'"]').click();
+     await page.waitForFunction(l=>document.documentElement.lang===l,next);
+     assert.deepEqual(await page.locator('#f-title span').allTextContents(),words[next]);
+     assert.match(await page.locator('.f-description').textContent(),/Weownit\.net/);
+     assert.ok((await page.locator('.report-link').getAttribute('href')).endsWith('_'+next.toUpperCase()+'_2026.pdf'));
+     await geometry(page);
    }
-   assert.deepEqual(await page.locator('#rd-root .rd-checks li').allTextContents(),labels[lang]);
-   await checkVectorHero();
-   const vector=await(await page.request.get(base+'/assets/home-ridges.svg')).text();
-   assert.match(vector,/viewBox="0 0 1536 380"/);
-   assert.doesNotMatch(vector,/<image\b|data:image|foreignObject|<script/i,'Artwork must be vector shapes, not an embedded bitmap');
-   if(width===1440&&lang==='en'){
-     for(const size of [320,390,700,768,900,1024,1120,1121,1440]){
-       await page.setViewportSize({width:size,height:900});
-       let previousShield;
-       for(const next of ['en','ro','fr']){
-         await page.locator('#rd-root [data-rd-lang="'+next+'"]').click();
-         await page.waitForFunction(l=>document.documentElement.lang===l,next);
-         assert.deepEqual(await page.locator('#rd-root .rd-checks li').allTextContents(),labels[next]);
-         assert.deepEqual(await headlineText(),expectedHeadlines[next]);
-         await checkVectorHero();await geometry(page);
-         const shield = await page.locator('.rd-hero-shield').evaluate(el => {
-           const b = el.getBoundingClientRect(), hero = el.closest('.rd-hero').getBoundingClientRect();
-           return {x:b.x-hero.x,y:b.y-hero.y};
-         });
-         if (previousShield) {
-           assert.ok(Math.abs(shield.x - previousShield.x) < 1 && Math.abs(shield.y - previousShield.y) < 1,
-             JSON.stringify({size,next,previousShield,shield}));
-         }
-         previousShield = shield;
-       }
-     }
-     await page.setViewportSize({width:1440,height:900});
-     await page.locator('#rd-root [data-rd-lang="en"]').click();
-   }
-   if(width===1440 && lang==='en'){
-     await page.setViewportSize({width:1536,height:1024});
-     await page.locator('[data-rd-path="essential"]').click();
-     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-     const bounds=await page.evaluate(()=>{
-       const rect=selector=>document.querySelector(selector).getBoundingClientRect();
-       const headlineEnd=rect('[data-rd-text="headlineThird"]');
-       const headlineStart=rect('[data-rd-text="headlineAccent"]');
-       return {headlineOffset:Math.abs(headlineEnd.y-headlineStart.y),heroBottom:rect('.rd-hero').bottom,
-         cardTop:rect('.rd-offers').top,cardBottom:rect('.rd-offers').bottom,briefingTop:rect('.rd-briefing').top};
-     });
-     assert.ok(bounds.headlineOffset<2,'The desktop accent must fit on one line');
-     // The approved desktop layout uses body zoom .9.
-      assert.equal(await page.evaluate(()=>Number(getComputedStyle(document.body).zoom)),0.9);
-      assert.ok(Math.abs(bounds.heroBottom-428*0.9)<14 && Math.abs(bounds.cardTop-448*0.9)<14 &&
-        Math.abs(bounds.cardBottom-908*0.9)<24 && Math.abs(bounds.briefingTop-932*0.9)<24,JSON.stringify(bounds));
-      assert.ok(bounds.cardTop>=bounds.heroBottom && bounds.briefingTop>=bounds.cardBottom,JSON.stringify(bounds));
-     if(process.env.HOME_HERO_SCREENSHOT_DIR){
-       await fs.mkdir(process.env.HOME_HERO_SCREENSHOT_DIR,{recursive:true});
-       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-       await page.screenshot({path:path.join(process.env.HOME_HERO_SCREENSHOT_DIR,'home-reference-1536.png')});
-     }
-     await page.setViewportSize({width:1440,height:900});
+   for(const scene of [1,2,3,4,0]){
+     await page.locator('.f-seek').nth(scene).click();
+     await page.waitForFunction(i=>document.querySelector('.f-journey').dataset.step===String(i),scene);
+     assert.equal(await page.locator('.f-image.on').count(),1);
+     assert.equal(await page.locator('.f-image.on').evaluate(el=>getComputedStyle(el).backgroundImage.includes(el.classList.contains('image0')?'core.webp':'fibre.webp')),true);
+     const links=await page.locator('.f-actions a').evaluateAll(as=>as.map(a=>[a.pathname,a.search,a.hash]));
+     for(const [pathname,search] of links)if(pathname.endsWith('.html'))assert.equal(new URLSearchParams(search).get('lang'),lang);
+     if(scene===3)assert.equal(links[0][2],'#demo');
+     if(scene===4)assert.equal(links[1][2],'#updates');
+     await geometry(page);
    }
    if(process.env.HOME_HERO_SCREENSHOT_DIR){
      await fs.mkdir(process.env.HOME_HERO_SCREENSHOT_DIR,{recursive:true});
-     await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
      await page.screenshot({path:path.join(process.env.HOME_HERO_SCREENSHOT_DIR,'hero-'+width+'-'+lang+'.png')});
    }
+   await page.locator('.f-skip').click();
+   await page.locator('#example-0 button').last().click();
+   assert.equal(await page.locator('.diagram.resolved').count(),1);
+   await page.locator('#choice-1').click();
+   await page.locator('.tick-list input').first().check();
+   assert.equal(await page.locator('#complete').textContent(),'1 / 3');
+   await page.locator('#choice-2').click();
+   await page.locator('#example-2 button').last().click();
+   assert.equal(await page.locator('.domain').innerText(),'old.example.org');
+   await page.locator('#work-services').click();
+   await page.locator('.entry-button').first().click();
+   await page.locator('.related').first().click();
+   await page.locator('#work-1-2').waitFor({state:'visible'});
+   assert.equal(await page.locator('.book-details:visible').count(),1);
+   await page.locator('.weekly-stories summary').click();
+   assert.equal(await page.locator('#sb-home-cards').isVisible(),true);
+   assert.equal(await page.locator('#sb-home-title').innerText(),data.ui[lang].homeNews);assert.ok(!(await page.locator('#sb-home-cards').innerText()).includes('Akira'));
+   await page.locator('.dispatch a.join').click();
+   await page.locator('#newsletter-form').waitFor({state:'visible'});
+   assert.equal(await page.locator('#newsletter-form [name=consent]').isChecked(),false);
+   await page.locator('.close-signup').click();
+   await page.locator('#newsletter-form').waitFor({state:'hidden'});
    await geometry(page);
    for(const record of data.articles){
     await page.goto(base+'/briefing/'+record.slug+'.html?lang='+lang);
@@ -263,9 +206,9 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
     const zoom=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:scale});
     await zoom.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
     const page=await zoom.newPage();await page.goto(base+'/index.html?lang=en');
-    await page.locator('.rd-hero-shield').waitFor();await geometry(page);
-    const ratio=await page.locator('.rd-hero-shield').evaluate(el=>{const b=el.getBoundingClientRect();return b.width/b.height;});
-    assert.ok(Math.abs(ratio-100/112)<.01,'Shield distorted at zoom scale '+scale);
+    await page.locator('.f-image.on').waitFor();await geometry(page);
+    const ratio=await page.locator('.f-image.on').evaluate(el=>{const b=el.getBoundingClientRect();return b.width/b.height;});
+    assert.ok(Math.abs(ratio-1.5)<.02,'Cinematic artwork distorted at zoom scale '+scale);
     await zoom.close();
   }
   const offline=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});await offline.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());const page=await offline.newPage();await page.goto(base+'/briefing/php-critical-vulnerabilities.html');assert.ok((await page.locator('main').innerText()).includes('CVE-2026-109618'));assert.equal(await page.locator('.sb-support .sb-button').isVisible(),true);await offline.close();

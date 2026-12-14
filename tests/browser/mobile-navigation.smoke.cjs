@@ -17,6 +17,33 @@ async function main(){
      const page=await ctx.newPage();let reference;
      for(const file of pages){
       await page.goto(base+'/'+file+'?lang='+lang);const home=file==='index.html',menu=page.locator(home?'#rd-menu':'.global-nav-toggle'),panel=page.locator(home?'#rd-links':'.global-nav-panel'),header=page.locator(home?'.rd-header':'.global-header'),links=panel.locator('a:visible');
+      if(home){
+       const desktop=await browser.newPage({viewport:{width:1440,height:900}});
+       await desktop.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+       await desktop.goto(base+'/index.html?lang='+lang);
+       await page.emulateMedia({reducedMotion:'no-preference'});
+       await page.waitForSelector('.f-journey.pinned',{timeout:6000});
+       const details=p=>p.evaluate(()=>{
+        const image=document.querySelector('.f-image.on'),style=getComputedStyle(image);
+        return [image.innerHTML,style.backgroundImage,style.backgroundPosition,style.backgroundSize,style.aspectRatio,
+          document.querySelector('#f-title').textContent,document.querySelector('.f-description').textContent,
+          [...document.querySelectorAll('.f-actions a')].map(a=>[a.textContent,a.href])];
+       });
+       const waitScene=(p,i)=>p.waitForFunction(n=>document.querySelector('.f-journey').dataset.step===String(n)&&document.querySelector('.image'+n+'.f-image.on')&&document.querySelectorAll('.f-seek')[n].getAttribute('aria-current')==='step',i,{timeout:5000});
+       for(const i of [1,2,3,4,0]){
+        await page.evaluate(n=>{
+         const journey=document.querySelector('.f-journey'),pin=journey.querySelector('.f-pin');
+         document.body.scrollTop=(journey.getBoundingClientRect().height-pin.getBoundingClientRect().height)*n/4;
+        },i);
+        await desktop.locator('.f-seek').nth(i).click();
+        await Promise.all([waitScene(page,i),waitScene(desktop,i)]);
+        assert.deepEqual(await details(page),await details(desktop),profile+' '+lang+' scene '+i+' desktop/mobile artwork, copy and links');
+        assert.ok(await page.locator('.f-bar').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight+1));
+       }
+       await desktop.close();
+       await page.emulateMedia({reducedMotion:'reduce'});
+       console.log('PASS '+profile+' '+lang+' five homepage scenes match desktop on native body scroll');
+      }
       if(file==='store.html'){
        await page.waitForFunction(()=>document.querySelector('#engineering-index')?.dataset.eiReady==='true'&&document.querySelectorAll('[data-ei-mobile-layer]').length===13);
        const stage=page.locator('.ei-stage'),camera=page.locator('.ei-camera');

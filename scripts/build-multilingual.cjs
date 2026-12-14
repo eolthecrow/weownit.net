@@ -61,7 +61,7 @@ async function build(){
           // Keep the translated semantic fallback for SEO. Runtime-only widgets
           // and cinematic components must initialize once in the visitor's
           // browser, rather than serialize generated DOM and initialize twice.
-          if(!req.url().startsWith(base+'/')||req.method()!=='GET'||/\/(chatbox|booking|store-catalog-checkout|store-first-paint|store-engineering-index|briefing-cinematic(?:\.[a-f0-9]+)?)\.js$/.test(url.pathname)){
+          if(!req.url().startsWith(base+'/')||req.method()!=='GET'||/\/(chatbox|fibre|booking|store-catalog-checkout|store-first-paint|store-engineering-index|briefing-cinematic(?:\.[a-f0-9]+)?)\.js$/.test(url.pathname)){
             blocked.push(url.origin+url.pathname);return route.abort();
           }
           return route.continue();
