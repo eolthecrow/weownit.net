@@ -7,6 +7,7 @@ include:
 # GitHub; this only stops these files being served on the site's own origin.
 # tools/index.html and store/index.html are redirects and stay published.
 exclude:
+  - seo
   - worker
   - payments
   - tests

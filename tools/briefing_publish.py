@@ -300,6 +300,8 @@ class Publisher:
             sha = self.build_and_merge(canonical, file_sha, base_sha, new, rows, deadline) if new else base_sha
             self.update("deploying")
             self.required_jobs(None, sha, "dynamic", ("build", "deploy"), "deploy_failed", deadline, "main")
+            if os.environ.get("SEO_PRODUCTION_ENABLED") == "true":
+                self.required_jobs("verify-tools.yml", sha, "push", ("seo-production",), "deploy_failed", deadline, "main")
             deployed, _ = self.document(sha)
             deployed_by_id = {article["id"]: article for article in deployed["articles"]}
             articles = new + reconciled

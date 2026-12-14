@@ -1,0 +1,250 @@
+{
+  "checks": [
+    {
+      "type": "unauthorized",
+      "path": "/?lang=ro",
+      "status": 401
+    },
+    {
+      "type": "unauthorized",
+      "path": "/?lang=ro",
+      "status": 401
+    },
+    {
+      "type": "unauthorized",
+      "path": "/assets/i18n.js",
+      "status": 401
+    },
+    {
+      "type": "unauthorized",
+      "path": "/assets/i18n.js",
+      "status": 401
+    },
+    {
+      "type": "unauthorized",
+      "path": "/__localized/fr/index.html",
+      "status": 401
+    },
+    {
+      "type": "unauthorized",
+      "path": "/__localized/fr/index.html",
+      "status": 401
+    },
+    {
+      "type": "unauthorized",
+      "path": "/sitemap.xml",
+      "status": 401
+    },
+    {
+      "type": "unauthorized",
+      "path": "/sitemap.xml",
+      "status": 401
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/store.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/store.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/store.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/store.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/store.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/store.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/tools.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/tools.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/tools.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/tools.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/tools.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/tools.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/contact.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/contact.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/contact.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/contact.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/contact.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/contact.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/briefing.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/briefing.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/briefing.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/briefing.html",
+      "lang": "fr",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/briefing.html",
+      "lang": "en",
+      "status": 200
+    },
+    {
+      "type": "interleaved-language",
+      "path": "/briefing.html",
+      "lang": "ro",
+      "status": 200
+    },
+    {
+      "type": "staging-isolation",
+      "path": "/admin",
+      "status": 404
+    },
+    {
+      "type": "staging-isolation",
+      "path": "/newsletter/confirm?token=synthetic",
+      "status": 404
+    },
+    {
+      "type": "staging-isolation",
+      "path": "/checkout",
+      "status": 404
+    },
+    {
+      "type": "staging-isolation",
+      "path": "/__localized/ro/index.html",
+      "status": 404
+    }
+  ],
+  "headRequests": 5,
+  "fallbackLanguageRequests": 3,
+  "stagingWriteRejections": 3,
+  "wwwRedirect": "301 path/query preserved",
+  "checkoutHealth": "configured",
+  "realWrites": 0
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-09",
+  "worker": "weownit-seo-staging",
+  "measurement": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "workersInvocationsAdaptive": [
+              {
+                "quantiles": {
+                  "cpuTimeP50": 437,
+                  "cpuTimeP99": 2220
+                },
+                "sum": {
+                  "errors": 0,
+                  "requests": 2435,
+                  "subrequests": 2352
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  },
+  "note": "Cloudflare GraphQL-reported invocation data, not a billing statement. CPU quantiles are microseconds. No subscription changes."
+}

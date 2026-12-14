@@ -1,0 +1,95 @@
+{
+  "status": "pass",
+  "summaries": [
+    {
+      "browser": "Chromium",
+      "journeys": 12,
+      "widths": [
+        360,
+        390,
+        430,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ro",
+        "fr"
+      ],
+      "note": "Rendered viewport tests, not physical-device or appliance qualification."
+    },
+    {
+      "browser": "Chromium",
+      "journeys": 12,
+      "widths": [
+        360,
+        390,
+        430,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ro",
+        "fr"
+      ],
+      "applianceValidation": "not-performed"
+    },
+    {
+      "briefingJourneys": 12,
+      "widths": [
+        360,
+        390,
+        430,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ro",
+        "fr"
+      ],
+      "filters": "pass",
+      "search": "pass",
+      "nestedArticle": "pass",
+      "languageLinks": "pass",
+      "menu": "pass",
+      "home": "pass",
+      "overflow": "none",
+      "noJavaScriptArticle": "pass"
+    },
+    {
+      "cspPagesChecked": 41,
+      "violations": 0
+    },
+    {
+      "contactBrowserChecks": 42,
+      "viewports": [
+        1280,
+        390
+      ],
+      "languages": [
+        "en",
+        "ro",
+        "fr"
+      ],
+      "realEmailsSent": 0
+    },
+    {
+      "productJourneys": 12,
+      "widths": [
+        360,
+        390,
+        430,
+        1440
+      ],
+      "languages": [
+        "en",
+        "ro",
+        "fr"
+      ],
+      "offers": 4,
+      "checkout": "disabled",
+      "legacyProvider": "removed",
+      "overflow": "none"
+    }
+  ],
+  "notes": "Local fixture suites with external requests/delivery blocked; obsolete Home menu and absolute geometry expectations corrected to the deployed design. No website layout changed."
+}
