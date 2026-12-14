@@ -148,3 +148,15 @@
 @media(max-width:740px) and (min-height:500px){
  .book-lead,.book-tile{scroll-margin-top:calc(var(--mast,70px) + 70px)}
 }
+
+/* Keep the header and the assistant at their shared site sizes. */
+#rd-root{--header-height:var(--mast,76px)}
+.easy{zoom:.9;--mast:calc(var(--header-height) / .9)}
+@media(min-width:1120px){
+ .easy-width{width:min(79.2%,1340px)}
+}
+@media(max-width:840px){
+ .work-switch button,.easy a.next,.easy .dispatch-actions .join{min-height:50px}
+ .work-proof span,.entry-meta,.book-label{font-size:12px}
+ #updates .newsletter-row input,#updates .newsletter-row button{font-size:18px}
+}

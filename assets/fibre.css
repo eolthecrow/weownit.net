@@ -195,3 +195,17 @@
  .f-journey.tight .f-kicker{margin-bottom:8px}
  .f-journey.tight #f-title{margin-bottom:10px}
 }
+
+/* Scale the contents, keeping the full-height sticky viewport and scroll range. */
+@media(min-width:761px){
+ .f-scene,.f-bar{zoom:.9;margin-inline:5%}
+ .f-model{mask-image:linear-gradient(to left,transparent,#000 7%)}
+ .f-journey .f-play{width:55px;height:55px}
+}
+@media(max-width:760px){
+ .f-change{zoom:.9}
+ .f-journey .f-change .f-description{font-size:16.67px}
+ .f-journey .f-change .f-actions a{min-height:50px;font-size:15px}
+ .f-journey .f-change .f-kicker{font-size:12px}
+ .f-model .f-image{width:min(104.4%,146.7cqh)}
+}
