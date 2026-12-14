@@ -2673,6 +2673,286 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Prioriser OWA exposé à Internet, vérifier l'application effective des mesures, examiner les journaux et documenter la révocation des anciens identifiants."
       }
+    },
+    {
+      "id": "20261213-fortinet-management",
+      "slug": "20261213-fortinet-management",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-10",
+      "reviewedAt": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "archive": false,
+      "cves": [
+        "CVE-2026-147577"
+      ],
+      "sources": [
+        [
+          "www.cyber.gc.ca",
+          "https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256"
+        ]
+      ],
+      "en": {
+        "title": "Fortinet management vulnerability CVE-2026-147577 exploited",
+        "desc": "The Canadian Cyber Centre reports Fortinet-confirmed exploitation and CISA KEV addition on December 10.",
+        "status": "Source verified",
+        "tech": "Inventory FortiManager and FortiAnalyzer including cloud editions; consult product-specific PSIRT for exact CVE applicability.",
+        "step": "The Cyber Centre recommends reviewing linked advisories and applying necessary updates.",
+        "facts": "The Cyber Centre recommends reviewing linked advisories and applying necessary updates.",
+        "context": "The Canadian Cyber Centre reports Fortinet-confirmed exploitation and CISA KEV addition on December 10.",
+        "checks": [
+          "Inventory FortiManager and FortiAnalyzer including cloud editions; consult product-specific PSIRT for exact CVE applicability.",
+          "Apply applicable vendor updates per Canadian Cyber Centre.",
+          "Verify builds and investigate unexpected management changes."
+        ],
+        "take": "Verify builds and investigate unexpected management changes.",
+        "help": "Independent weownit.net guidance",
+        "support": "Isolate management access and preserve independent firewall and audit evidence."
+      },
+      "ro": {
+        "title": "Vulnerabilitate Fortinet CVE-2026-147577 exploatată",
+        "desc": "Centrul canadian raportează exploatarea confirmată de Fortinet și includerea în CISA KEV la 10 decembrie.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază FortiManager și FortiAnalyzer inclusiv edițiile cloud; consultă PSIRT pentru aplicabilitate exactă.",
+        "step": "Centrul canadian recomandă consultarea advisory-urilor și aplicarea actualizărilor necesare.",
+        "facts": "Centrul canadian recomandă consultarea advisory-urilor și aplicarea actualizărilor necesare.",
+        "context": "Centrul canadian raportează exploatarea confirmată de Fortinet și includerea în CISA KEV la 10 decembrie.",
+        "checks": [
+          "Inventariază FortiManager și FortiAnalyzer inclusiv edițiile cloud; consultă PSIRT pentru aplicabilitate exactă.",
+          "Aplică actualizările furnizorului conform Centrului canadian.",
+          "Confirmă versiunile și investighează modificările neașteptate de management."
+        ],
+        "take": "Confirmă versiunile și investighează modificările neașteptate de management.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Izolează accesul de management și păstrează dovezile independente de firewall și audit."
+      },
+      "fr": {
+        "title": "Fortinet : exploitation de CVE-2026-147577",
+        "desc": "Le Centre canadien rapporte une exploitation confirmée par Fortinet et l’ajout au KEV de CISA le 10 décembre.",
+        "status": "Source vérifiée",
+        "tech": "Inventorier FortiManager et FortiAnalyzer, éditions cloud comprises ; consulter le PSIRT pour l’applicabilité exacte.",
+        "step": "Le Centre canadien recommande de consulter les avis et d’appliquer les mises à jour nécessaires.",
+        "facts": "Le Centre canadien recommande de consulter les avis et d’appliquer les mises à jour nécessaires.",
+        "context": "Le Centre canadien rapporte une exploitation confirmée par Fortinet et l’ajout au KEV de CISA le 10 décembre.",
+        "checks": [
+          "Inventorier FortiManager et FortiAnalyzer, éditions cloud comprises ; consulter le PSIRT pour l’applicabilité exacte.",
+          "Appliquer les mises à jour applicables selon le Centre canadien.",
+          "Vérifier les versions et rechercher les changements de gestion inattendus."
+        ],
+        "take": "Vérifier les versions et rechercher les changements de gestion inattendus.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Isoler la gestion et conserver les preuves indépendantes de pare-feu et d’audit."
+      }
+    },
+    {
+      "id": "20261213-iis-oob",
+      "slug": "20261213-iis-oob",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-10",
+      "reviewedAt": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "archive": false,
+      "cves": [
+        "CVE-2026-105519"
+      ],
+      "sources": [
+        [
+          "www.cyber.gc.ca",
+          "https://www.cyber.gc.ca/en/alerts-advisories/al26-031-vulnerability-impacting-microsoft-internet-information-services-iis-cve-2026-105519"
+        ]
+      ],
+      "en": {
+        "title": "Emergency IIS update for exploited CVE-2026-105519",
+        "desc": "An unauthenticated attacker may bypass application restrictions; impact depends on configuration, requiring ASP.NET Forms authentication and configuration-based restrictions.",
+        "status": "Source verified",
+        "tech": "Inventory IIS and protected endpoints using Forms authentication.",
+        "step": "Cyber Centre recommends applicable updates, restricted public access if delayed and ASP.NET machine-key rotation.",
+        "facts": "Cyber Centre recommends applicable updates, restricted public access if delayed and ASP.NET machine-key rotation.",
+        "context": "An unauthenticated attacker may bypass application restrictions; impact depends on configuration, requiring ASP.NET Forms authentication and configuration-based restrictions.",
+        "checks": [
+          "Inventory IIS and protected endpoints using Forms authentication.",
+          "Apply December 10 out-of-band updates, restrict public access if delayed and rotate machine keys per Cyber Centre.",
+          "Verify update, restart and inspect IIS logs."
+        ],
+        "take": "Verify update, restart and inspect IIS logs.",
+        "help": "Independent weownit.net guidance",
+        "support": "Validate protected endpoint access and correlate WAF and endpoint logs."
+      },
+      "ro": {
+        "title": "Actualizare IIS de urgență pentru CVE-2026-105519 exploatată",
+        "desc": "Un atacator fără autentificare poate ocoli restricțiile aplicației; impactul depinde de configurare, fiind necesare autentificarea ASP.NET Forms și restricții bazate pe configurație.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază IIS și endpoint-urile protejate prin Forms authentication.",
+        "step": "Centrul canadian recomandă actualizările, restricționarea accesului public dacă întârzie și rotația cheilor ASP.NET.",
+        "facts": "Centrul canadian recomandă actualizările, restricționarea accesului public dacă întârzie și rotația cheilor ASP.NET.",
+        "context": "Un atacator fără autentificare poate ocoli restricțiile aplicației; impactul depinde de configurare, fiind necesare autentificarea ASP.NET Forms și restricții bazate pe configurație.",
+        "checks": [
+          "Inventariază IIS și endpoint-urile protejate prin Forms authentication.",
+          "Aplică actualizările din 10 decembrie, restricționează accesul public dacă întârzii și rotește cheile conform Centrului canadian.",
+          "Confirmă actualizarea, repornirea și verifică logurile IIS."
+        ],
+        "take": "Confirmă actualizarea, repornirea și verifică logurile IIS.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Validează accesul la endpoint-uri protejate și corelează logurile WAF și endpoint."
+      },
+      "fr": {
+        "title": "Correctif IIS d’urgence pour CVE-2026-105519 exploitée",
+        "desc": "Un attaquant non authentifié peut contourner les restrictions ; l’impact dépend de la configuration et exige ASP.NET Forms et des restrictions configurées.",
+        "status": "Source vérifiée",
+        "tech": "Inventorier IIS et les points protégés par Forms.",
+        "step": "Le Centre canadien recommande les mises à jour, la restriction publique si retard et la rotation des clés ASP.NET.",
+        "facts": "Le Centre canadien recommande les mises à jour, la restriction publique si retard et la rotation des clés ASP.NET.",
+        "context": "Un attaquant non authentifié peut contourner les restrictions ; l’impact dépend de la configuration et exige ASP.NET Forms et des restrictions configurées.",
+        "checks": [
+          "Inventorier IIS et les points protégés par Forms.",
+          "Appliquer les mises à jour du 10 décembre, limiter l’accès public si retard et renouveler les clés selon le Centre canadien.",
+          "Vérifier la mise à jour, redémarrer et examiner les journaux IIS."
+        ],
+        "take": "Vérifier la mise à jour, redémarrer et examiner les journaux IIS.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Valider les accès protégés et corréler les journaux WAF et endpoint."
+      }
+    },
+    {
+      "id": "20261213-pan-admin-rce",
+      "slug": "20261213-pan-admin-rce",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-09",
+      "reviewedAt": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "archive": false,
+      "cves": [
+        "CVE-2026-0343"
+      ],
+      "sources": [
+        [
+          "security.paloaltonetworks.com",
+          "https://security.paloaltonetworks.com/CVE-2026-0343"
+        ]
+      ],
+      "en": {
+        "title": "PAN-OS authenticated administrator RCE CVE-2026-0343",
+        "desc": "An authenticated administrator with network access can execute code as root; vendor reports no known malicious exploitation.",
+        "status": "Source verified",
+        "tech": "Check PA-Series, VM-Series and Panorama versions; Cloud NGFW and Prisma Access unaffected.",
+        "step": "Palo Alto Networks recommends applicable upgrades and restricting management to trusted internal IPs.",
+        "facts": "Palo Alto Networks recommends applicable upgrades and restricting management to trusted internal IPs.",
+        "context": "An authenticated administrator with network access can execute code as root; vendor reports no known malicious exploitation.",
+        "checks": [
+          "Check PA-Series, VM-Series and Panorama versions; Cloud NGFW and Prisma Access unaffected.",
+          "Upgrade per vendor matrix and restrict management access to trusted internal IPs.",
+          "Verify fixed release and administrative access boundaries."
+        ],
+        "take": "Verify fixed release and administrative access boundaries.",
+        "help": "Independent weownit.net guidance",
+        "support": "Review jump-host access and administrative audit logs."
+      },
+      "ro": {
+        "title": "PAN-OS: RCE cu administrator autentificat CVE-2026-0343",
+        "desc": "Un administrator autentificat cu acces de rețea poate executa cod ca root; furnizorul nu cunoaște exploatări malițioase.",
+        "status": "Sursă verificată",
+        "tech": "Verifică versiunile PA-Series, VM-Series și Panorama; Cloud NGFW și Prisma Access nu sunt afectate.",
+        "step": "Palo Alto Networks recomandă actualizările aplicabile și limitarea managementului la IP-uri interne de încredere.",
+        "facts": "Palo Alto Networks recomandă actualizările aplicabile și limitarea managementului la IP-uri interne de încredere.",
+        "context": "Un administrator autentificat cu acces de rețea poate executa cod ca root; furnizorul nu cunoaște exploatări malițioase.",
+        "checks": [
+          "Verifică versiunile PA-Series, VM-Series și Panorama; Cloud NGFW și Prisma Access nu sunt afectate.",
+          "Actualizează conform matricei și limitează managementul la IP-uri interne de încredere.",
+          "Confirmă versiunea și limitele accesului administrativ."
+        ],
+        "take": "Confirmă versiunea și limitele accesului administrativ.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Verifică accesul prin jump host și logurile administrative."
+      },
+      "fr": {
+        "title": "PAN-OS : exécution de code par administrateur CVE-2026-0343",
+        "desc": "Un administrateur authentifié ayant accès au réseau peut exécuter du code root ; aucune exploitation malveillante connue du fournisseur.",
+        "status": "Source vérifiée",
+        "tech": "Vérifier PA-Series, VM-Series et Panorama ; Cloud NGFW et Prisma Access sont épargnés.",
+        "step": "Palo Alto Networks recommande les mises à niveau et la restriction de la gestion aux IP internes de confiance.",
+        "facts": "Palo Alto Networks recommande les mises à niveau et la restriction de la gestion aux IP internes de confiance.",
+        "context": "Un administrateur authentifié ayant accès au réseau peut exécuter du code root ; aucune exploitation malveillante connue du fournisseur.",
+        "checks": [
+          "Vérifier PA-Series, VM-Series et Panorama ; Cloud NGFW et Prisma Access sont épargnés.",
+          "Mettre à niveau selon la matrice et limiter la gestion aux IP internes de confiance.",
+          "Vérifier la version et les limites d’accès administratif."
+        ],
+        "take": "Vérifier la version et les limites d’accès administratif.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Examiner les accès via bastion et les journaux administratifs."
+      }
+    },
+    {
+      "id": "20261213-pan-saml",
+      "slug": "20261213-pan-saml",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-09",
+      "reviewedAt": "2026-12-14",
+      "publishedAt": "2026-12-14",
+      "archive": false,
+      "cves": [
+        "CVE-2026-0342"
+      ],
+      "sources": [
+        [
+          "security.paloaltonetworks.com",
+          "https://security.paloaltonetworks.com/CVE-2026-0342"
+        ]
+      ],
+      "en": {
+        "title": "PAN-OS SAML flaw CVE-2026-0342 under attack",
+        "desc": "An active SAML profile on affected firewalls or Panorama enables unauthenticated denial of service or unauthorized internal requests; exploit attempts reported.",
+        "status": "Source verified",
+        "tech": "Inventory active SAML profiles and affected releases; Cloud NGFW is unaffected.",
+        "step": "Upgrade to applicable fixed releases or replace active SAML profiles with alternatives, per Palo Alto Networks.",
+        "facts": "Upgrade to applicable fixed releases or replace active SAML profiles with alternatives, per Palo Alto Networks.",
+        "context": "An active SAML profile on affected firewalls or Panorama enables unauthenticated denial of service or unauthorized internal requests; exploit attempts reported.",
+        "checks": [
+          "Inventory active SAML profiles and affected releases; Cloud NGFW is unaffected.",
+          "Upgrade per advisory or switch active services to non-SAML authentication.",
+          "Verify versions, authentication and HA health."
+        ],
+        "take": "Verify versions, authentication and HA health.",
+        "help": "Independent weownit.net guidance",
+        "support": "Apply a staged HA change and verify management isolation and authentication."
+      },
+      "ro": {
+        "title": "PAN-OS: CVE-2026-0342 exploatată",
+        "desc": "Un profil SAML activ pe firewall-uri sau Panorama afectate permite DoS fără autentificare ori cereri interne neautorizate; sunt raportate tentative.",
+        "status": "Sursă verificată",
+        "tech": "Inventariază profilurile SAML active și versiunile afectate; Cloud NGFW nu este afectat.",
+        "step": "Actualizează la versiunile corectate sau înlocuiește profilurile SAML active, conform Palo Alto Networks.",
+        "facts": "Actualizează la versiunile corectate sau înlocuiește profilurile SAML active, conform Palo Alto Networks.",
+        "context": "Un profil SAML activ pe firewall-uri sau Panorama afectate permite DoS fără autentificare ori cereri interne neautorizate; sunt raportate tentative.",
+        "checks": [
+          "Inventariază profilurile SAML active și versiunile afectate; Cloud NGFW nu este afectat.",
+          "Actualizează conform advisory-ului sau schimbă autentificarea activă cu una non-SAML.",
+          "Verifică versiunile, autentificarea și starea HA."
+        ],
+        "take": "Verifică versiunile, autentificarea și starea HA.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Planifică schimbarea HA etapizat și verifică izolarea managementului și autentificarea."
+      },
+      "fr": {
+        "title": "PAN-OS : faille SAML CVE-2026-0342 exploitée",
+        "desc": "Un profil SAML actif sur un pare-feu ou Panorama vulnérable permet un déni de service sans authentification ou des requêtes internes non autorisées ; des tentatives sont signalées.",
+        "status": "Source vérifiée",
+        "tech": "Inventorier les profils SAML actifs et les versions ; Cloud NGFW est épargné.",
+        "step": "Palo Alto Networks recommande les versions corrigées ou des profils alternatifs.",
+        "facts": "Palo Alto Networks recommande les versions corrigées ou des profils alternatifs.",
+        "context": "Un profil SAML actif sur un pare-feu ou Panorama vulnérable permet un déni de service sans authentification ou des requêtes internes non autorisées ; des tentatives sont signalées.",
+        "checks": [
+          "Inventorier les profils SAML actifs et les versions ; Cloud NGFW est épargné.",
+          "Mettre à niveau selon l’avis ou remplacer SAML par une autre authentification.",
+          "Vérifier versions, authentification et état HA."
+        ],
+        "take": "Vérifier versions, authentification et état HA.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Planifier le changement HA et vérifier l’isolation de gestion et l’authentification."
+      }
     }
   ]
 }
