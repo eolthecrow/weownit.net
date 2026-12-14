@@ -37,6 +37,7 @@ async function main(){
        await page.evaluate(n=>{const stage=document.getElementById('bc-journey'),screen=stage.querySelector('.bc-screen'),root=document.body,start=root.scrollTop+stage.getBoundingClientRect().top-root.getBoundingClientRect().top-root.clientTop-parseFloat(getComputedStyle(screen).top);root.scrollTo({top:start+(stage.offsetHeight-screen.offsetHeight)*Math.max(.02,Math.min(.98,n/3)),behavior:'instant'})},i);
        try{await verify(i)}catch(error){console.error('Scene return diagnostic',i,await page.evaluate(()=>{const s=document.querySelector('#bc-journey'),p=s.querySelector('.bc-screen');return {y:scrollY,bodyY:document.body.scrollTop,bodyHeight:document.body.clientHeight,top:s.getBoundingClientRect().top,height:s.offsetHeight,screenHeight:p.offsetHeight,active:s.querySelector('[aria-current=step]')?.dataset.scene,photos:[...s.querySelectorAll('.bc-photo')].map(e=>({opacity:getComputedStyle(e).opacity,height:e.getBoundingClientRect().height})),category:document.querySelector('[data-sb-cat][aria-pressed=true]')?.dataset.sbCat,focus:document.activeElement?.id,phone:s.className}}));throw error}
      }
+     await verify(0); // All four chapter controls must clear the assistant dock before scrolling.
      for(let i=0;i<4;i++)await visit(i);
      assert.ok(await page.evaluate(()=>document.body.scrollTop>100&&window.scrollY===0),'mobile dock uses body scroll, not window');
      for(let i=3;i>=0;i--)await visit(i);

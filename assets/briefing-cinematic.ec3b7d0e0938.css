@@ -132,3 +132,7 @@
   .briefing-page .bc-mobile-list :is(.bc-mobile-skip,.bc-mobile-explore,.bc-mobile-chapter){min-height:50px}
   .briefing-page .bc-phone-cinema .bc-copy #bc-desc{font-size:.92rem}
 }
+/* The scene controller measures the sticky header and subtracts it from the usable height. */
+@media(max-width:780px) and (min-height:540px){
+  .briefing-page[data-sb-view="listing"] .global-header{position:sticky;top:0}
+}
