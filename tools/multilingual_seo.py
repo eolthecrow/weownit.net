@@ -63,36 +63,50 @@ def validate_html(html,url):
             'description':d.metas.get('description'),'hreflang':dict(alternatives),'og_locale':d.metas.get('og:locale'),
             'visible_text_sha256':hashlib.sha256(' '.join(d.text).encode()).hexdigest()}
 
-def audit(url,base,authorization=None,expected_revision=None):
+def audit(url,base,authorization=None,expected_revision=None,revision_deadline=None):
     target=base.rstrip('/')+url.removeprefix('https://weownit.net')
     headers={'User-Agent':'weownit-SEO-validation/1.0'}
     if authorization:headers['Authorization']=authorization
-    for attempt in range(3):
+    deadline=time.monotonic()+60 if revision_deadline is None else revision_deadline
+    attempt=0;fetch_failures=0
+    while True:
+        attempt+=1
         try:
             with urllib.request.urlopen(urllib.request.Request(target,headers=headers),timeout=45) as r:
+                if r.headers.get('X-SEO-Fallback'):
+                    return {'url':url,'checks':{'fetch':False},'attempts':attempt,'error':'Worker asset fallback: '+r.headers['X-SEO-Fallback']}
                 if expected_revision and r.headers.get('X-SEO-Revision') != expected_revision:
-                    raise RuntimeError('Deployment revision has not propagated yet')
+                    if time.monotonic()>=deadline:
+                        return {'url':url,'checks':{'fetch':False},'attempts':attempt,'error':f'Deployment revision did not propagate before deadline: expected {expected_revision}, observed {r.headers.get("X-SEO-Revision")}, ray {r.headers.get("CF-Ray")}'}
+                    time.sleep(2)
+                    continue
                 result=validate_html(r.read().decode(),url)
                 result['checks']['fetch']=True
                 result['checks']['http_200']=r.status==200
                 result['checks']['no_redirect']=r.geturl()==target
                 result['response_headers']={k:r.headers.get(k) for k in ('Content-Language','Cache-Control','X-SEO-Revision','X-Robots-Tag','CF-Cache-Status')}
                 result['url']=url
-                result['attempts']=attempt+1
+                result['attempts']=attempt
                 return result
         except Exception as e:
-            if attempt == 2:return {'url':url,'checks':{'fetch':False},'attempts':3,'error':str(e)}
+            fetch_failures+=1
+            if fetch_failures == 3:return {'url':url,'checks':{'fetch':False},'attempts':attempt,'error':str(e)}
             time.sleep(1)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--base',required=True);p.add_argument('--sitemap',default='sitemap.xml');p.add_argument('--auth-file');p.add_argument('--expected-revision');p.add_argument('--output',required=True);args=p.parse_args()
     urls=[e.text for e in ET.parse(args.sitemap).findall('.//{*}loc')]
     auth=Path(args.auth_file).read_text().strip() if args.auth_file else None
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(lambda u:audit(u,args.base,auth,args.expected_revision),urls))
+    # One readiness deadline for the entire rollout, including queued URLs.
+    # Never retry incorrect SEO once the requested revision is being served.
+    deadline=time.monotonic()+60
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(lambda u:audit(u,args.base,auth,args.expected_revision,deadline),urls))
     keys=sorted({key for row in rows for key in row['checks']})
     summary={key:{'pass':sum(row['checks'].get(key,False) for row in rows),'fail':sum(not row['checks'].get(key,False) for row in rows)} for key in keys}
     report={'timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'base':args.base,'url_count':len(rows),'summary':summary,'rows':rows}
     Path(args.output).write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     print(json.dumps({key:value for key,value in report.items() if key!='rows'},indent=2))
-    if any(v['fail'] for v in summary.values()):raise SystemExit(1)
+    if any(v['fail'] for v in summary.values()):
+        print(json.dumps({'failures':[{'url':row['url'],'error':row.get('error'),'failed_checks':[key for key in keys if not row['checks'].get(key,False)]} for row in rows if not all(row['checks'].values())]},ensure_ascii=False))
+        raise SystemExit(1)
 if __name__=='__main__':main()

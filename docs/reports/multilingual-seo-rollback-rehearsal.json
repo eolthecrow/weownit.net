@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-14T11:15:12.985978+00:00",
+  "path": "/__seo/rollback-6c45b00",
+  "before": {
+    "status": 404,
+    "originHtml": true
+  },
+  "probeRouteId": "db0ce2c5c8c74ccb90aff1b7e99c5eb0",
+  "active": {
+    "status": 404,
+    "workerGuard": true,
+    "cacheControl": "no-store"
+  },
+  "rollback": {
+    "status": 404,
+    "originHtmlRestored": true,
+    "allOriginalRoutesPreserved": true,
+    "remainingRoutes": 0
+  }
+}

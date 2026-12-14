@@ -1,0 +1,333 @@
+{
+  "base": "https://weownit-seo-staging.vlad-network-security.workers.dev",
+  "checks": [
+    {
+      "width": 1440,
+      "language": "en",
+      "path": "/",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "path": "/store.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "path": "/tools.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "path": "/contact.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "path": "/briefing.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "path": "/briefing/20261206-teamcity-cve-2026-136858.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "en",
+      "path": "/servicewatch-how.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "ro",
+      "path": "/",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "ro",
+      "path": "/store.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "ro",
+      "path": "/tools.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "ro",
+      "path": "/contact.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "ro",
+      "path": "/briefing.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "ro",
+      "path": "/briefing/20261206-teamcity-cve-2026-136858.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "ro",
+      "path": "/servicewatch-how.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "path": "/",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "path": "/store.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "path": "/tools.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "path": "/contact.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "path": "/briefing.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "path": "/briefing/20261206-teamcity-cve-2026-136858.html",
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "language": "fr",
+      "path": "/servicewatch-how.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "path": "/",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "path": "/store.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "path": "/tools.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "path": "/contact.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "path": "/briefing.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "path": "/briefing/20261206-teamcity-cve-2026-136858.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "path": "/servicewatch-how.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "ro",
+      "path": "/",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "ro",
+      "path": "/store.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "ro",
+      "path": "/tools.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "ro",
+      "path": "/contact.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "ro",
+      "path": "/briefing.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "ro",
+      "path": "/briefing/20261206-teamcity-cve-2026-136858.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "ro",
+      "path": "/servicewatch-how.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "path": "/",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "path": "/store.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "path": "/tools.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "path": "/contact.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "path": "/briefing.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "path": "/briefing/20261206-teamcity-cve-2026-136858.html",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "language": "fr",
+      "path": "/servicewatch-how.html",
+      "status": "pass"
+    }
+  ],
+  "comparisons": [
+    {
+      "width": 1440,
+      "path": "/",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 1440,
+      "path": "/store.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 1440,
+      "path": "/tools.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 1440,
+      "path": "/contact.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 1440,
+      "path": "/briefing.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 390,
+      "path": "/",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 390,
+      "path": "/store.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 390,
+      "path": "/tools.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 390,
+      "path": "/contact.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    },
+    {
+      "width": 390,
+      "path": "/briefing.html",
+      "heading": "identical",
+      "headingGeometry": "within 1px",
+      "changedPixelPercent": 0
+    }
+  ],
+  "simulatedContact": 6,
+  "simulatedNewsletter": 6,
+  "realEmailsSent": 0,
+  "realPaymentsCreated": 0
+}
