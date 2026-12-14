@@ -11,6 +11,25 @@ HTML='''<!doctype html><html lang="ro"><head><title>Titlu în română</title><m
 class SEOTests(unittest.TestCase):
     def test_correct_initial_html_passes_without_javascript(self):
         self.assertTrue(all(validate_html(HTML,URL)['checks'].values()))
+    def test_public_page_indexing_restrictions_fail(self):
+        for name,value in [('robots','noindex, nofollow'),('ROBOTS','NONE'),('googlebot','NOINDEX'),('bingbot','nofollow')]:
+            with self.subTest(name=name,value=value):
+                html=HTML.replace('</head>',f'<meta name="{name}" content="{value}"></head>')
+                self.assertFalse(validate_html(html,URL)['checks']['indexable_html'])
+        self.assertTrue(validate_html(HTML.replace('</head>','<meta name="robots" content="index, follow"></head>'),URL)['checks']['indexable_html'])
+    def test_embedded_verification_metadata_does_not_block_parent(self):
+        html=HTML.replace('</body>','<iframe srcdoc="&lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;&gt;"></iframe></body>')
+        self.assertTrue(validate_html(html,URL)['checks']['indexable_html'])
+    def test_public_robots_header_fails_but_authenticated_staging_is_allowed(self):
+        @contextmanager
+        def response():
+            yield SimpleNamespace(status=200,geturl=lambda:URL,read=lambda:HTML.encode(),headers={'X-Robots-Tag':'googlebot: NOINDEX, nofollow'})
+        with patch('multilingual_seo.urllib.request.urlopen',side_effect=[response(),response()]):
+            public=audit(URL,'https://weownit.net')
+            private=audit(URL,'https://weownit.net',authorization='Basic test')
+        self.assertFalse(public['checks']['indexable_headers'])
+        self.assertNotIn('indexable_headers',private['checks'])
+        self.assertTrue(private['checks']['indexable_html'])
     def test_english_canonical_on_romanian_response_fails(self):
         result=validate_html(HTML.replace('rel="canonical" href="'+URL,'rel="canonical" href="https://weownit.net/briefing/example.html?lang=en'),URL)
         self.assertFalse(result['checks']['canonical'])

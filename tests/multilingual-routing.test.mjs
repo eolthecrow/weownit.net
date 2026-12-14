@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../seo/worker.mjs';
 
-const manifest={revision:'test-release',pages:['/','/store.html','/briefing/future-story.html'],assets:['/assets/i18n.js','/sitemap.xml']};
+const manifest={revision:'test-release',pages:['/','/store.html','/briefing.html','/briefing/future-story.html'],assets:['/assets/i18n.js','/sitemap.xml']};
 function fixture(vars={}) {
   const reads=[],origin=[];
   return {reads,origin,env:{MODE:'production',PUBLIC_HOST:'weownit.net',STAGING_HOST:'seo-staging.example',
@@ -15,6 +15,20 @@ test('EN RO FR and fallback languages use separate assets, ignoring cookies and 
     const r=await worker.fetch(new Request('https://weownit.net/store.html'+query,{headers:{Cookie:'siteLanguage=ro','Accept-Language':'ro'}}),f.env);
     assert.equal(r.status,200);assert.equal(r.headers.get('Content-Language'),language);
     assert.equal(await r.text(),'asset:/__localized/'+file+'/store.html');assert.equal(r.headers.get('Cache-Control'),'no-store');
+  }
+});
+test('home and briefing reloads never reuse stale browser validators across deployments',async()=>{
+  for(const path of ['/','/index.html','/briefing.html','/briefing/future-story.html']){
+    for(const language of ['en','ro','fr']){
+      const f=fixture({MANIFEST:{...manifest,revision:'new-release'}});
+      const response=await worker.fetch(new Request('https://weownit.net'+path+'?lang='+language+'&reload=1',{headers:{'Cache-Control':'no-cache','If-None-Match':'"old"','If-Modified-Since':'Mon, 01 Jan 2024 00:00:00 GMT'}}),f.env);
+      assert.equal(response.status,200);assert.equal(response.headers.get('Cache-Control'),'no-store');
+      assert.equal(response.headers.get('ETag'),null);assert.equal(response.headers.get('Last-Modified'),null);
+      assert.equal(response.headers.get('X-SEO-Revision'),'new-release');
+      assert.equal(response.headers.get('Content-Language'),language);
+      assert.equal(response.headers.get('X-Robots-Tag'),null);
+      assert.equal(new URL(f.reads[0]).search,'');
+    }
   }
 });
 test('new sitemap article paths need no hand-maintained router entry',async()=>{
