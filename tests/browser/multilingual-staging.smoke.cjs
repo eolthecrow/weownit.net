@@ -54,6 +54,8 @@ async function main(){
           const downloaded=page.waitForEvent('download');await page.locator('#download').click();assert((await downloaded).suggestedFilename().endsWith('.json'));
         }
         if(pathname==='/'){
+          await page.locator('.rd-header .join').click();
+          await page.locator('#newsletter-form').waitFor({state:'visible'});
           await page.locator('#newsletter-form input[name="email"]').fill('seo-validation@example.com');
           await page.locator('#newsletter-form input[name="consent"]').check();
           await page.locator('#newsletter-form button[type="submit"]').click();
