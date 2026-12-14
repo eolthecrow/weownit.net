@@ -50,3 +50,13 @@
   .briefing-page .sb-prose{font-size:1rem;line-height:1.75;overflow-wrap:anywhere}
   .briefing-page .sb-prose h2,.briefing-page .sb-support,.briefing-page .sb-sources,.briefing-page .sb-card[id]{scroll-margin-top:6rem}
 }
+
+/* Apply the homepage content scale only to the Briefing index, articles and footer. */
+.briefing-page .sb-wrap{zoom:.9}
+.briefing-page .sb-prose{font-size:1rem;line-height:1.75}
+.briefing-page .sb-wrap :is(.sb-meta,.sb-byline,.sb-result-count){font-size:.75rem}
+@media(max-width:780px){
+  .briefing-page .sb-wrap :is(.sb-filters button,.sb-priorities a,.sb-card-action summary,.sb-read,.sb-back,.sb-button){min-height:50px}
+  .briefing-page .sb-search-label input{font-size:18px;min-height:54px}
+  .briefing-page .sb-wrap .sb-summary{font-size:1rem}
+}

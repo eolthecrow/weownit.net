@@ -4,6 +4,12 @@ const {chromium,webkit,devices}=require(process.env.WIT_PLAYWRIGHT_MODULE||'play
 const root=path.resolve(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{try{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep))throw Error('outside root');const bytes=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes)}catch(_){res.writeHead(404);res.end('Not found')}});
+async function checkScale(page,selectors){
+ for(const selector of selectors){
+  const scale=await page.locator(selector).evaluate(el=>parseFloat(getComputedStyle(el).zoom));
+  assert.ok(Math.abs(scale-.9)<.001,selector+' scale '+scale);
+ }
+}
 async function main(){
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
  try{
@@ -17,6 +23,8 @@ async function main(){
      await page.goto(base+'/briefing.html?lang='+lang);
      await page.waitForFunction(()=>document.documentElement.classList.contains('va-mobile-dock')&&getComputedStyle(document.body).overflowY==='auto');
      await page.locator('#bc-journey.bc-phone-cinema').waitFor({state:'visible'});
+     await checkScale(page,['.bc-copy','main.sb-wrap','.sb-footer']);
+     assert.ok(await page.locator('.bc-explore').evaluate(el=>el.getBoundingClientRect().height>=44));
      assert.equal(await page.locator('.bc-mobile-list').isVisible(),false);
      assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
      await page.waitForFunction(()=>[...document.querySelectorAll('.bc-photo')].every(i=>i.complete&&i.naturalWidth>0));
@@ -29,6 +37,7 @@ async function main(){
        await page.evaluate(n=>{const stage=document.getElementById('bc-journey'),screen=stage.querySelector('.bc-screen'),root=document.body,start=root.scrollTop+stage.getBoundingClientRect().top-root.getBoundingClientRect().top-root.clientTop-parseFloat(getComputedStyle(screen).top);root.scrollTo({top:start+(stage.offsetHeight-screen.offsetHeight)*Math.max(.02,Math.min(.98,n/3)),behavior:'instant'})},i);
        try{await verify(i)}catch(error){console.error('Scene return diagnostic',i,await page.evaluate(()=>{const s=document.querySelector('#bc-journey'),p=s.querySelector('.bc-screen');return {y:scrollY,bodyY:document.body.scrollTop,bodyHeight:document.body.clientHeight,top:s.getBoundingClientRect().top,height:s.offsetHeight,screenHeight:p.offsetHeight,active:s.querySelector('[aria-current=step]')?.dataset.scene,photos:[...s.querySelectorAll('.bc-photo')].map(e=>({opacity:getComputedStyle(e).opacity,height:e.getBoundingClientRect().height})),category:document.querySelector('[data-sb-cat][aria-pressed=true]')?.dataset.sbCat,focus:document.activeElement?.id,phone:s.className}}));throw error}
      }
+     await verify(0); // All four chapter controls must clear the assistant dock before scrolling.
      for(let i=0;i<4;i++)await visit(i);
      assert.ok(await page.evaluate(()=>document.body.scrollTop>100&&window.scrollY===0),'mobile dock uses body scroll, not window');
      for(let i=3;i>=0;i--)await visit(i);
@@ -42,6 +51,7 @@ async function main(){
      assert.equal(await page.locator('.bc-mobile-photo').count(),4);
      assert.equal(await page.locator('.bc-screen').isVisible(),false);
      await page.locator('[data-sb-cat="0"]').tap();
+     assert.ok(await page.locator('#sb-search').evaluate(el=>el.getBoundingClientRect().height>=44));
      await page.locator('#sb-search').fill('Microsoft');
      await page.waitForFunction(()=>document.querySelector('#sb-search').value==='Microsoft');
      await page.locator('#sb-search').fill('');
@@ -56,6 +66,7 @@ async function main(){
      const link=page.locator('.sb-feature .sb-read').first();
      const href=await link.getAttribute('href');
      await link.tap();await page.waitForURL(u=>u.pathname.endsWith(href.split('?')[0]));
+     await checkScale(page,['main.sb-wrap','.sb-footer']);
      assert.ok(await page.locator('.sb-prose').isVisible());
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
      assert.deepEqual(errors,[]);
@@ -68,6 +79,7 @@ async function main(){
   const browser=await chromium.launch({headless:true});
   try{const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());const page=await ctx.newPage();await page.goto(base+'/briefing.html?lang=en');await page.locator('#bc-journey').waitFor({state:'visible'});
    assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
+   await checkScale(page,['.bc-copy','main.sb-wrap','.sb-footer']);
    assert.equal(await page.locator('.bc-copy').evaluate(el=>getComputedStyle(el).position),'absolute');
    assert.ok(await page.locator('.bc-play').isVisible());
    assert.equal(await page.locator('.bc-mobile-list').isVisible(),false);
