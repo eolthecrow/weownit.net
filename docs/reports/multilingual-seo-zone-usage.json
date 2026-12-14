@@ -1,0 +1,162 @@
+{
+  "source": "Cloudflare GraphQL httpRequests1dGroups, all zone hosts",
+  "period": "2026-12-01 through partial 2026-12-14",
+  "zoneRequests": 41526,
+  "conservativeMonthlyProjection": 95356,
+  "maximumObservedDailyRequests": 5704,
+  "requestAllowanceStandard": 10000000,
+  "projectionAssumption": "Conservatively count every zone request as an added Worker invocation although only apex is routed; add existing account Worker traffic separately. Future traffic can change.",
+  "raw": {
+    "data": {
+      "viewer": {
+        "zones": [
+          {
+            "httpRequests1dGroups": [
+              {
+                "dimensions": {
+                  "date": "2026-12-04"
+                },
+                "sum": {
+                  "bytes": 14685916,
+                  "cachedRequests": 125,
+                  "requests": 1678
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-08"
+                },
+                "sum": {
+                  "bytes": 30051251,
+                  "cachedRequests": 237,
+                  "requests": 2517
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-14"
+                },
+                "sum": {
+                  "bytes": 10532926,
+                  "cachedRequests": 141,
+                  "requests": 688
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-05"
+                },
+                "sum": {
+                  "bytes": 9943468,
+                  "cachedRequests": 11,
+                  "requests": 1026
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-01"
+                },
+                "sum": {
+                  "bytes": 25450371,
+                  "cachedRequests": 121,
+                  "requests": 4269
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-11"
+                },
+                "sum": {
+                  "bytes": 52454801,
+                  "cachedRequests": 396,
+                  "requests": 3374
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-10"
+                },
+                "sum": {
+                  "bytes": 19963502,
+                  "cachedRequests": 27,
+                  "requests": 1876
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-02"
+                },
+                "sum": {
+                  "bytes": 31121825,
+                  "cachedRequests": 114,
+                  "requests": 3489
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-06"
+                },
+                "sum": {
+                  "bytes": 12835316,
+                  "cachedRequests": 18,
+                  "requests": 2360
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-13"
+                },
+                "sum": {
+                  "bytes": 22912005,
+                  "cachedRequests": 70,
+                  "requests": 3258
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-07"
+                },
+                "sum": {
+                  "bytes": 41816991,
+                  "cachedRequests": 405,
+                  "requests": 5113
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-03"
+                },
+                "sum": {
+                  "bytes": 51770256,
+                  "cachedRequests": 344,
+                  "requests": 5704
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-09"
+                },
+                "sum": {
+                  "bytes": 26023751,
+                  "cachedRequests": 399,
+                  "requests": 2953
+                }
+              },
+              {
+                "dimensions": {
+                  "date": "2026-12-12"
+                },
+                "sum": {
+                  "bytes": 27986743,
+                  "cachedRequests": 160,
+                  "requests": 3221
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  }
+}

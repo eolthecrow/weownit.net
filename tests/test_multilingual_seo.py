@@ -32,4 +32,40 @@ class SEOTests(unittest.TestCase):
             result=audit(URL,'https://weownit.net',expected_revision='current')
         self.assertEqual(result['attempts'],2)
         self.assertTrue(all(result['checks'].values()))
+    def test_route_propagation_can_outlast_three_initial_responses(self):
+        @contextmanager
+        def response(revision):
+            yield SimpleNamespace(status=200,geturl=lambda:URL,read=lambda:HTML.encode(),headers={'X-SEO-Revision':revision})
+        with patch('multilingual_seo.urllib.request.urlopen',side_effect=[response('previous') for _ in range(5)]+[response('current')]),patch('multilingual_seo.time.sleep'):
+            result=audit(URL,'https://weownit.net',expected_revision='current')
+        self.assertEqual(result['attempts'],6)
+        self.assertTrue(all(result['checks'].values()))
+    def test_current_revision_with_wrong_canonical_fails_without_readiness_retries(self):
+        @contextmanager
+        def response():
+            yield SimpleNamespace(status=200,geturl=lambda:URL,read=lambda:HTML.replace('rel="canonical"','rel="wrong"').encode(),headers={'X-SEO-Revision':'current'})
+        with patch('multilingual_seo.urllib.request.urlopen',return_value=response()) as fetch,patch('multilingual_seo.time.sleep') as sleep:
+            result=audit(URL,'https://weownit.net',expected_revision='current')
+        self.assertFalse(result['checks']['canonical'])
+        self.assertEqual(fetch.call_count,1)
+        sleep.assert_not_called()
+    def test_revision_deadline_is_shared_and_does_not_restart_for_later_urls(self):
+        @contextmanager
+        def response():
+            yield SimpleNamespace(status=200,geturl=lambda:URL,read=lambda:HTML.encode(),headers={})
+        with patch('multilingual_seo.urllib.request.urlopen',return_value=response()),patch('multilingual_seo.time.sleep') as sleep:
+            result=audit(URL,'https://weownit.net',expected_revision='current',revision_deadline=0)
+        self.assertFalse(result['checks']['fetch'])
+        self.assertIn('revision',result['error'].lower())
+        sleep.assert_not_called()
+    def test_origin_asset_fallback_is_not_mistaken_for_route_propagation(self):
+        @contextmanager
+        def response():
+            yield SimpleNamespace(status=200,geturl=lambda:URL,read=lambda:HTML.encode(),headers={'X-SEO-Fallback':'origin'})
+        with patch('multilingual_seo.urllib.request.urlopen',return_value=response()) as fetch,patch('multilingual_seo.time.sleep') as sleep:
+            result=audit(URL,'https://weownit.net',expected_revision='current')
+        self.assertFalse(result['checks']['fetch'])
+        self.assertIn('fallback',result['error'].lower())
+        self.assertEqual(fetch.call_count,1)
+        sleep.assert_not_called()
 if __name__=='__main__':unittest.main()

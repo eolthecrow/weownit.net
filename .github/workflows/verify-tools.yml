@@ -163,7 +163,7 @@ jobs:
       - name: Back up the current SEO route and deployment
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python3 tools/seo_release.py backup --output /tmp/seo-production-before.json
+        run: python3 tools/seo_release.py backup --output seo/.generated/production-before.json
       - name: Deploy the already validated release on the apex only
         id: activate
         env:
@@ -179,4 +179,12 @@ jobs:
         if: failure() && steps.activate.outcome == 'failure'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python3 tools/seo_release.py rollback --backup /tmp/seo-production-before.json
+        run: python3 tools/seo_release.py rollback --backup seo/.generated/production-before.json
+      - name: Preserve live acceptance and rollback evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: multilingual-production-evidence-${{ github.run_attempt }}
+          path: seo/.generated/production-*.json
+          if-no-files-found: ignore
+          retention-days: 30
