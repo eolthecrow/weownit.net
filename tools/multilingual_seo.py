@@ -5,6 +5,7 @@ import datetime
 import hashlib
 from html.parser import HTMLParser
 import json
+import re
 import time
 from pathlib import Path
 import urllib.request
@@ -16,9 +17,13 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.lang=None; self.metas={}; self.links=[]; self.title=''; self.h1=''; self.text=[]
         self.skip=0; self.in_title=False; self.in_h1=False; self.schemas=[]; self.schema=None
+        self.in_head=False; self.robots=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='html':self.lang=a.get('lang')
+        if tag=='head':self.in_head=True
+        if tag=='meta' and self.in_head and a.get('name','').lower() in ('robots','googlebot','bingbot'):
+            self.robots.append(a.get('content',''))
         if tag=='link':self.links.append(a)
         if tag=='meta':self.metas.setdefault(a.get('property',a.get('name','')),[]).append(a.get('content',''))
         if tag=='title':self.in_title=True
@@ -26,6 +31,7 @@ class Document(HTMLParser):
         if tag in ('script','style'):self.skip+=1
         if tag=='script' and a.get('type')=='application/ld+json':self.schema=''
     def handle_endtag(self,tag):
+        if tag=='head':self.in_head=False
         if tag=='title':self.in_title=False
         if tag=='h1':self.in_h1=False
         if tag in ('script','style'):self.skip=max(0,self.skip-1)
@@ -36,6 +42,10 @@ class Document(HTMLParser):
         if self.in_title:self.title+=data
         if self.in_h1:self.h1+=data
         if data.strip():self.text.append(data.strip())
+
+def permits_indexing(directives):
+    # Reject indexing restrictions on public documents, not in iframe markup.
+    return not any(re.search(r'\b(?:noindex|nofollow|none)\b', value, re.I) for value in directives)
 
 def validate_html(html,url):
     d=Document();d.feed(html)
@@ -51,7 +61,7 @@ def validate_html(html,url):
             if data.get('@type') in ('Article','CollectionPage','WebPage'):
                 schema_valid &= data.get('url')==url and data.get('inLanguage')==language
     except (ValueError,TypeError,AttributeError):schema_valid=False
-    checks={'canonical':canonical==[url], 'html_lang':d.lang==language,
+    checks={'indexable_html':permits_indexing(d.robots), 'canonical':canonical==[url], 'html_lang':d.lang==language,
             'hreflang':sorted(alternatives)==sorted(expected),
             'og_url':d.metas.get('og:url')==[url],
             'og_locale':d.metas.get('og:locale')==[{'en':'en_GB','ro':'ro_RO','fr':'fr_FR'}.get(language)],
@@ -60,7 +70,7 @@ def validate_html(html,url):
             'og_description':d.metas.get('og:description')==d.metas.get('description'),
             'content':bool(d.h1.strip()), 'structured_data':bool(schema_valid)}
     return {'checks':checks,'canonical':canonical,'html_lang':d.lang,'title':d.title,'h1':d.h1,
-            'description':d.metas.get('description'),'hreflang':dict(alternatives),'og_locale':d.metas.get('og:locale'),
+            'robots':d.robots,'description':d.metas.get('description'),'hreflang':dict(alternatives),'og_locale':d.metas.get('og:locale'),
             'visible_text_sha256':hashlib.sha256(' '.join(d.text).encode()).hexdigest()}
 
 def audit(url,base,authorization=None,expected_revision=None,revision_deadline=None):
@@ -84,6 +94,10 @@ def audit(url,base,authorization=None,expected_revision=None,revision_deadline=N
                 result['checks']['fetch']=True
                 result['checks']['http_200']=r.status==200
                 result['checks']['no_redirect']=r.geturl()==target
+                # Authenticated private staging intentionally uses X-Robots-Tag.
+                if not authorization:
+                    directives=r.headers.get_all('X-Robots-Tag',[]) if hasattr(r.headers,'get_all') else [r.headers.get('X-Robots-Tag','')]
+                    result['checks']['indexable_headers']=permits_indexing(directives)
                 result['response_headers']={k:r.headers.get(k) for k in ('Content-Language','Cache-Control','X-SEO-Revision','X-Robots-Tag','CF-Cache-Status')}
                 result['url']=url
                 result['attempts']=attempt
