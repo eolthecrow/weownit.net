@@ -113,7 +113,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    await page.locator('#sb-results a[href*="briefing/gheist-github-actions.html"]').first().click();await page.waitForURL('**/briefing/gheist-github-actions.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('h1').innerText(),gheist[lang].title);await geometry(page);
    const next=lang==='fr'?'ro':'fr';await page.locator('[data-lang="'+next+'"]').click();assert.equal(await page.locator('h1').innerText(),gheist[next].title);assert.ok((await page.locator('.sb-support .sb-button').getAttribute('href')).includes('lang='+next));assert.ok((await page.locator('link[rel=canonical]').getAttribute('href')).includes('/briefing/gheist-github-actions.html?lang='+next));await geometry(page);
    const menu=page.locator('[data-nav-toggle]');if(await menu.isVisible()){await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await geometry(page);await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');}
-   await page.goto(base+'/index.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('#sb-home-cards .sb-card').count(),featuredCount);assert.equal(await page.locator('#sb-home-title').innerText(),data.ui[lang].homeNews);assert.ok(!(await page.locator('#sb-home-cards').innerText()).includes('Akira'));assert.equal(await page.locator('#rd-root').count(),1);
+   await page.goto(base+'/index.html?lang='+lang);await page.waitForFunction(l=>document.documentElement.lang===l,lang);assert.equal(await page.locator('#sb-home-cards .sb-card').count(),featuredCount);assert.equal(await page.locator('#rd-root').count(),1);
    // One cinematic, one sample and one service or resource view across breakpoints.
    assert.equal(await page.locator('#rd-root .rd-brand img').getAttribute('src'),'assets/va-symbol.svg?v=2');
    assert.equal(await page.locator('.f-journey').count(),1);
@@ -184,6 +184,7 @@ async function main(){await new Promise(r=>server.listen(0,'127.0.0.1',r));const
    assert.equal(await page.locator('.book-details:visible').count(),1);
    await page.locator('.weekly-stories summary').click();
    assert.equal(await page.locator('#sb-home-cards').isVisible(),true);
+   assert.equal(await page.locator('#sb-home-title').innerText(),data.ui[lang].homeNews);assert.ok(!(await page.locator('#sb-home-cards').innerText()).includes('Akira'));
    await page.locator('.dispatch a.join').click();
    await page.locator('#newsletter-form').waitFor({state:'visible'});
    assert.equal(await page.locator('#newsletter-form [name=consent]').isChecked(),false);
