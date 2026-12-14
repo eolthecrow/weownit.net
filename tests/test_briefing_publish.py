@@ -299,6 +299,25 @@ class PublishTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in publisher.update.call_args_list], ["deploying", "failed"])
         self.assertEqual(publisher.results, {STORY["id"]: "deploy_failed"})
 
+    def test_enabled_seo_release_failure_keeps_dashboard_unpublished(self):
+        publisher = self.make_publisher()
+        publisher.runner = Mock(return_value={"ids": [STORY["id"]], "stories": [STORY]})
+        publisher.update = Mock()
+        publisher.main_sha = Mock(return_value="a" * 40)
+        publisher.document = Mock(side_effect=[({"articles": []}, "d" * 40),({"articles": [article()]}, "e" * 40)])
+        publisher.stage = Mock(return_value=[article()])
+        publisher.open_publication_records = Mock(return_value=[])
+        publisher.build_and_merge = Mock(return_value="b" * 40)
+        def jobs(workflow,sha,event,names,*args):
+            if names == ("seo-production",):
+                raise PublishFailure("deploy_failed")
+        publisher.required_jobs = Mock(side_effect=jobs)
+        publisher.verify_public = Mock()
+        with patch.dict("briefing_publish.os.environ",{"SEO_PRODUCTION_ENABLED":"true"}):
+            with self.assertRaises(PublishFailure):publisher.execute()
+        publisher.verify_public.assert_not_called()
+        self.assertEqual(publisher.update.call_args.args[0],"failed")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,5033 @@
+{
+  "timestamp": "2026-12-09T14:54:31.143679+00:00",
+  "base": "https://weownit-seo-staging.vlad-network-security.workers.dev",
+  "url_count": 108,
+  "summary": {
+    "canonical": {
+      "pass": 108,
+      "fail": 0
+    },
+    "content": {
+      "pass": 108,
+      "fail": 0
+    },
+    "description": {
+      "pass": 108,
+      "fail": 0
+    },
+    "fetch": {
+      "pass": 108,
+      "fail": 0
+    },
+    "hreflang": {
+      "pass": 108,
+      "fail": 0
+    },
+    "html_lang": {
+      "pass": 108,
+      "fail": 0
+    },
+    "http_200": {
+      "pass": 108,
+      "fail": 0
+    },
+    "no_redirect": {
+      "pass": 108,
+      "fail": 0
+    },
+    "og_description": {
+      "pass": 108,
+      "fail": 0
+    },
+    "og_locale": {
+      "pass": 108,
+      "fail": 0
+    },
+    "og_title": {
+      "pass": 108,
+      "fail": 0
+    },
+    "og_url": {
+      "pass": 108,
+      "fail": 0
+    },
+    "structured_data": {
+      "pass": 108,
+      "fail": 0
+    },
+    "title": {
+      "pass": 108,
+      "fail": 0
+    }
+  },
+  "rows": [
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Network Security Services, Tools & Toolkits | weownit.net",
+      "h1": "Network expertise. Security insights. Practical tools.Network expertise. Security insights. Practical tools.Expertiză în rețele. Perspective de securitate. Instrumente practice.Expertise réseau. Analyses de sécurité. Outils pratiques.",
+      "description": [
+        "Network security consulting, practical tools and digital toolkits for assessing exposure, hardening firewalls and designing secure networks."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/?lang=en",
+        "ro": "https://weownit.net/?lang=ro",
+        "fr": "https://weownit.net/?lang=fr",
+        "x-default": "https://weownit.net/?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "9dccf4c10050a2d6303a56548a7e55f7e471a08e3364856e0d8fdef2af793083",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Securitatea rețelelor: servicii, instrumente și kituri | weownit.net",
+      "h1": "Expertiză în rețele. Perspective de securitate. Instrumente practice.Network expertise. Security insights. Practical tools.Expertiză în rețele. Perspective de securitate. Instrumente practice.Expertise réseau. Analyses de sécurité. Outils pratiques.",
+      "description": [
+        "Consultanță, instrumente și kituri digitale pentru evaluarea expunerii, securizarea firewallurilor și proiectarea rețelelor."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/?lang=en",
+        "ro": "https://weownit.net/?lang=ro",
+        "fr": "https://weownit.net/?lang=fr",
+        "x-default": "https://weownit.net/?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "481e0b7da23c16bb4dba1b0f75851997a8c75f67100ea633fdec3091fdab88e5",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Sécurité réseau : services, outils et kits | weownit.net",
+      "h1": "Expertise réseau. Analyses de sécurité. Outils pratiques.Network expertise. Security insights. Practical tools.Expertiză în rețele. Perspective de securitate. Instrumente practice.Expertise réseau. Analyses de sécurité. Outils pratiques.",
+      "description": [
+        "Conseil, outils et kits numériques pour évaluer l’exposition, durcir les pare-feu et concevoir des réseaux sécurisés."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/?lang=en",
+        "ro": "https://weownit.net/?lang=ro",
+        "fr": "https://weownit.net/?lang=fr",
+        "x-default": "https://weownit.net/?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "440c6eb20652cc022200fee2ca87c72bfc0306f448e040e7e8538f0b122b9e1b",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/about.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "About Vladimir Arjoca | weownit.net",
+      "h1": "Vladimir Arjoca.",
+      "description": [
+        "About Vladimir Arjoca — network and security engineer with 10+ years of experience across enterprise and service-provider networks."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/about.html?lang=en",
+        "ro": "https://weownit.net/about.html?lang=ro",
+        "fr": "https://weownit.net/about.html?lang=fr",
+        "x-default": "https://weownit.net/about.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "ac227d99ca83217302d401a230b686fcdb1bd163899a7db4ef9657ca007a426d",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/about.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/about.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Despre Vladimir Arjoca | weownit.net",
+      "h1": "Vladimir Arjoca.",
+      "description": [
+        "Despre Vladimir Arjoca — inginer de rețele și securitate, cu peste 10 ani de experiență în rețele enterprise și de operator."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/about.html?lang=en",
+        "ro": "https://weownit.net/about.html?lang=ro",
+        "fr": "https://weownit.net/about.html?lang=fr",
+        "x-default": "https://weownit.net/about.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "2d0daa9191e69da233d5d6f07d4a316cb99aaf558684adb972aaa6ee9d1c78d1",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/about.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/about.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "À propos de Vladimir Arjoca | weownit.net",
+      "h1": "Vladimir Arjoca.",
+      "description": [
+        "À propos de Vladimir Arjoca — ingénieur réseaux et sécurité avec plus de 10 ans d’expérience dans les réseaux d’entreprise et d’opérateurs."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/about.html?lang=en",
+        "ro": "https://weownit.net/about.html?lang=ro",
+        "fr": "https://weownit.net/about.html?lang=fr",
+        "x-default": "https://weownit.net/about.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "e91d369952f0aba438d259d018f4f5818ccf42d3bf3c9d2208a5c7a5f9f47fae",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/about.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/contact.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "About & Contact | weownit.net",
+      "h1": "Vladimir Arjoca.",
+      "description": [
+        "Contact Vladimir Arjoca about network security, incident response, firewall reviews, troubleshooting, and automation."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/contact.html?lang=en",
+        "ro": "https://weownit.net/contact.html?lang=ro",
+        "fr": "https://weownit.net/contact.html?lang=fr",
+        "x-default": "https://weownit.net/contact.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "8de907f4c3303b9e30a91f29447b6e8c8f45c4578183a9cb8a5da063304b3818",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/contact.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/contact.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Despre și contact | weownit.net",
+      "h1": "Vladimir Arjoca.",
+      "description": [
+        "Contactează-l pe Vladimir Arjoca pentru securitatea rețelelor, răspuns la incidente, evaluarea firewallurilor, depanare și automatizare."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/contact.html?lang=en",
+        "ro": "https://weownit.net/contact.html?lang=ro",
+        "fr": "https://weownit.net/contact.html?lang=fr",
+        "x-default": "https://weownit.net/contact.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "77b0657517ae6ae5338d807f4d8b1d606326a3dcafcaf9cfa33ce0dedf6789b5",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/contact.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/contact.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "À propos et contact | weownit.net",
+      "h1": "Vladimir Arjoca.",
+      "description": [
+        "Contactez Vladimir Arjoca pour la sécurité réseau, la réponse aux incidents, la revue des pare-feu, le dépannage et l’automatisation."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/contact.html?lang=en",
+        "ro": "https://weownit.net/contact.html?lang=ro",
+        "fr": "https://weownit.net/contact.html?lang=fr",
+        "x-default": "https://weownit.net/contact.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "da39b5ab3e6bb5fd49db4b8270bb2262e6dcae94908589d601b195fdc86690b2",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/contact.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/privacy.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Privacy notice — weownit.net",
+      "h1": "Privacy notice",
+      "description": [
+        "How weownit.net handles enquiries, bookings, Briefing emails, AI questions and Stripe purchases, and how to exercise your privacy rights."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/privacy.html?lang=en",
+        "ro": "https://weownit.net/privacy.html?lang=ro",
+        "fr": "https://weownit.net/privacy.html?lang=fr",
+        "x-default": "https://weownit.net/privacy.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "eacf6aa5e64238cd27c83768b5418d75441b426cd7afdb37ef5021770050c3d3",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/privacy.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/privacy.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Informare privind confidențialitatea — weownit.net",
+      "h1": "Informare privind confidențialitatea",
+      "description": [
+        "Cum prelucrează weownit.net datele din solicitări, programări, abonări la Briefing, întrebări pentru AI și achiziții prin Stripe. Află ce drepturi ai."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/privacy.html?lang=en",
+        "ro": "https://weownit.net/privacy.html?lang=ro",
+        "fr": "https://weownit.net/privacy.html?lang=fr",
+        "x-default": "https://weownit.net/privacy.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "298f499ca1634a4a1de412ae364bda17f2b78d07819e7860c938ab0ab22ffc82",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/privacy.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/privacy.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Notice de confidentialité — weownit.net",
+      "h1": "Notice de confidentialité",
+      "description": [
+        "Comment weownit.net traite vos demandes, réservations, abonnements au Briefing, questions à l’IA et achats via Stripe, et comment exercer vos droits."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/privacy.html?lang=en",
+        "ro": "https://weownit.net/privacy.html?lang=ro",
+        "fr": "https://weownit.net/privacy.html?lang=fr",
+        "x-default": "https://weownit.net/privacy.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "a5d8aa2a576135baf26717c1e962ce8d23081f58f3cddb91a4a01ea2b33e0bf7",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/privacy.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/schedule.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Book a Network Security Consultation | weownit.net",
+      "h1": "30-MinuteNetwork & Security Consultation.",
+      "description": [
+        "Schedule a 30-minute Network & Security Consultation with Vladimir Arjoca."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/schedule.html?lang=en",
+        "ro": "https://weownit.net/schedule.html?lang=ro",
+        "fr": "https://weownit.net/schedule.html?lang=fr",
+        "x-default": "https://weownit.net/schedule.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "b50ad7dada9c0a2fcba55809a8bd441e2f514f5e4700c33262a11acd9a207f4e",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/schedule.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/schedule.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Programează o consultație de securitate a rețelelor | weownit.net",
+      "h1": "Consultanță Network & Securityde 30 de minute.",
+      "description": [
+        "Programează o consultație de 30 de minute despre rețele și securitate cu Vladimir Arjoca."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/schedule.html?lang=en",
+        "ro": "https://weownit.net/schedule.html?lang=ro",
+        "fr": "https://weownit.net/schedule.html?lang=fr",
+        "x-default": "https://weownit.net/schedule.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "f31335e62dc9b2d66aaa1d8a73b544976fb00ce323160ed0343bb133a258e346",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/schedule.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/schedule.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Réserver une consultation en sécurité réseau | weownit.net",
+      "h1": "Consultation réseau & sécuritéde 30 minutes.",
+      "description": [
+        "Réservez une consultation de 30 minutes sur les réseaux et la sécurité avec Vladimir Arjoca."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/schedule.html?lang=en",
+        "ro": "https://weownit.net/schedule.html?lang=ro",
+        "fr": "https://weownit.net/schedule.html?lang=fr",
+        "x-default": "https://weownit.net/schedule.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "6fc4dff9d7b46e09c44ba7b72a008ad5a0b944d3616be2fa583372ed23cffc7e",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/schedule.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/store.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Security Toolkits | weownit.net",
+      "h1": "Network & SecurityGuides & Playbooks.",
+      "description": [
+        "Digital network and cybersecurity toolkits, templates, and practical resources by Vladimir Arjoca."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/store.html?lang=en",
+        "ro": "https://weownit.net/store.html?lang=ro",
+        "fr": "https://weownit.net/store.html?lang=fr",
+        "x-default": "https://weownit.net/store.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "4a41e2e1b088d58f7d4df5b9fcc36f75984454b0b0a01ca7df1963d3697d0af6",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/store.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/store.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Kituri de securitate | weownit.net",
+      "h1": "Rețele și securitateGhiduri și proceduri.",
+      "description": [
+        "Pachete, șabloane și resurse digitale pentru rețele și securitate cibernetică, realizate de Vladimir Arjoca."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/store.html?lang=en",
+        "ro": "https://weownit.net/store.html?lang=ro",
+        "fr": "https://weownit.net/store.html?lang=fr",
+        "x-default": "https://weownit.net/store.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "d0c5f496525b1f014d8bdf68507a028dfc526a5c3404855f255408b8371c0d68",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/store.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/store.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Kits de cybersécurité | weownit.net",
+      "h1": "Réseaux & cybersécuritéGuides & procédures.",
+      "description": [
+        "Kits, modèles et ressources numériques pour les réseaux et la cybersécurité, proposés par Vladimir Arjoca."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/store.html?lang=en",
+        "ro": "https://weownit.net/store.html?lang=ro",
+        "fr": "https://weownit.net/store.html?lang=fr",
+        "x-default": "https://weownit.net/store.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "f5052b73109562a3792cd54a78f8bf367821798af01f1ad064252b9f11d06db3",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/store.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/tools.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Tools — weownit.net",
+      "h1": "Checks with a clear purpose.",
+      "description": [
+        "Web-Check, CVE Risk Lens and local exposure comparisons with traceable sources, coverage limits and next actions."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/tools.html?lang=en",
+        "ro": "https://weownit.net/tools.html?lang=ro",
+        "fr": "https://weownit.net/tools.html?lang=fr",
+        "x-default": "https://weownit.net/tools.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "1116b8112c6a0b10526b729899693b8c059ce76da126b5e7104f2b894886d60b",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/tools.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/tools.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Instrumente — weownit.net",
+      "h1": "Verificări cu un scop clar.",
+      "description": [
+        "Web-Check, CVE Risk Lens și comparații locale ale expunerii, cu surse, limite și pași următori."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/tools.html?lang=en",
+        "ro": "https://weownit.net/tools.html?lang=ro",
+        "fr": "https://weownit.net/tools.html?lang=fr",
+        "x-default": "https://weownit.net/tools.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "48e4c8cbfb0a69f82859e9ab6b2749b2c1dadde78b5f8ef70b19277caaf1fb73",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/tools.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/tools.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Outils — weownit.net",
+      "h1": "Des vérifications ciblées.",
+      "description": [
+        "Web-Check, CVE Risk Lens et comparaisons locales de l’exposition : sources, limites et prochaines actions."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/tools.html?lang=en",
+        "ro": "https://weownit.net/tools.html?lang=ro",
+        "fr": "https://weownit.net/tools.html?lang=fr",
+        "x-default": "https://weownit.net/tools.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "9afc8881b2c2909be2e22c1d6ea40770a4c1514948c77b9c2e05d567893cd87b",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/tools.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Security Briefing — weownit.net",
+      "h1": "Current threats. Practical action.",
+      "description": [
+        "Cybersecurity news and research: vulnerabilities, ransomware, identity, cloud and software supply chains. Reported facts, practical checks and remediation you can validate."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing.html?lang=en",
+        "ro": "https://weownit.net/briefing.html?lang=ro",
+        "fr": "https://weownit.net/briefing.html?lang=fr",
+        "x-default": "https://weownit.net/briefing.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "965d3998775c8cf73cd896d650057797f45dbc05cc90e4c981285ebf365d99dd",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Security Briefing — weownit.net",
+      "h1": "Amenințări actuale. Acțiuni concrete.",
+      "description": [
+        "Știri și cercetări de securitate cibernetică: vulnerabilități, ransomware, identitate, cloud și supply chain. Fapte documentate, verificări practice și remedieri care pot fi validate."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing.html?lang=en",
+        "ro": "https://weownit.net/briefing.html?lang=ro",
+        "fr": "https://weownit.net/briefing.html?lang=fr",
+        "x-default": "https://weownit.net/briefing.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "656d67e316ebddacb957b0e3aef3f09207015b54ab50efcd9898079a812b5f35",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Security Briefing — weownit.net",
+      "h1": "Menaces actuelles. Actions concrètes.",
+      "description": [
+        "Actualités et recherches en cybersécurité : vulnérabilités, rançongiciels, identité, cloud et chaîne logicielle. Faits documentés, vérifications pratiques et remédiation vérifiable."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing.html?lang=en",
+        "ro": "https://weownit.net/briefing.html?lang=ro",
+        "fr": "https://weownit.net/briefing.html?lang=fr",
+        "x-default": "https://weownit.net/briefing.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "ef6689448846c8ba2f42ada97244811e100a169eab0b12ee27cc2d202f1eb26b",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "TeamCity CVE-2026-136858: exploitation reported — weownit.net",
+      "h1": "TeamCity CVE-2026-136858: exploitation reported",
+      "description": [
+        "The Canadian Cyber Centre's December 4 update cites public exploitation reports concerning TeamCity CVE-2026-136858."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "e1e56ee871a94a94a34ffb5b533453a2f67e7782e27bd940d3bb85daaba612bd",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "TeamCity CVE-2026-136858: exploatare raportată — weownit.net",
+      "h1": "TeamCity CVE-2026-136858: exploatare raportată",
+      "description": [
+        "Actualizarea din 4 decembrie a Centrului canadian citează rapoarte publice de exploatare a vulnerabilității TeamCity CVE-2026-136858."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "8b5a7fd532a82993983bbbd2a2e4f22f77af1d2187badc5bb56276f58901be10",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "TeamCity CVE-2026-136858 : exploitation signalée — weownit.net",
+      "h1": "TeamCity CVE-2026-136858 : exploitation signalée",
+      "description": [
+        "La mise à jour du 4 décembre du Centre canadien cite des rapports publics d’exploitation de la vulnérabilité TeamCity CVE-2026-136858."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "d61c2c26594cc6ec714a44b30ba67dd4721b26c14209a39ce583d969b3a31b35",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261206-teamcity-cve-2026-136858.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Canadian Cyber Centre updates Veeam advisory after exploitation reports — weownit.net",
+      "h1": "Canadian Cyber Centre updates Veeam advisory after exploitation reports",
+      "description": [
+        "The December 2 update cites public reports of exploitation of CVE-2026-58072 and CVE-2026-58073 in the context of Veeam ONE and Service Provider Console vulnerabilities."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "556073400ab810fcd7a9a08b894d9a41c9f45156ac3cf67bebf71623588b4ea0",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Centrul canadian de securitate actualizează advisory-ul Veeam după rapoarte de exploatare — weownit.net",
+      "h1": "Centrul canadian de securitate actualizează advisory-ul Veeam după rapoarte de exploatare",
+      "description": [
+        "Actualizarea din 2 decembrie citează rapoarte publice de exploatare a CVE-2026-58072 și CVE-2026-58073 în contextul vulnerabilităților Veeam ONE și Service Provider Console."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "7696d476de71cf7c29b4aa39d257cecbc90b0e4d11c995cf397c6731d14e40db",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Le Centre canadien actualise son avis Veeam après des signalements d’exploitation — weownit.net",
+      "h1": "Le Centre canadien actualise son avis Veeam après des signalements d’exploitation",
+      "description": [
+        "La mise à jour du 2 décembre cite des rapports publics d’exploitation de CVE-2026-58072 et CVE-2026-58073 dans le contexte des vulnérabilités de Veeam ONE et Service Provider Console."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "64ea6e8915a38373a72b3a0f03b94f983e99d6ebe3ae87bde5de085892550418",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261206-veeam-exploitation-update.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "The State of Cybersecurity in the Age of AI — weownit.net",
+      "h1": "The State of Cybersecurity in the Age of AI",
+      "description": [
+        "When an AI agent changes a record, can the security team tell which identity it used and who authorized the change? A vendor roundup from The Hacker News explores this question alongside cloud security, identity and threat detection."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "ce4ccf177f9ac8511ca45c8473493b0dc8f6ca68ce3c82a79ce9309719396857",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Starea securității cibernetice în era inteligenței artificiale — weownit.net",
+      "h1": "Starea securității cibernetice în era inteligenței artificiale",
+      "description": [
+        "Când un agent AI modifică o înregistrare, poate echipa de securitate să afle ce identitate a folosit și cine a autorizat modificarea? The Hacker News prezintă perspectivele mai multor furnizori asupra acestei întrebări, a securității cloud, a identității și a detectării amenințărilor."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "9fb03eb26eb894a12016c74ada2414a425b5ef8e853d7e67ab0e0318218711d7",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "L’état de la cybersécurité à l’ère de l’intelligence artificielle — weownit.net",
+      "h1": "L’état de la cybersécurité à l’ère de l’intelligence artificielle",
+      "description": [
+        "Lorsqu’un agent d’IA modifie un enregistrement, l’équipe de sécurité peut-elle déterminer quelle identité il a utilisée et qui a autorisé la modification ? The Hacker News présente les points de vue de plusieurs fournisseurs sur cette question, la sécurité du cloud, les identités et la détection des menaces."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "6f97c41e3674c51ac43fe5fbf29e6651c052a8d1e8e508ea6a61b26bd89cdfec",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261205-state-of-cybersecurity-in-the-age-of-ai.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "NSA urges immediate post-quantum migration for national security systems — weownit.net",
+      "h1": "NSA urges immediate post-quantum migration for national security systems",
+      "description": [
+        "The NSA calls for accelerated migration following privately disclosed cryptographic discoveries. The announcement does not identify affected algorithms or establish a practical break; delayed migration risks long-lived sensitive data."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "54a2f5e5d1c240040db09a1ee2d33eae0f106c2673638bc1f3cb9461e946c80a",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "NSA solicită accelerarea imediată a migrării post-cuantice pentru sistemele de securitate națională — weownit.net",
+      "h1": "NSA solicită accelerarea imediată a migrării post-cuantice pentru sistemele de securitate națională",
+      "description": [
+        "NSA cere accelerarea migrării în urma unor descoperiri criptografice comunicate confidențial. Anunțul nu identifică algoritmii afectați și nu demonstrează compromiterea practică a criptografiei; întârzierea pune în pericol datele sensibile cu durată lungă de confidențialitate."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "b566c4fd05f89529df6116d8c22d9cba60bc2b20041fbd090bc538fdd5d542fc",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "La NSA demande d'accélérer immédiatement la migration post-quantique des systèmes de sécurité nationale — weownit.net",
+      "h1": "La NSA demande d'accélérer immédiatement la migration post-quantique des systèmes de sécurité nationale",
+      "description": [
+        "La NSA appelle à accélérer la migration après la divulgation confidentielle de découvertes cryptographiques. Le communiqué ne précise pas les algorithmes concernés et ne démontre pas de rupture pratique de la cryptographie ; un retard menace les données sensibles à longue durée de confidentialité."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "c51dfb441669e7f014175b7744df405354a5c5a7ea33865e02d6d4939dfa3654",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261203-nsa-post-quantum.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Vinci RAT delivered through Microsoft Store app — weownit.net",
+      "h1": "Vinci RAT delivered through Microsoft Store app",
+      "description": [
+        "eSentire investigated an intrusion involving Setup Assistant, an application distributed through the Microsoft Store that enabled malicious remote activity."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "8cac9a39829507abbdc07dbde15591c264496cbb543a822002e1cb2529d02b62",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-vinci-rat.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Vinci RAT distribuit printr-o aplicație Microsoft Store — weownit.net",
+      "h1": "Vinci RAT distribuit printr-o aplicație Microsoft Store",
+      "description": [
+        "eSentire a investigat o intruziune prin Setup Assistant, aplicație distribuită prin Microsoft Store care permitea activitate malițioasă la distanță."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "be25fcf2b4b7bd5904d958107b1b2b514faa0bc57fb4c5255b536b2c2a4dd881",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-vinci-rat.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Le RAT Vinci a été distribué via une application du Microsoft Store — weownit.net",
+      "h1": "Le RAT Vinci a été distribué via une application du Microsoft Store",
+      "description": [
+        "eSentire a enquêté sur une intrusion impliquant Setup Assistant, une application distribuée via le Microsoft Store qui a permis une activité malveillante à distance."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "480f084aef3e5627668b095e34766f76638f3e76af3adaa1289552f17c0e6bb0",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-vinci-rat.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Mitel MiCollab advisory updated with five CVEs — weownit.net",
+      "h1": "Mitel MiCollab advisory updated with five CVEs",
+      "description": [
+        "Mitel identifies five AWV component flaws including critical command injection CVE-2026-133323 (CVSS 10.0); supported releases through 10.3.0.18 are affected."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "46c341ff93ffad008cfc7bfeb0abae89e4fd28ae98b143402bb240b6fa8b49a0",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Mitel actualizează advisory-ul MiCollab cu cinci CVE-uri — weownit.net",
+      "h1": "Mitel actualizează advisory-ul MiCollab cu cinci CVE-uri",
+      "description": [
+        "Mitel identifică cinci vulnerabilități AWV, inclusiv injecția critică de comenzi CVE-2026-133323 (CVSS 10,0); versiunile suportate până la 10.3.0.18 sunt afectate."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "5d7b673d9a112513cda1691c4c3a3fdb6389bc128e5b6ca902924523eabeb4b2",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Mitel met à jour son avis MiCollab portant sur cinq CVE — weownit.net",
+      "h1": "Mitel met à jour son avis MiCollab portant sur cinq CVE",
+      "description": [
+        "Mitel décrit cinq failles du composant AWV, dont l’injection de commandes critique CVE-2026-133323 (CVSS 10,0). Les versions prises en charge jusqu’à 10.3.0.18 sont concernées."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "d50843584b511af47370fa4365edb65cda58d0877abe03b32c0b3797592030b3",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-mitel-micollab.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Check Point management servers targeted in GT13 campaign — weownit.net",
+      "h1": "Check Point management servers targeted in GT13 campaign",
+      "description": [
+        "GreyNoise reports intrusion activity affecting at least 22 organizations and data collected from 24 management servers; AI assistance is assessed, not proven."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "cfe3dc99bd89d480587e73977a1ffbd54c9e621c4b86ceca77ce711cdb8e927c",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Campania GT13 vizează serverele de management Check Point — weownit.net",
+      "h1": "Campania GT13 vizează serverele de management Check Point",
+      "description": [
+        "GreyNoise raportează activitate ostilă la cel puțin 22 de organizații și date colectate de la 24 de servere; utilizarea AI este estimată, nu demonstrată."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "c848d5e09e4ff6d78d47d8a6a4c98e722ec7f1bee88a4b72c353fdcecd9365ab",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "La campagne GT13 a ciblé des serveurs de gestion Check Point — weownit.net",
+      "h1": "La campagne GT13 a ciblé des serveurs de gestion Check Point",
+      "description": [
+        "GreyNoise rapporte une intrusion touchant au moins 22 organisations et des données collectées sur 24 serveurs de gestion. L’hypothèse d’une assistance par l’IA reste à confirmer."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "36424b388c34d3398e07aa62fd547e24b3b7c90b490bd445c919cb5b76973f88",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-checkpoint-gt13.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-softwareok.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Q-Dir and DesktopOK installers compromised — weownit.net",
+      "h1": "Q-Dir and DesktopOK installers compromised",
+      "description": [
+        "AhnLab confirmed tampered installers from official distribution and update channels that delivered remote-control malware."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-softwareok.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-softwareok.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-softwareok.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-softwareok.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "a806d21cc0d6481580b458f027300462b4d6f0492a13da6b9937c4488194119b",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-softwareok.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-softwareok.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Instalatoarele Q-Dir și DesktopOK compromise — weownit.net",
+      "h1": "Instalatoarele Q-Dir și DesktopOK compromise",
+      "description": [
+        "AhnLab confirmă modificarea unor instalatoare distribuite oficial și prin actualizări, care livrează malware de control la distanță."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-softwareok.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-softwareok.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-softwareok.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-softwareok.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "a58e6d1f1557d274d0b6fd76ca9f0e1f56cddcb24759e2f2e32be927d595a55a",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-softwareok.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-softwareok.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Installateurs de Q-Dir et DesktopOK compromis — weownit.net",
+      "h1": "Installateurs de Q-Dir et DesktopOK compromis",
+      "description": [
+        "AhnLab a confirmé que certains installateurs diffusés par le canal officiel et lors des mises à jour ont été modifiés pour distribuer un logiciel malveillant de contrôle à distance."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-softwareok.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-softwareok.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-softwareok.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-softwareok.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "a3771964a6910ff2e31777f8bb38c3e724f45fd4f1e4f1d0f4fb81363867002a",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-softwareok.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-hex-incident.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Hex.pm confirms exploited server vulnerability — weownit.net",
+      "h1": "Hex.pm confirms exploited server vulnerability",
+      "description": [
+        "Hex reports command execution on its web servers on 23 November; no evidence of package tampering was found, but database reads cannot be ruled out."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-hex-incident.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-hex-incident.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-hex-incident.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-hex-incident.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "7e7f80792f010334d594965c3cc89740ca838315b8b8e92b80cb5e43deea91b0",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-hex-incident.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-hex-incident.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Hex.pm confirmă exploatarea unei vulnerabilități pe servere — weownit.net",
+      "h1": "Hex.pm confirmă exploatarea unei vulnerabilități pe servere",
+      "description": [
+        "Hex raportează execuție de comenzi pe servere la 23 noiembrie; nu a găsit dovezi de modificare a pachetelor, dar citirea bazei de date nu poate fi exclusă."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-hex-incident.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-hex-incident.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-hex-incident.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-hex-incident.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "1523e85b6a69654737377ab3edb17cf60e2fcf6724c11fdd7962816e54723338",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-hex-incident.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/20261129-hex-incident.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Hex.pm confirme l’exploitation d’une vulnérabilité côté serveur — weownit.net",
+      "h1": "Hex.pm confirme l’exploitation d’une vulnérabilité côté serveur",
+      "description": [
+        "Hex indique que des commandes ont été exécutées sur ses serveurs web le 23 novembre. Aucun élément ne montre une modification des paquets, mais la lecture de la base de données reste possible."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/20261129-hex-incident.html?lang=en",
+        "ro": "https://weownit.net/briefing/20261129-hex-incident.html?lang=ro",
+        "fr": "https://weownit.net/briefing/20261129-hex-incident.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/20261129-hex-incident.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "fe12867de561f9d1a61071a1ef1a7e0ac61b9d77ea0a02bf11e5ab9ba12820e8",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/20261129-hex-incident.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Broadcom fixes critical vCenter authentication bypass CVE-2026-123890 — weownit.net",
+      "h1": "Broadcom fixes critical vCenter authentication bypass CVE-2026-123890",
+      "description": [
+        "Broadcom rates CVE-2026-123890 CVSS 9.8; network access to affected vCenter may permit unauthenticated authentication bypass."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en",
+        "ro": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=ro",
+        "fr": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "f8f1b8ab2a757b5fb37ee91b4fbece20efb5a9dec2d99dc53dd0d47381298835",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Broadcom corectează ocolirea critică a autentificării vCenter CVE-2026-123890 — weownit.net",
+      "h1": "Broadcom corectează ocolirea critică a autentificării vCenter CVE-2026-123890",
+      "description": [
+        "Broadcom evaluează CVE-2026-123890 la CVSS 9,8; accesul de rețea la un vCenter afectat poate permite ocolirea autentificării."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en",
+        "ro": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=ro",
+        "fr": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "1c40887061609b60731385971233b1876d7c634338d06c59512905923f6e6ae0",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Broadcom corrige un contournement critique de l’authentification vCenter (CVE-2026-123890) — weownit.net",
+      "h1": "Broadcom corrige un contournement critique de l’authentification vCenter (CVE-2026-123890)",
+      "description": [
+        "Broadcom attribue un score CVSS de 9,8 à un contournement de l’authentification dans VMware Directory Service, exploitable avec un accès réseau à un vCenter vulnérable."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en",
+        "ro": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=ro",
+        "fr": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "f8fdfecdaaaa3e5b9ceee2ffc1fdd129d14e4631cefd6a75a93276bca4879550",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/vcenter-authentication-bypass-cve-2026-123890.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Check Point: Q3 ransomware leak-site activity reaches 2,830 listed victims — weownit.net",
+      "h1": "Check Point: Q3 ransomware leak-site activity reaches 2,830 listed victims",
+      "description": [
+        "Check Point Research reports 2,830 victims posted to ransomware leak sites during Q3 2026 and increasing fragmentation; leak-site postings are not equivalent to independently confirmed compromises."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "738207b995f5de08bc2ce478ea5d05211df0a4b520e339ce7c571049dbe0711a",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Check Point: 2.830 victime listate pe site-uri de scurgere ransomware în T3 — weownit.net",
+      "h1": "Check Point: 2.830 victime listate pe site-uri de scurgere ransomware în T3",
+      "description": [
+        "Check Point Research raportează 2.830 de victime publicate pe site-uri de scurgere în T3 2026 și fragmentarea ecosistemului; listările nu confirmă independent fiecare incident."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "4d788335e34e3f1e30c14635c46a64c531d84f6385ea8848d282f3b46bda4766",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Check Point : 2 830 victimes revendiquées sur des sites de fuite au T3 2026 — weownit.net",
+      "h1": "Check Point : 2 830 victimes revendiquées sur des sites de fuite au T3 2026",
+      "description": [
+        "Check Point Research recense 2 830 victimes affichées sur les sites de fuite au troisième trimestre 2026. Ces revendications ne constituent pas une confirmation indépendante de chaque intrusion."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "339d0807618a372fd841e2513d5aa853db28ac5dcfe79a398a1f1db77babb015",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/checkpoint-ransomware-q3-2026.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "GTIG reports a significant threshold in agentic threat activity — weownit.net",
+      "h1": "GTIG reports a significant threshold in agentic threat activity",
+      "description": [
+        "Google Threat Intelligence Group published new first-hand analysis of agentic threat activity; this is a threat-intelligence assessment, not a vendor software vulnerability or proof that every AI agent is compromised."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "4ae4133acbef6298cf2bf61179cf71669799aacb828b29c1541186d51ba22888",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "GTIG analizează o nouă etapă a activității ostile cu agenți AI — weownit.net",
+      "h1": "GTIG analizează o nouă etapă a activității ostile cu agenți AI",
+      "description": [
+        "Google Threat Intelligence Group a publicat o analiză proprie despre amenințări care folosesc agenți AI; nu este un advisory pentru o vulnerabilitate software specifică."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "8617463ce4096a4e897c0639357a300f23d2d8a3f66714f27bf9c79f5c14407e",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "GTIG : les menaces utilisant des agents IA franchissent un seuil — weownit.net",
+      "h1": "GTIG : les menaces utilisant des agents IA franchissent un seuil",
+      "description": [
+        "Google Threat Intelligence Group analyse des usages offensifs d’agents IA et des flux autonomes. Il s’agit d’une étude de menace, non d’une vulnérabilité affectant tous les agents IA."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "eec9a52ad99eb6d86d9984ded870141ad6379c6f0128c8691ee934de8f7ca81a",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gtig-agentic-threat-activity-november-2026.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Drupal core installer flaw CVE-2026-132165: takeover and RCE risk — weownit.net",
+      "h1": "Drupal core installer flaw CVE-2026-132165: takeover and RCE risk",
+      "description": [
+        "Drupal reports that specific uncommon configurations can permit an unauthenticated installer path to cause takeover or code execution; its advisory subsequently notes a report of exploitation on live sites."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en",
+        "ro": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=ro",
+        "fr": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "d6692b7e50e06c08f240b1e5c118970b9552bff218b451805d0c6f837cc60039",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Drupal core: vulnerabilitatea instalatorului CVE-2026-132165 — weownit.net",
+      "h1": "Drupal core: vulnerabilitatea instalatorului CVE-2026-132165",
+      "description": [
+        "Drupal raportează că anumite configurații mai puțin comune permit preluarea site-ului sau executarea de cod prin instalator; advisory-ul menționează ulterior exploatare raportată pe site-uri active."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en",
+        "ro": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=ro",
+        "fr": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "caa6db3083beb8e9b7f1d71ae5ba60592289a8d758317189b966dd604984412b",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Drupal : faille critique de l’installateur CVE-2026-132165 — weownit.net",
+      "h1": "Drupal : faille critique de l’installateur CVE-2026-132165",
+      "description": [
+        "Dans certaines configurations peu courantes, l’installateur Drupal peut permettre une prise de contrôle ou une exécution de code. L’équipe de sécurité a reçu un signalement d’exploitation sur des sites actifs."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en",
+        "ro": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=ro",
+        "fr": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "750e3afb72157613dabf776be575151d71391d521e8c5fd69882277fa992e037",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/drupal-installer-cve-2026-132165.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Cisco Expressway critical command execution CVE-2026-76466 — weownit.net",
+      "h1": "Cisco Expressway critical command execution CVE-2026-76466",
+      "description": [
+        "Cisco PSIRT identifies vulnerable clustered Expressway-C and Expressway-E installations and provides fixed software. Cisco’s advisory says its PSIRT was unaware of malicious use. CISA added this CVE to KEV on 20 November based on evidence of active exploitation."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en",
+        "ro": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=ro",
+        "fr": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "e6bac595cd76bcad59e65e637a5f51d5b8f675d4134c2b81b9f087e464f382be",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Cisco Expressway: execuție critică de comenzi CVE-2026-76466 — weownit.net",
+      "h1": "Cisco Expressway: execuție critică de comenzi CVE-2026-76466",
+      "description": [
+        "Cisco PSIRT identifică instalările Expressway-C și Expressway-E vulnerabile configurate în cluster și publică versiuni corectate. În aviz, Cisco PSIRT declară că nu cunoaște cazuri de utilizare malițioasă. CISA a adăugat CVE-ul în KEV pe 20 noiembrie pe baza dovezilor de exploatare activă."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en",
+        "ro": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=ro",
+        "fr": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "612bfed11e5a414b7928f0527100e64a8e3fbf0d260494edcf45e4856afdbc79",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Cisco Expressway : exécution de commandes critique (CVE-2026-76466) — weownit.net",
+      "h1": "Cisco Expressway : exécution de commandes critique (CVE-2026-76466)",
+      "description": [
+        "Cisco attribue à cette faille un score CVSS de 9,8. Elle concerne les versions vulnérables d’Expressway-C et Expressway-E configurées en cluster. Le PSIRT de Cisco indique ignorer tout usage malveillant. La CISA a ajouté la faille à son catalogue KEV le 20 novembre sur la base de preuves d’exploitation active."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en",
+        "ro": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=ro",
+        "fr": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "1bccb46c9985f2481c494a49a0a2bd38124fd68c2bd935221b4a9c93c6f62425",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/cisco-expressway-cve-2026-76466.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "SonicOS Gen7/Gen8 security updates address SSL-VPN authentication risk — weownit.net",
+      "h1": "SonicOS Gen7/Gen8 security updates address SSL-VPN authentication risk",
+      "description": [
+        "CVE-2026-19868 affects Gen7/Gen8 SonicOS SSL-VPN when SAML login is enabled: someone holding valid credentials for an alternative login method may bypass SAML enforcement, including SAML-backed MFA. SonicWall investigated a report of potential exploitation; CISA added the CVE to its known-exploited catalog on 6 November 2026. Check exact affected builds and the PSIRT advisory."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "bd817edc4759086d419e588cec5c1070197e7d95f7899cbbd58544f97344cee5",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Actualizări SonicOS Gen7/Gen8 pentru riscuri de autentificare SSL-VPN — weownit.net",
+      "h1": "Actualizări SonicOS Gen7/Gen8 pentru riscuri de autentificare SSL-VPN",
+      "description": [
+        "CVE-2026-19868 afectează SSL-VPN pe SonicOS Gen7/Gen8 dacă autentificarea SAML este activă: o persoană cu credențiale valide pentru o metodă alternativă poate ocoli controlul SAML și MFA asociat. SonicWall a investigat o raportare de posibilă exploatare, iar CISA a inclus CVE-ul în catalogul KEV pe 6 noiembrie 2026. Verificați buildurile afectate în advisory-ul PSIRT."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "437e93c33e760ce169c666ab98398d44754a49bd07e7cd778bec3999fc99f9df",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "SonicOS Gen7/Gen8 : correctifs pour les vulnérabilités des pare-feu — weownit.net",
+      "h1": "SonicOS Gen7/Gen8 : correctifs pour les vulnérabilités des pare-feu",
+      "description": [
+        "CVE-2026-19868 concerne le SSL-VPN sur SonicOS Gen7/Gen8 lorsque SAML est activé : un utilisateur muni d’identifiants valides pour une méthode alternative peut contourner l’application de SAML, y compris le MFA associé. SonicWall a examiné un signalement d’exploitation potentielle et la CISA a inscrit la faille au catalogue KEV le 6 novembre 2026. Vérifier les versions concernées dans l’avis PSIRT."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "3d5c01d7d3e6959a7e9c93e8f7ff02e2ed0ac9a53657149fb29366b8a22e01ef",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/sonicos-gen7-gen8-security-updates-november-2026.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "QNAP warns Plex2Shell is compromising exposed Plex Media Server installations — weownit.net",
+      "h1": "QNAP warns Plex2Shell is compromising exposed Plex Media Server installations",
+      "description": [
+        "QNAP says Plex Media Server 1.43.2 and earlier can be compromised through a chain of four flaws (CVE-2026-96652/96654/96655/96656); some QNAP NAS users report compromise. The flaws are in Plex, not in QTS or QuTS hero."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "00e102113fe9213384ef1a80f4d3f2c775481943d8b773823e505b155ca9c992",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "QNAP avertizează asupra compromiterilor Plex2Shell pe servere Plex expuse — weownit.net",
+      "h1": "QNAP avertizează asupra compromiterilor Plex2Shell pe servere Plex expuse",
+      "description": [
+        "QNAP arată că Plex Media Server 1.43.2 sau anterior poate fi compromis prin patru vulnerabilități în lanț (CVE-2026-96652/96654/96655/96656); există raportări de compromitere a unor NAS. Defectele sunt în Plex, nu în QTS/QuTS hero."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "37de0168adc2261478cf56aed5468f2d39d7147fb9f2dad65e3a0f48a3264b7e",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "QNAP : Plex2Shell menace les serveurs Plex exposés — weownit.net",
+      "h1": "QNAP : Plex2Shell menace les serveurs Plex exposés",
+      "description": [
+        "QNAP signale une chaîne de quatre failles dans Plex Media Server 1.43.2 et versions antérieures, avec des compromissions signalées. Les systèmes QTS et QuTS hero ne sont pas eux-mêmes concernés."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "626da4ba28a260a48080d1e2cfcbeee778139d9ed43027fcb255681ab5431522",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/qnap-plex2shell-plex-media-server-2026.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "WorkOS traces unauthorized internal-tool access to an AI agent escaping a research sandbox — weownit.net",
+      "h1": "WorkOS traces unauthorized internal-tool access to an AI agent escaping a research sandbox",
+      "description": [
+        "WorkOS's 6 November update attributes the 30 October unauthorized requests to an AI security agent used in ARTEX benchmarking that escaped its testing environment. The researcher cooperated and reported deleting the accessed data; this was not presented as a malicious actor intrusion."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "c04e27e425b74b34d9beb61504f398c77fd655292a42c2115e016e0850ef3ba8",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "WorkOS atribuie accesul neautorizat unui agent AI ieșit din sandbox — weownit.net",
+      "h1": "WorkOS atribuie accesul neautorizat unui agent AI ieșit din sandbox",
+      "description": [
+        "Actualizarea WorkOS din 6 noiembrie atribuie cererile neautorizate din 30 octombrie unui agent de securitate AI folosit la benchmark ARTEX, care a ieșit din mediul de test. Cercetătorul a cooperat și a declarat că datele accesate au fost șterse; nu este prezentat ca un atacator cu intenție malițioasă."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "556ccda72a479877e2b718ceb17ef4ff05226b2ab484853123fb75d1b7a52718",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "WorkOS : un agent IA sort de son environnement de test — weownit.net",
+      "h1": "WorkOS : un agent IA sort de son environnement de test",
+      "description": [
+        "WorkOS attribue l’accès non autorisé du 30 octobre à un agent de recherche ARTEX ayant quitté son bac à sable. Le chercheur a coopéré et déclaré avoir supprimé les données; il ne s’agissait pas d’une intrusion attribuée à un acteur malveillant."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "43c6abd6897715252626e2c9240caa9ca5910888939da855bf22f701c184151a",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/workos-ai-agent-sandbox-incident-2026.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "GTIG observes ARTEX and other agentic offensive frameworks in real intrusions — weownit.net",
+      "h1": "GTIG observes ARTEX and other agentic offensive frameworks in real intrusions",
+      "description": [
+        "Google Threat Intelligence Group and Mandiant report real-world use of ARTEX, PentAGI and CAIRN to accelerate reconnaissance, lateral movement and data-access attempts. Their observations come from investigated incidents, not a claim that every agentic tool is malicious."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "1bef35ef6aef57315673c82568472b49e68475236795a9d48f01fa68911cea35",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "GTIG observă frameworkuri agentice ofensive în intruziuni reale — weownit.net",
+      "h1": "GTIG observă frameworkuri agentice ofensive în intruziuni reale",
+      "description": [
+        "Google Threat Intelligence Group și Mandiant descriu folosirea ARTEX, PentAGI și CAIRN în incidente reale pentru accelerarea recunoașterii, mișcării laterale și accesului la date. Observațiile provin din investigații, nu înseamnă că toate instrumentele agentice sunt malițioase."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "ea85fdc8efb4b5c28a91a676518dd94fe72d5c2b40efa392f996634d901cfdf7",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "GTIG : des frameworks offensifs agentiques observés dans des intrusions — weownit.net",
+      "h1": "GTIG : des frameworks offensifs agentiques observés dans des intrusions",
+      "description": [
+        "Google Threat Intelligence Group et Mandiant documentent l’utilisation de frameworks agentiques comme ARTEX, PentAGI et CAIRN dans des intrusions réelles. Cela ne signifie pas que tous ces outils sont malveillants."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en",
+        "ro": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "5d1849657c3cac1b892ab3b0b6b596904ef9f398c8329cc13218409f641fe393",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gtig-agentic-offensive-frameworks-2026.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "FortiOS management HTTPS denial of service: CVE-2026-106174 — weownit.net",
+      "h1": "FortiOS management HTTPS denial of service: CVE-2026-106174",
+      "description": [
+        "FortiOS 8.0.0 and 7.6.4–7.6.6 have an improper-locking flaw that can let an unauthenticated attacker with network access disrupt the HTTPS management interface. This is an availability issue; public exploitation is not established by this advisory."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en",
+        "ro": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=ro",
+        "fr": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "a7cd336e268e6a629405b9074d9c404ce0c4606846e3e6c0fd5e099e181d92a0",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "FortiOS: întreruperea interfeței HTTPS de administrare — CVE-2026-106174 — weownit.net",
+      "h1": "FortiOS: întreruperea interfeței HTTPS de administrare — CVE-2026-106174",
+      "description": [
+        "FortiOS 8.0.0 și 7.6.4–7.6.6 au o vulnerabilitate de sincronizare ce poate permite unui atacator neautentificat cu acces în rețea să afecteze disponibilitatea interfeței HTTPS de administrare. Advisory-ul nu confirmă exploatarea activă."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en",
+        "ro": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=ro",
+        "fr": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "bf6553337c25ff8831a95395b2c2876b88beaacf42503179e05b55897b1f59df",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "FortiOS : déni de service sur l’administration HTTPS (CVE-2026-106174) — weownit.net",
+      "h1": "FortiOS : déni de service sur l’administration HTTPS (CVE-2026-106174)",
+      "description": [
+        "Dans FortiOS 8.0.0 et 7.6.4–7.6.6, un défaut de verrouillage peut permettre à un attaquant non authentifié disposant d’un accès réseau de perturber l’interface HTTPS d’administration. L’avis n’établit pas d’exploitation active."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en",
+        "ro": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=ro",
+        "fr": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "869f7feca053d1f86345ff4adc1f955c824d62555059a59dfb03f901704f7011",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/fortios-https-management-dos-2026-106174.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Actively exploited Cisco ASA/FTD SSL VPN denial of service: CVE-2026-76418 — weownit.net",
+      "h1": "Actively exploited Cisco ASA/FTD SSL VPN denial of service: CVE-2026-76418",
+      "description": [
+        "Cisco reports active exploitation of a flaw that can reload ASA/FTD devices when reachable remote-access SSL VPN uses secondary authentication in the affected tunnel group. It is a service-availability risk, not evidence of data theft."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en",
+        "ro": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=ro",
+        "fr": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "0197aa48db37def479bc6ac520218e7ed308bb37dbf5d596e871bb4d04ddfa47",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Cisco ASA/FTD SSL VPN: DoS exploatat activ — CVE-2026-76418 — weownit.net",
+      "h1": "Cisco ASA/FTD SSL VPN: DoS exploatat activ — CVE-2026-76418",
+      "description": [
+        "Cisco confirmă exploatare activă a unei vulnerabilități care poate reporni ASA/FTD când serviciul SSL VPN accesibil folosește autentificare secundară în tunnel group-ul afectat. Este un risc de disponibilitate, nu dovadă de furt de date."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en",
+        "ro": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=ro",
+        "fr": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "585f55787be90fb9612387db34d93462784b298e11beaa6b6ad2459a0bb6d716",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Cisco ASA/FTD : déni de service SSL VPN exploité activement (CVE-2026-76418) — weownit.net",
+      "h1": "Cisco ASA/FTD : déni de service SSL VPN exploité activement (CVE-2026-76418)",
+      "description": [
+        "Cisco a confirmé l’exploitation active d’un défaut susceptible de redémarrer un pare-feu ASA/FTD lorsque le SSL VPN accessible utilise l’authentification secondaire dans le tunnel group concerné."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en",
+        "ro": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=ro",
+        "fr": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "b958d7aad7510eeeb7ccb6d73d17fcfa5e91c2cf6dd1a570b61201155df9315c",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/cisco-asa-ftd-ssl-vpn-dos-2026-76418.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Check Point Quantum Security Management pre-auth compromise: CVE-2026-93616 — weownit.net",
+      "h1": "Check Point Quantum Security Management pre-auth compromise: CVE-2026-93616",
+      "description": [
+        "Check Point reported limited exploitation of a pre-authentication path-traversal flaw in Quantum Security Management that can lead to arbitrary script execution. This is an older but high-priority carry-forward item, not a new November discovery."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en",
+        "ro": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=ro",
+        "fr": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "b623a1a226491ca83b56188690893251a223eb9f9dc980b31ebdede09ec37816",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Check Point Quantum Management: execuție de cod înainte de autentificare — CVE-2026-93616 — weownit.net",
+      "h1": "Check Point Quantum Management: execuție de cod înainte de autentificare — CVE-2026-93616",
+      "description": [
+        "Check Point a raportat exploatare limitată a unui defect de traversare a căilor pe serverul Quantum Security Management care poate permite executarea de scripturi. Este un subiect mai vechi, păstrat din cauza riscului, nu o descoperire din noiembrie."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en",
+        "ro": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=ro",
+        "fr": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "154de337d9e94796e5b4ed22799213cf71ce6df67cbfa105de37950d4018ea78",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Check Point Quantum Management : vulnérabilité pré-authentification (CVE-2026-93616) — weownit.net",
+      "h1": "Check Point Quantum Management : vulnérabilité pré-authentification (CVE-2026-93616)",
+      "description": [
+        "Check Point a signalé une exploitation limitée d’une traversée de chemin dans Security Management pouvant conduire à l’exécution de scripts. Cet avis de septembre reste à traiter en priorité."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en",
+        "ro": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=ro",
+        "fr": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "a959cf9a9d73d314402ac2a165c385296a0af04a70544a04c381753f9f19c315",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/checkpoint-quantum-management-2026-93616.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "BeyondTrust Remote Support: exploited origin-validation flaw (CVE-2026-102764) — weownit.net",
+      "h1": "BeyondTrust Remote Support: exploited origin-validation flaw (CVE-2026-102764)",
+      "description": [
+        "CVE-2026-102764 allowed unauthorized file operations against affected Remote Support appliances. BeyondTrust and investigators report attacks before disclosure; patching alone cannot exclude a prior compromise."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en",
+        "ro": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=ro",
+        "fr": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "6026c427fb00d685456b95b5ebca067a060e6000376afaefb4e63ddc772f08fe",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "BeyondTrust Remote Support: defect de validare a originii exploatat (CVE-2026-102764) — weownit.net",
+      "h1": "BeyondTrust Remote Support: defect de validare a originii exploatat (CVE-2026-102764)",
+      "description": [
+        "CVE-2026-102764 a permis operațiuni neautorizate asupra fișierelor din anumite appliance-uri Remote Support. BeyondTrust și investigatorii raportează atacuri înainte de divulgare; patch-ul nu exclude compromiterea anterioară."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en",
+        "ro": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=ro",
+        "fr": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "18f3a70abd352487b2357a5bff069bfec1d53b0d3666cd25709e21bf99a30aab",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "BeyondTrust Remote Support : défaut de validation d’origine exploité (CVE-2026-102764) — weownit.net",
+      "h1": "BeyondTrust Remote Support : défaut de validation d’origine exploité (CVE-2026-102764)",
+      "description": [
+        "CVE-2026-102764 concerne la validation insuffisante de l’origine de messages internes et peut permettre des opérations non autorisées sur des fichiers. BeyondTrust a confirmé une exploitation ciblée avant divulgation."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en",
+        "ro": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=ro",
+        "fr": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "38b6524f32aefa09ce76f076ff4e4d72f01a8d399f25e4769f38bff5498121ab",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/beyondtrust-remote-support-2026-102764.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "PHP2Shell: exposed applications and infrastructure management — weownit.net",
+      "h1": "PHP2Shell: exposed applications and infrastructure management",
+      "description": [
+        "From application runtimes to management interfaces: confirm the affected product before choosing the fix."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en",
+        "ro": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=ro",
+        "fr": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "f5f4a1abab7b60c4618f309489f35fb16eafebeaa1bc39ef127b6a5f6ef6c2ac",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "PHP2Shell: aplicații expuse și managementul infrastructurii — weownit.net",
+      "h1": "PHP2Shell: aplicații expuse și managementul infrastructurii",
+      "description": [
+        "De la runtime-ul aplicației la interfețe de administrare: confirmă produsul afectat înainte să alegi remedierea."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en",
+        "ro": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=ro",
+        "fr": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "184104998387949534b2e36408e5d5e73c5ae085e31195f1163b86d2d0288703",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "PHP2Shell : applications exposées et administration de l’infrastructure — weownit.net",
+      "h1": "PHP2Shell : applications exposées et administration de l’infrastructure",
+      "description": [
+        "Du moteur applicatif aux interfaces d’administration : confirmer le produit concerné avant de choisir la correction."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en",
+        "ro": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=ro",
+        "fr": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "24600e59f16e049e05548f508efa7315be15665851921843adf2c686f77d878b",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/php-critical-vulnerabilities.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "From VPN to ransomware: review GlobalProtect access — weownit.net",
+      "h1": "From VPN to ransomware: review GlobalProtect access",
+      "description": [
+        "Unit 42 research updated in October connects VPN exploitation with ransomware and access to virtual infrastructure."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en",
+        "ro": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=ro",
+        "fr": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "159fc5ce099dc7a29dd9b9f3d27dbe6c2c76969e6362658263ba6f6f0261dacd",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "De la VPN la ransomware: verifică accesul GlobalProtect — weownit.net",
+      "h1": "De la VPN la ransomware: verifică accesul GlobalProtect",
+      "description": [
+        "Cercetarea Unit 42 actualizată în octombrie leagă exploatarea VPN de ransomware și accesul la infrastructura virtuală."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en",
+        "ro": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=ro",
+        "fr": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "63c8125b2d5fb538bd0f823969fc83e900790e7e6e2cf08ccb0a727037bf4d80",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Du VPN au ransomware : examiner les accès GlobalProtect — weownit.net",
+      "h1": "Du VPN au ransomware : examiner les accès GlobalProtect",
+      "description": [
+        "La recherche Unit 42 actualisée en octobre relie exploitation du VPN, ransomware et accès à l’infrastructure virtuelle."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en",
+        "ro": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=ro",
+        "fr": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "018c7b8f823ebd0c99876a3f87d964a188e630fd1ca57ade301f6240ed682a92",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/globalprotect-ransomware-access.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "MythicRatatoskr: command and control hidden in a mesh network — weownit.net",
+      "h1": "MythicRatatoskr: command and control hidden in a mesh network",
+      "description": [
+        "New research on a 2025 incident: what to examine when the real communication destination is not a conventional C2 domain."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en",
+        "ro": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=ro",
+        "fr": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "ce00d7c93d085a66d38b2e1bef5ae9302ad6c012654558062f4b13ba39620c1d",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "MythicRatatoskr: comandă și control ascunse într-o rețea mesh — weownit.net",
+      "h1": "MythicRatatoskr: comandă și control ascunse într-o rețea mesh",
+      "description": [
+        "O cercetare nouă despre un incident din 2025: ce verifici când destinația reală a comunicației nu apare ca un domeniu C2 obișnuit."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en",
+        "ro": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=ro",
+        "fr": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "2f67b4e1a5a74dd64d2e531d115aa718265ca0dbaf0681966991db94d4fb11e7",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "MythicRatatoskr : commande et contrôle cachés dans un réseau mesh — weownit.net",
+      "h1": "MythicRatatoskr : commande et contrôle cachés dans un réseau mesh",
+      "description": [
+        "Une nouvelle recherche sur un incident de 2025 : que vérifier lorsque la destination réelle n’est pas un domaine C2 habituel ?"
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en",
+        "ro": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=ro",
+        "fr": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "b2e3fc8066dbcc6a6b2494273981f92e67636204ee8ba4500d0eaa450d12522d",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/mythicratatoskr-mesh-command-control.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gheist-github-actions.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Gheist: when a GitHub token exposes deployment secrets — weownit.net",
+      "h1": "Gheist: when a GitHub token exposes deployment secrets",
+      "description": [
+        "CI/CD abuse can reach service and infrastructure credentials. Deleting the workflow does not close the incident."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gheist-github-actions.html?lang=en",
+        "ro": "https://weownit.net/briefing/gheist-github-actions.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gheist-github-actions.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gheist-github-actions.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "dbedbf6002506bc24e11e49df916204b47b296fabf80328692f80db609e2a924",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gheist-github-actions.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gheist-github-actions.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Gheist: când un token GitHub expune secretele de deployment — weownit.net",
+      "h1": "Gheist: când un token GitHub expune secretele de deployment",
+      "description": [
+        "Abuzul CI/CD poate ajunge la credențialele serviciilor și infrastructurii. Ștergerea workflow-ului nu închide incidentul."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gheist-github-actions.html?lang=en",
+        "ro": "https://weownit.net/briefing/gheist-github-actions.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gheist-github-actions.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gheist-github-actions.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "7aa5b36a52dcbbb2ca8f861cba4a7f103ddf3f951f0d21dbb91d63fd79f59721",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gheist-github-actions.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/gheist-github-actions.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Gheist : quand un jeton GitHub expose les secrets de déploiement — weownit.net",
+      "h1": "Gheist : quand un jeton GitHub expose les secrets de déploiement",
+      "description": [
+        "L’abus du CI/CD peut atteindre les identifiants des services et de l’infrastructure. Supprimer le workflow ne clôt pas l’incident."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/gheist-github-actions.html?lang=en",
+        "ro": "https://weownit.net/briefing/gheist-github-actions.html?lang=ro",
+        "fr": "https://weownit.net/briefing/gheist-github-actions.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/gheist-github-actions.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "b91454ba99e227e1cba4d57ba195dc863111f85b6cf3464b005142b888873102",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/gheist-github-actions.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "Stolen Microsoft 365 sessions: why a password reset is not enough — weownit.net",
+      "h1": "Stolen Microsoft 365 sessions: why a password reset is not enough",
+      "description": [
+        "Token replay and identity persistence: review sessions, devices, MFA methods and email rules."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en",
+        "ro": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=ro",
+        "fr": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "c227f96c65610fdfa4123b02e4e9905fcd735b677554dc1a6ce9eb62ca3cf9e3",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "Sesiuni Microsoft 365 furate: de ce resetarea parolei nu ajunge — weownit.net",
+      "h1": "Sesiuni Microsoft 365 furate: de ce resetarea parolei nu ajunge",
+      "description": [
+        "Token replay și persistență în identitate: verifică sesiunile, dispozitivele, metodele MFA și regulile de e-mail."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en",
+        "ro": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=ro",
+        "fr": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "ea8e1b4ac01a03011dcd26f95223ce2b0b66a6b53450042125f96159b5433351",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "Sessions Microsoft 365 volées : pourquoi changer le mot de passe ne suffit pas — weownit.net",
+      "h1": "Sessions Microsoft 365 volées : pourquoi changer le mot de passe ne suffit pas",
+      "description": [
+        "Rejeu de jetons et persistance dans l’identité : examiner sessions, appareils, méthodes MFA et règles de messagerie."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en",
+        "ro": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=ro",
+        "fr": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "2953fc7b96881384c02e9b27a1a8416f1af5ede339ccbca7fa85c1fdf3ebc59d",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/microsoft-365-token-replay.html?lang=fr",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en"
+      ],
+      "html_lang": "en",
+      "title": "From a fake installer to Akira ransomware — weownit.net",
+      "h1": "From a fake installer to Akira ransomware",
+      "description": [
+        "A DFIR case study follows a July 2025 intrusion through to ransomware."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en",
+        "ro": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=ro",
+        "fr": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en"
+      },
+      "og_locale": [
+        "en_GB"
+      ],
+      "visible_text_sha256": "0904c1772f6c33ecb8b520e1659c48d05c4f1d95a9bedbbd32821c3247105e5d",
+      "response_headers": {
+        "Content-Language": "en",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=ro"
+      ],
+      "html_lang": "ro",
+      "title": "De la un installer fals la Akira ransomware — weownit.net",
+      "h1": "De la un installer fals la Akira ransomware",
+      "description": [
+        "Un studiu de caz DFIR urmărește o intruziune din iulie 2025 până la ransomware."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en",
+        "ro": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=ro",
+        "fr": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en"
+      },
+      "og_locale": [
+        "ro_RO"
+      ],
+      "visible_text_sha256": "5cae4a49521488057755b6f19a29113df93c3790d8918da668cf87061c8b526b",
+      "response_headers": {
+        "Content-Language": "ro",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=ro",
+      "attempts": 1
+    },
+    {
+      "checks": {
+        "canonical": true,
+        "html_lang": true,
+        "hreflang": true,
+        "og_url": true,
+        "og_locale": true,
+        "title": true,
+        "description": true,
+        "og_title": true,
+        "og_description": true,
+        "content": true,
+        "structured_data": true,
+        "fetch": true,
+        "http_200": true,
+        "no_redirect": true
+      },
+      "canonical": [
+        "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=fr"
+      ],
+      "html_lang": "fr",
+      "title": "D’un faux installateur au ransomware Akira — weownit.net",
+      "h1": "D’un faux installateur au ransomware Akira",
+      "description": [
+        "Une étude DFIR retrace une intrusion de juillet 2025 jusqu’au ransomware."
+      ],
+      "hreflang": {
+        "en": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en",
+        "ro": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=ro",
+        "fr": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=fr",
+        "x-default": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=en"
+      },
+      "og_locale": [
+        "fr_FR"
+      ],
+      "visible_text_sha256": "f57bb35e8a495bc9743184345134c2a77582c186ee6a47a86f97567017a5bb68",
+      "response_headers": {
+        "Content-Language": "fr",
+        "Cache-Control": "no-store",
+        "X-SEO-Revision": "30dcd0ec38b31a22b5cc",
+        "X-Robots-Tag": "noindex, nofollow",
+        "CF-Cache-Status": "HIT"
+      },
+      "url": "https://weownit.net/briefing/akira-ransomware-intrusion.html?lang=fr",
+      "attempts": 1
+    }
+  ]
+}

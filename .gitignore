@@ -4,3 +4,9 @@ worker/node_modules/
 
 # Python bytecode caches from local test runs
 __pycache__/
+
+# Generated, deployment-scoped multilingual release artifacts (no credentials).
+seo/.generated/
+.local-release/seo-staging-access.txt
+.local-release/seo-production-*
+.local-release/seo-implementation-*
