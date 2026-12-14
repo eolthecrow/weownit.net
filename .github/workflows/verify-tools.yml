@@ -186,5 +186,6 @@ jobs:
         with:
           name: multilingual-production-evidence-${{ github.run_attempt }}
           path: seo/.generated/production-*.json
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 30
