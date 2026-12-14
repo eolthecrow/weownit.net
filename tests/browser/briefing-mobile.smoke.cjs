@@ -75,6 +75,39 @@ async function main(){
     }
    }finally{await browser.close()}
   }
+  // First-paint regression: a slow enhancement must not show the old listing
+  // in the first viewport. Failed scripts and no-JS visits must remain readable.
+  const firstPaintBrowser=await chromium.launch({headless:true});
+  try{
+   const ctx=await firstPaintBrowser.newContext({viewport:{width:1440,height:900}});
+   await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+   const page=await ctx.newPage();let release;
+   const gate=new Promise(r=>{release=r});
+   await page.route(/briefing-cinematic\.[a-f0-9]+\.js$/,async r=>{await gate;await r.continue()});
+   try{
+    await page.goto(base+'/briefing.html?lang=en',{waitUntil:'commit'});
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').content!=='none'&&getComputedStyle(document.querySelector('#main'),'::before').visibility==='visible');
+    assert.ok(await page.locator('.sb-heading').evaluate(el=>el.getBoundingClientRect().top>=innerHeight-1),'old listing must remain below the initial viewport');
+   }finally{release()}
+   await page.locator('#bc-journey').waitFor({state:'visible'});
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').content==='none');
+   await ctx.close();
+   const failed=await firstPaintBrowser.newContext({viewport:{width:1440,height:900}});
+   await failed.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+   await failed.route(/briefing-cinematic\.[a-f0-9]+\.js$/,r=>r.abort());
+   const fallback=await failed.newPage();await fallback.goto(base+'/briefing.html?lang=en');
+   await fallback.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').visibility==='hidden',{},{timeout:7000});
+   assert.ok(await fallback.locator('#main').isVisible());
+   await fallback.goto(base+'/briefing.html?lang=en#main');
+   assert.equal(await fallback.locator('#main').evaluate(el=>getComputedStyle(el,'::before').content),'none');
+   await failed.close();
+   const noJS=await firstPaintBrowser.newContext({javaScriptEnabled:false});
+   const staticPage=await noJS.newPage();await staticPage.goto(base+'/briefing.html?lang=en');
+   assert.equal(await staticPage.locator('#main').evaluate(el=>getComputedStyle(el,'::before').content),'none');
+   assert.ok(await staticPage.locator('#main').isVisible());
+   await noJS.close();
+   console.log('PASS briefing initial render and fallback invariants');
+  }finally{await firstPaintBrowser.close()}
   // Desktop invariants: same sticky full-screen cinematic sequence, play control and 4 chapter layout.
   const browser=await chromium.launch({headless:true});
   try{const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());const page=await ctx.newPage();await page.goto(base+'/briefing.html?lang=en');await page.locator('#bc-journey').waitFor({state:'visible'});
