@@ -3,6 +3,7 @@
 // and third-party calls are intercepted; no email or payment is created.
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
 const playwright=require(process.env.WIT_PLAYWRIGHT_MODULE||'playwright');
+const classifyCSP=require('./csp-baseline.cjs');
 const base=process.env.SEO_BASE_URL||'https://weownit-seo-staging.vlad-network-security.workers.dev';
 const production=base==='https://weownit.net';
 const evidenceDir=path.resolve('seo/.generated/browser-evidence');
@@ -10,11 +11,11 @@ async function main(){
   let httpCredentials;
   if(!production){const credentials=(await fs.readFile(process.env.SEO_CREDENTIALS_FILE,'utf8')).trim(),colon=credentials.indexOf(':');httpCredentials={username:credentials.slice(0,colon),password:credentials.slice(colon+1)};}
   const browser=await playwright.chromium.launch({headless:true,...(process.env.WIT_CHROMIUM_PATH?{executablePath:process.env.WIT_CHROMIUM_PATH}:{})});
-  await fs.mkdir(evidenceDir,{recursive:true});const checks=[],comparisons=[];let simulatedContact=0,simulatedNewsletter=0;
+  await fs.mkdir(evidenceDir,{recursive:true});const checks=[],comparisons=[],knownCloudflareCSP=[];let simulatedContact=0,simulatedNewsletter=0;
   try{
     for(const width of [1440,390])for(const lang of ['en','ro','fr']){
       const context=await browser.newContext({httpCredentials,viewport:{width,height:900},reducedMotion:'reduce'});
-      const errors=[];const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+      const errors=[],consoleMessages=[];const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',message=>{if(message.type()==='error')consoleMessages.push(message.text());});
       await context.route('**/*',async route=>{
         const request=route.request(),url=request.url();
         if(url.startsWith(base+'/')&&request.method()==='GET')return route.continue();
@@ -29,13 +30,19 @@ async function main(){
         }
         return route.abort();
       });
-      await context.addInitScript(()=>{window.__seoCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__seoCSP.push(e.violatedDirective+' '+e.blockedURI));window.turnstile={render:(_element,options)=>{queueMicrotask(()=>options.callback('synthetic-seo-test'));return 'synthetic';},reset:()=>{}};});
+      await context.addInitScript(()=>{window.__seoCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__seoCSP.push({directive:e.violatedDirective,blockedURI:e.blockedURI,sourceFile:e.sourceFile,lineNumber:e.lineNumber,disposition:e.disposition}));window.turnstile={render:(_element,options)=>{queueMicrotask(()=>options.callback('synthetic-seo-test'));return 'synthetic';},reset:()=>{}};});
       for(const pathname of ['/','/store.html','/tools.html','/contact.html','/briefing.html','/briefing/20261206-teamcity-cve-2026-136858.html','/servicewatch-how.html']){
+        consoleMessages.length=0;
         await page.goto(base+pathname+'?lang='+lang,{waitUntil:'load'});
         await page.waitForFunction(l=>document.documentElement.lang===l,lang);
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://weownit.net'+pathname+'?lang='+lang);
         assert.equal(await page.locator('meta[property="og:locale"]').getAttribute('content'),{en:'en_GB',ro:'ro_RO',fr:'fr_FR'}[lang]);
-        assert.deepEqual(await page.evaluate(()=>window.__seoCSP),[],pathname+' CSP');
+        const violations=await page.evaluate(()=>window.__seoCSP);
+        if(production){
+          const result=classifyCSP({violations,consoleMessages,inlineScripts:await page.locator('script:not([src])').evaluateAll(nodes=>nodes.map(node=>node.textContent))});
+          assert.deepEqual(result.unexpected,[],pathname+' unexpected CSP');
+          knownCloudflareCSP.push(...result.baseline.map(event=>({width,language:lang,path:pathname,...event})));
+        }else assert.deepEqual(violations,[],pathname+' CSP');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),pathname+' overflow '+width);
         const menu=page.locator('[data-nav-toggle]');
         if(await menu.count()&&await menu.isVisible()){
@@ -98,7 +105,7 @@ async function main(){
       assert(changedPercent<2,pathname+' visual change '+changedPercent+'%');
     }
   }finally{await browser.close();}
-  const report={base,checks,comparisons,simulatedContact,simulatedNewsletter,realEmailsSent:0,realPaymentsCreated:0};
+  const report={base,checks,comparisons,knownCloudflareCSP,simulatedContact,simulatedNewsletter,realEmailsSent:0,realPaymentsCreated:0};
   await fs.writeFile(process.env.SEO_BROWSER_REPORT||'docs/reports/multilingual-seo-browser.json',JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({browserChecks:checks.length,visualComparisons:comparisons.length,simulatedContact,simulatedNewsletter,realEmailsSent:0,realPaymentsCreated:0}));
 }

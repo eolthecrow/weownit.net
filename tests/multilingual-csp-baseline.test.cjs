@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const classify=require('./browser/csp-baseline.cjs');
+const evidence=require('../docs/reports/multilingual-seo-production-csp-baseline.json');
+const template=evidence.find(x=>x.base==='https://weownit.net').scripts.find(x=>x.cloudflareDetection).normalizedBody;
+const legitimate=template.replace("r:'RAY',t:'TIME'","r:'abcdef1234567890',t:'MTc5NzI0MDQwMA=='").replace('?ray=RAY','?ray=abcdef1234567890');
+const hash=body=>'sha256-'+crypto.createHash('sha256').update(body).digest('base64');
+const violation={directive:'script-src-elem',blockedURI:'inline',sourceFile:'https://weownit.net/',disposition:'enforce'};
+function fixture(body=legitimate){return {violations:[violation],consoleMessages:["Executing inline script violates CSP. A hash ('"+hash(body)+"') is required."],inlineScripts:[body]};}
+test('no CSP violations requires no exception',()=>assert.deepEqual(classify({violations:[],consoleMessages:[],inlineScripts:[]}),{unexpected:[],baseline:[]}));
+test('the exact blocked Cloudflare bootstrap already present on production is reported separately',()=>{const r=classify(fixture());assert.equal(r.unexpected.length,0);assert.equal(r.baseline.length,1);});
+test('per-request ray and timestamp changes preserve the same trusted template',()=>{const body=template.replaceAll("r:'RAY',t:'TIME'","r:'abcdef1234567890',t:'bmV3LXRpbWU='").replace('?ray=RAY','?ray=abcdef1234567890');assert.equal(classify(fixture(body)).baseline.length,1);});
+test('a different inline script with Cloudflare markers still fails',()=>{const input=fixture(legitimate+'alert("unexpected")');assert.equal(classify(input).unexpected.length,1);});
+test('an external script CSP violation is never treated as the baseline',()=>{const input=fixture();input.violations=[{...violation,blockedURI:'https://unexpected.example/script.js'}];assert.equal(classify(input).unexpected.length,1);});
+test('a CSP event from a different host is never excepted',()=>{const input=fixture();input.violations=[{...violation,sourceFile:'https://unexpected.example/'}];assert.equal(classify(input).unexpected.length,1);});
+test('the actual denied browser hash must match the observed script',()=>{const input=fixture();input.consoleMessages=[];assert.equal(classify(input).unexpected.length,1);});
+test('an additional unaccounted CSP event fails the check',()=>{const input=fixture();input.violations.push({...violation});assert.equal(classify(input).unexpected.length,2);});
+test('JavaScript escapes in the ray cannot be erased by normalization',()=>{const body=legitimate.replace("r:'abcdef1234567890'","r:'\\x27};globalThis.unexpected=1;//'");assert.equal(classify(fixture(body)).unexpected.length,1);});
+test('JavaScript escapes in the timestamp cannot be erased by normalization',()=>{const body=legitimate.replace("t:'MTc5NzI0MDQwMA=='","t:'\\x27};globalThis.unexpected=1;//'");assert.equal(classify(fixture(body)).unexpected.length,1);});
+test('the query ray must match the bootstrap configuration ray',()=>{const body=legitimate.replace('?ray=abcdef1234567890','?ray=0123456789abcdef');assert.equal(classify(fixture(body)).unexpected.length,1);});
