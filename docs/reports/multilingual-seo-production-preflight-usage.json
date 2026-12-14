@@ -1,0 +1,24 @@
+{
+  "data": {
+    "viewer": {
+      "accounts": [
+        {
+          "workersInvocationsAdaptive": [
+            {
+              "quantiles": {
+                "cpuTimeP50": 618,
+                "cpuTimeP99": 6767
+              },
+              "sum": {
+                "errors": 0,
+                "requests": 5024,
+                "subrequests": 2472
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}

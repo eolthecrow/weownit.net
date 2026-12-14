@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: security-tools-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test synthetic local workflows and public-data failure handling
-        run: node --test tests/*.test.cjs tests/multilingual-routing.test.mjs worker/test/*.test.mjs
+        run: node --test --test-concurrency=1 tests/*.test.cjs tests/multilingual-routing.test.mjs worker/test/*.test.mjs
       - name: Test public snapshot evidence handling
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Verify generated editorial pages and feeds
@@ -140,6 +140,9 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.SEO_PRODUCTION_ENABLED == 'true'
     needs: [verify, browser, seo-staging]
     environment: seo-production
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -157,7 +160,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 tools/wait_seo_pages.py "$GITHUB_SHA"
+      - name: Back up the current SEO route and deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 tools/seo_release.py backup --output /tmp/seo-production-before.json
       - name: Deploy the already validated release on the apex only
+        id: activate
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -167,3 +175,8 @@ jobs:
           payments/node_modules/.bin/wrangler deploy --config seo/.generated/wrangler-production.json
           SEO_RELEASE_REVISION=$(node -p 'require("./seo/.generated/manifest.json").revision')
           python3 tools/multilingual_seo.py --base https://weownit.net --expected-revision "$SEO_RELEASE_REVISION" --output seo/.generated/production-audit.json
+      - name: Restore the previous delivery if deployment or live SEO acceptance fails
+        if: failure() && steps.activate.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 tools/seo_release.py rollback --backup /tmp/seo-production-before.json

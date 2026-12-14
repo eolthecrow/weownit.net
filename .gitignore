@@ -8,3 +8,5 @@ __pycache__/
 # Generated, deployment-scoped multilingual release artifacts (no credentials).
 seo/.generated/
 .local-release/seo-staging-access.txt
+.local-release/seo-production-*
+.local-release/seo-implementation-*

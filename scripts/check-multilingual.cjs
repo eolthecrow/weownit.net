@@ -50,6 +50,7 @@ async function main(){
     const live=await dynamic.newPage(),errors=[];live.on('pageerror',e=>errors.push(e.message));
     for(const pathname of ['/','/store.html','/tools.html','/contact.html','/briefing.html','/briefing/20261206-teamcity-cve-2026-136858.html']){
       await live.goto(base+pathname+'?lang=ro',{waitUntil:'load'});
+      if(pathname==='/store.html')assert.equal(await live.locator('#engineering-index').count(),1,'Products enhancement must hydrate once');
       await live.locator('[data-rd-lang="fr"], [data-lang="fr"]').filter({visible:true}).first().click();
       await live.waitForFunction(()=>document.documentElement.lang==='fr');
       const canonical=await live.locator('link[rel="canonical"]').getAttribute('href');

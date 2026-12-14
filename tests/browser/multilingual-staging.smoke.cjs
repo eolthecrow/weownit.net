@@ -4,12 +4,13 @@
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
 const playwright=require(process.env.WIT_PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.SEO_BASE_URL||'https://weownit-seo-staging.vlad-network-security.workers.dev';
+const production=base==='https://weownit.net';
 const evidenceDir=path.resolve('seo/.generated/browser-evidence');
 async function main(){
-  const credentials=(await fs.readFile(process.env.SEO_CREDENTIALS_FILE,'utf8')).trim(),colon=credentials.indexOf(':');
-  const httpCredentials={username:credentials.slice(0,colon),password:credentials.slice(colon+1)};
+  let httpCredentials;
+  if(!production){const credentials=(await fs.readFile(process.env.SEO_CREDENTIALS_FILE,'utf8')).trim(),colon=credentials.indexOf(':');httpCredentials={username:credentials.slice(0,colon),password:credentials.slice(colon+1)};}
   const browser=await playwright.chromium.launch({headless:true,...(process.env.WIT_CHROMIUM_PATH?{executablePath:process.env.WIT_CHROMIUM_PATH}:{})});
-  await fs.mkdir(evidenceDir,{recursive:true});const checks=[],comparisons=[];let simulatedContact=0;
+  await fs.mkdir(evidenceDir,{recursive:true});const checks=[],comparisons=[];let simulatedContact=0,simulatedNewsletter=0;
   try{
     for(const width of [1440,390])for(const lang of ['en','ro','fr']){
       const context=await browser.newContext({httpCredentials,viewport:{width,height:900},reducedMotion:'reduce'});
@@ -21,9 +22,14 @@ async function main(){
           simulatedContact++;
           return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':base},body:JSON.stringify({ok:true,messageId:'synthetic-staging-receipt'})});
         }
+        if(production&&url==='https://checkout.weownit.net/catalog'&&request.method()==='GET')return route.continue();
+        if(url==='https://network-security-assistant.vlad-network-security.workers.dev/newsletter/subscribe'&&request.method()==='POST'){
+          assert.equal(request.postDataJSON().language,lang);simulatedNewsletter++;
+          return route.fulfill({status:202,contentType:'application/json',headers:{'Access-Control-Allow-Origin':base},body:'{"ok":true}'});
+        }
         return route.abort();
       });
-      await context.addInitScript(()=>{window.__seoCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__seoCSP.push(e.violatedDirective+' '+e.blockedURI));});
+      await context.addInitScript(()=>{window.__seoCSP=[];document.addEventListener('securitypolicyviolation',e=>window.__seoCSP.push(e.violatedDirective+' '+e.blockedURI));window.turnstile={render:(_element,options)=>{queueMicrotask(()=>options.callback('synthetic-seo-test'));return 'synthetic';},reset:()=>{}};});
       for(const pathname of ['/','/store.html','/tools.html','/contact.html','/briefing.html','/briefing/20261206-teamcity-cve-2026-136858.html','/servicewatch-how.html']){
         await page.goto(base+pathname+'?lang='+lang,{waitUntil:'load'});
         await page.waitForFunction(l=>document.documentElement.lang===l,lang);
@@ -39,6 +45,17 @@ async function main(){
           await page.locator('#tab-exposure').click();await page.locator('#sample').click();await page.locator('#result').waitFor({state:'visible'});
           assert.equal(await page.locator('#download').isEnabled(),true);
           const downloaded=page.waitForEvent('download');await page.locator('#download').click();assert((await downloaded).suggestedFilename().endsWith('.json'));
+        }
+        if(pathname==='/'){
+          await page.locator('#newsletter-form input[name="email"]').fill('seo-validation@example.com');
+          await page.locator('#newsletter-form input[name="consent"]').check();
+          await page.locator('#newsletter-form button[type="submit"]').click();
+          await page.waitForFunction(()=>document.querySelector('.newsletter-status').dataset.state==='success');
+        }
+        if(production&&pathname==='/store.html'){
+          assert.equal(await page.locator('#engineering-index').count(),1);
+          await page.waitForFunction(()=>[...document.querySelectorAll('[data-buy-key]')].some(a=>a.href.startsWith('https://checkout.weownit.net/buy/')));
+          checks.push({width,language:lang,path:pathname,stripeIntegration:'public catalog and buy links; no Checkout Session created'});
         }
         if(pathname==='/contact.html'){
           await page.fill('#name','Synthetic Staging Reviewer');await page.fill('#email','reviewer@example.com');await page.fill('#message','Synthetic browser validation; no real delivery.');await page.check('#consent');
@@ -66,7 +83,7 @@ async function main(){
         const context=await browser.newContext({httpCredentials:kind==='staging'?httpCredentials:undefined,viewport:{width,height:900},reducedMotion:'reduce'});
         await context.route('**/*',r=>r.request().url().startsWith(origin+'/')&&r.request().method()==='GET'?r.continue():r.abort());
         const page=await context.newPage();await page.goto(origin+pathname+'?lang=en',{waitUntil:'load'});await page.waitForTimeout(300);
-        const geometry=await page.locator('h1').first().boundingBox();const heading=await page.locator('h1').first().innerText();
+        const geometry=await page.locator('h1:visible').first().boundingBox();const heading=await page.locator('h1:visible').first().innerText();
         const file=path.join(evidenceDir,kind+'-'+width+'-'+(pathname==='/'?'home':pathname.slice(1).replace('.html',''))+'.png');
         await page.screenshot({path:file,animations:'disabled'});samples.push({kind,geometry,heading,file});await context.close();
       }
@@ -81,8 +98,8 @@ async function main(){
       assert(changedPercent<2,pathname+' visual change '+changedPercent+'%');
     }
   }finally{await browser.close();}
-  const report={checks,comparisons,simulatedContact,realEmailsSent:0,realPaymentsCreated:0};
-  await fs.writeFile('docs/reports/multilingual-seo-browser.json',JSON.stringify(report,null,2)+'\n');
-  console.log(JSON.stringify({browserChecks:checks.length,visualComparisons:comparisons.length,simulatedContact,realEmailsSent:0,realPaymentsCreated:0}));
+  const report={base,checks,comparisons,simulatedContact,simulatedNewsletter,realEmailsSent:0,realPaymentsCreated:0};
+  await fs.writeFile(process.env.SEO_BROWSER_REPORT||'docs/reports/multilingual-seo-browser.json',JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify({browserChecks:checks.length,visualComparisons:comparisons.length,simulatedContact,simulatedNewsletter,realEmailsSent:0,realPaymentsCreated:0}));
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
