@@ -11,3 +11,32 @@ test('catalogue availability does not promise active checkout',()=>{for(const la
 test('basic site introduction stays within published consulting',()=>{assert(facts.answer('What does weownit.net do?','en').includes('firewall review'));});
 test('technical questions still reach the technical assistant',()=>{for(const q of ['How do you configure a Fortinet service object?','What is a service object in Palo Alto?','How do you calculate OSPF cost?','Explain incident response and forensic evidence','What services does Cisco offer?'])assert.equal(facts.answer(q,'en'),null,q);});
 test('missing question is ignored and unsupported language falls back to English',()=>{assert.equal(facts.answer(null,'en'),null);assert(facts.answer('What services do you offer?','de').startsWith('weownit.net'));});
+
+for(const [q,lang,expected] of [
+ ['What is ServiceWatch?','en','servicewatch'],
+ ['Cum funcționează ServiceWatch?','ro','servicewatch'],
+ ['Comment fonctionne ServiceWatch ?','fr','servicewatch'],
+ ['What is CVE Risk Lens?','en','cve'],
+ ['What tools do you offer?','en','tools'],
+ ['Do you have a free sample?','en','sample'],
+ ['What are the latest security news?','en','briefing'],
+ ['What consulting services does weownit.net offer?','en','services'],
+ ['How do you configure a Fortinet service object?','en',null],
+ ['How do you calculate OSPF cost?','en',null],
+ ['What services does Cisco offer?','en',null]
+])test('contextual knowledge: '+q,()=>assert.equal(facts.reply(q,lang)?.actions[0]??null,expected));
+test('actions are closed to unknown or external destinations',()=>{
+ for(const id of ['__proto__','constructor','https://evil.example','../admin'])assert.equal(facts.action(id,'en'),null);
+ assert.equal(facts.action('cve','ro').path,'tools.html#cve-risk-lens');
+});
+test('published feed actions reject foreign URLs, deduplicate and sort by date',()=>{
+ const r=facts.feedReply([
+  {link:'https://evil.example/briefing/fake.html',title:'Fake',date:'2026-12-15'},
+  {link:'https://weownit.net/briefing/older.html?lang=en',title:'Older',date:'2026-12-12'},
+  {link:'https://weownit.net/briefing/newer.html?lang=en',title:'Newer',date:'2026-12-14'},
+  {link:'https://weownit.net/briefing/newer.html?lang=fr',title:'Duplicate',date:'2026-12-14'},
+  {link:'https://weownit.net/briefing/../admin.html',title:'Invalid',date:'2026-12-15'}
+ ],'en');
+ assert.deepEqual(r.articles.map(a=>a.path),['briefing/newer.html','briefing/older.html']);
+ assert(!r.text.includes('Fake'));assert.equal(facts.feedReply([],'en').articles.length,0);
+});
