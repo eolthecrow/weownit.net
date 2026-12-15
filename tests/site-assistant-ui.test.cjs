@@ -91,3 +91,11 @@ test('blocked microphone policy falls back without requesting microphone',async(
  assert.equal(requested,0);assert.equal(blocked.document.querySelector('.va-chat-mic').hidden,true);
  assert.match(blocked.document.querySelector('.va-stage-hint').textContent,/unavailable/);
 });
+
+// Natural-language navigation must not call the model or redirect technical requests.
+for(const [language,question,expected] of [["show me the contact page","en","/contact.html?lang=en"],["Could you open your products page?","en","/store.html?lang=en"],["Arată-mi pagina de contact!","ro","/contact.html?lang=ro"],["Deschide pagina de servicii","ro","/index.html?lang=ro#services"],["Montrez-moi la page de contact","fr","/contact.html?lang=fr"],["Ouvrez les outils","fr","/tools.html?lang=fr"],["take me to booking","en","/contact.html?lang=en#book"],["open the security briefing","en","/briefing.html?lang=en"],["home","en","/index.html?lang=en#top"],["show me how to configure a firewall","en",null],["show me the contact details for Cisco","en",null],["show me https://evil.example","en",null],["what services do you offer?","en",null],["where is the BGP next hop","en",null],["do not open contact","en",null]])test('navigation intent: '+question,async()=>{
+ const location={href:''};const h=setup(language,{location});await h.ask(question);
+ assert.equal(location.href,expected||'');
+ if(expected)assert.equal(h.requests.length,0);
+ if(question==='show me how to configure a firewall'||question==='where is the BGP next hop')assert.equal(h.requests.length,1);
+});
