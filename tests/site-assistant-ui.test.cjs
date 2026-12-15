@@ -99,3 +99,19 @@ for(const [question,language,expected] of [["show me the contact page","en","/co
  if(expected)assert.equal(h.requests.length,0);
  if(question==='show me how to configure a firewall'||question==='where is the BGP next hop')assert.equal(h.requests.length,1);
 });
+
+test('ServiceWatch answer provides contextual first-party action without AI',async()=>{
+ const location={href:''};const h=setup('en',{location});const reply=await h.ask('What is ServiceWatch?');
+ assert.match(reply,/controlled private pilot/);assert.equal(h.requests.length,0);
+ const b=h.document.querySelectorAll('.va-chat-suggestions button').find(b=>b.textContent==='How ServiceWatch works');
+ assert(b);b.onclick();assert.equal(location.href,'/servicewatch-how.html?lang=en');
+});
+test('local public knowledge is included in bounded follow-up AI context',async()=>{
+ const h=setup('en');await h.ask('What is CVE Risk Lens?');await h.ask('How does BGP work?');
+ assert.equal(h.requests.length,1);assert.equal(h.requests[0].history[0].content,'What is CVE Risk Lens?');
+ assert.match(h.requests[0].history[1].content,/public vulnerability risk signals/);
+});
+test('explicit tool navigation preserves locale and avoids AI',async()=>{
+ const location={href:''};const h=setup('fr',{location});await h.ask('Ouvrez CVE Risk Lens');
+ assert.equal(location.href,'/tools.html?lang=fr#cve-risk-lens');assert.equal(h.requests.length,0);
+});
