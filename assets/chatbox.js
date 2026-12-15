@@ -114,6 +114,34 @@
 
   const quickTargets=["index.html#services","tools.html","store.html","about.html","contact.html"];
 
+  // Explicit site navigation is handled locally, before commercial facts or AI.
+  // Match whole destinations, never arbitrary URLs or technical keyword fragments.
+  const explicitNavigationTarget=(value,language)=>{
+    let q=value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+      .replace(/[’']/g," ").replace(/[-–—]/g," ").replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+    q=q.replace(/^(?:(?:please|can you|could you|would you|poti sa|puteti sa|te rog|va rog|pouvez vous|peux tu|s il vous plait)\s+)+/,"");
+    const command=/^(?:show me|show|open|go to|take me to|navigate to|bring me to|display|where is|where can i find|i want to see|arata mi|arata|deschide mi|deschide|du ma la|mergi la|unde este|unde gasesc|vreau sa vad|montre moi|montrez moi|affiche|affichez|ouvre|ouvrez|aller a|emmene moi a|ou est|ou trouver|je veux voir)\s+/;
+    const explicit=command.test(q);
+    if(explicit)q=q.replace(command,"").replace(/^(?:the|your|our|la|le|les|l|votre|vos|pagina de|pagina|sectiunea de|sectiunea|page de|page des|page|rubrique)\s+/,"")
+      .replace(/^(?:the|your|la|le|les|l|votre|vos|de|des|du|page de|page|pagina de|pagina)\s+/,"")
+      .replace(/\s+(?:page|section|tab|pagina|sectiune|please|te rog|s il vous plait)$/,"").trim();
+    const routes=[
+      [/^(?:contact|contact us|contact page|contacte|contactez nous)$/, "contact.html"],
+      [/^(?:booking|booking page|book a call|book a consultation|schedule a call|programare|programari|rezervare|rendez vous|prise de rendez vous)$/, "contact.html#book"],
+      [/^(?:home|homepage|home page|acasa|pagina principala|accueil)$/, "index.html#top"],
+      [/^(?:briefing|security briefing|news|latest news|stiri|noutati|actualites|veille securite)$/, "briefing.html"],
+      [/^(?:services|servicii|serviciile|consulting|consultanta|conseil|prestations)$/, "index.html#services"],
+      [/^(?:tools|security tools|instrumente|instrumentele|unelte|outils|outils de securite)$/, "tools.html"],
+      [/^(?:products|products page|store|shop|resources|guides|toolkits|produse|produsele|magazin|resurse|produits|boutique|ressources)$/, "store.html"],
+      [/^(?:about|about us|about vladimir|despre|despre noi|despre vladimir|a propos|a propos de vladimir)$/, "about.html"],
+      [/^(?:privacy|privacy notice|privacy policy|confidentialitate|politica de confidentialitate|confidentialite|politique de confidentialite)$/, "privacy.html"]
+    ];
+    // Bare Home/Briefing are unambiguous. Other legacy shortcuts keep existing behavior.
+    if(!explicit&&!/^(?:home|homepage|home page|acasa|accueil|briefing|security briefing)$/.test(q))return null;
+    const match=routes.find(([pattern])=>pattern.test(q));
+    return match?routeWithLanguage(match[1],language):null;
+  };
+
   const localIntentTarget=(value,language)=>{
     const q=value.trim().toLowerCase();
     const patterns={
@@ -413,6 +441,8 @@
       add(greeting,"bot");completedReply(greeting,language);
       return;
     }
+    const explicitTarget=explicitNavigationTarget(q,language);
+    if(explicitTarget){window.location.href=explicitTarget;return;}
     const siteAnswer=window.WeownitSiteFacts?.answer(q,language);
     if(siteAnswer){input.value="";add(q,"user");add(siteAnswer,"bot");completedReply(siteAnswer,language);return;}
     const localTarget=localIntentTarget(q,language);
