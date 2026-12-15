@@ -134,7 +134,13 @@
       [/^(?:tools|security tools|instrumente|instrumentele|unelte|outils|outils de securite)$/, "tools.html"],
       [/^(?:products|products page|store|shop|resources|guides|toolkits|produse|produsele|magazin|resurse|produits|boutique|ressources)$/, "store.html"],
       [/^(?:about|about us|about vladimir|despre|despre noi|despre vladimir|a propos|a propos de vladimir)$/, "about.html"],
-      [/^(?:privacy|privacy notice|privacy policy|confidentialitate|politica de confidentialitate|confidentialite|politique de confidentialite)$/, "privacy.html"]
+      [/^(?:privacy|privacy notice|privacy policy|confidentialitate|politica de confidentialitate|confidentialite|politique de confidentialite)$/, "privacy.html"],
+      [/^servicewatch$/, "servicewatch-how.html"],
+      [/^web check$/, "tools.html#web-check"],
+      [/^cve risk lens$/, "tools.html#cve-risk-lens"],
+      [/^firewall change review$/, "tools-existing.html#firewall-change-review"],
+      [/^incident evidence triage$/, "tools-existing.html#incident-evidence-triage"],
+      [/^(?:free sample|sample report|raport exemplu|rapport exemple)$/, "store.html#network-security-assessment-sample"]
     ];
     // Bare Home/Briefing are unambiguous. Other legacy shortcuts keep existing behavior.
     if(!explicit&&!/^(?:home|homepage|home page|acasa|accueil|briefing|security briefing)$/.test(q))return null;
@@ -367,6 +373,43 @@
     messages.scrollTop=messages.scrollHeight;
     return el;
   };
+  // Render only known, first-party actions using the existing assistant styling.
+  const appendActions=(reply,language)=>{
+    const facts=window.WeownitSiteFacts;
+    const actions=(reply.actions||[]).map(id=>facts?.action?.(id,language)).filter(Boolean);
+    const articles=(reply.articles||[]).filter(a=>/^briefing\/[a-z0-9-]+\.html$/.test(a.path));
+    if(!actions.length&&!articles.length)return;
+    const group=document.createElement("div");group.className="va-chat-suggestions";
+    for(const action of [...articles,...actions]){
+      const button=document.createElement("button");button.type="button";button.textContent=action.label;
+      button.onclick=()=>{window.location.href=routeWithLanguage(action.path,language);};
+      group.appendChild(button);
+    }
+    messages.appendChild(group);messages.scrollTop=messages.scrollHeight;
+  };
+  const remember=(q,a)=>{
+    history.push({role:"user",content:q},{role:"assistant",content:a});
+    if(history.length>6)history.splice(0,history.length-6);
+  };
+  const latestBriefing=async language=>{
+    const facts=window.WeownitSiteFacts;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),5000);
+    try{
+      const response=await fetch("/briefing/feed-"+language+".xml",{cache:"no-cache",signal:controller.signal,redirect:"error",credentials:"same-origin"});
+      if(!response.ok)throw Error("Briefing unavailable");
+      const source=await response.text();
+      if(source.length>512000||/<!DOCTYPE|<!ENTITY/i.test(source))throw Error("Invalid briefing feed");
+      const xml=new DOMParser().parseFromString(source,"application/xml");
+      if(xml.querySelector("parsererror")||!xml.querySelector("rss > channel"))throw Error("Invalid briefing feed");
+      const records=Array.from(xml.querySelectorAll("rss > channel > item")).slice(0,80).map(item=>{
+        const date=new Date(item.querySelector("pubDate")?.textContent||"");
+        return {title:item.querySelector("title")?.textContent,link:item.querySelector("link")?.textContent,date:Number.isFinite(date.getTime())?date.toISOString().slice(0,10):""};
+      });
+      return facts.feedReply(records,language);
+    }catch(_){return facts.feedReply([],language);}
+    finally{clearTimeout(timeout);}
+  };
   let openingGreeting;
   let suggestions;
   let quickLabel;
@@ -443,8 +486,30 @@
     }
     const explicitTarget=explicitNavigationTarget(q,language);
     if(explicitTarget){window.location.href=explicitTarget;return;}
-    const siteAnswer=window.WeownitSiteFacts?.answer(q,language);
-    if(siteAnswer){input.value="";add(q,"user");add(siteAnswer,"bot");completedReply(siteAnswer,language);return;}
+    const facts=window.WeownitSiteFacts;
+    const siteReply=facts?.reply?.(q,language);
+    if(siteReply){
+      input.value="";add(q,"user");
+      if(siteReply.feed){
+        send.disabled=true;mic.disabled=true;refreshStage();
+        const pending=add((copy[language]||copy.en).thinking,"bot");
+        try{
+          const reply=await latestBriefing(language);
+          pending.textContent=reply.text;pending.lang=language;
+          appendActions(reply,language);remember(q,reply.text);completedReply(reply.text,language);
+        }finally{
+          send.disabled=false;mic.disabled=false;resumeListening();refreshStage();
+          if(panel.classList.contains("is-open"))input.focus();
+        }
+      }else{
+        add(siteReply.text,"bot");appendActions(siteReply,language);
+        remember(q,siteReply.text);completedReply(siteReply.text,language);
+      }
+      return;
+    }
+    // Backward-compatible with cached copies of the previous knowledge script.
+    const siteAnswer=facts?.answer(q,language);
+    if(siteAnswer){input.value="";add(q,"user");add(siteAnswer,"bot");remember(q,siteAnswer);completedReply(siteAnswer,language);return;}
     const localTarget=localIntentTarget(q,language);
     if(localTarget){
       window.location.href=localTarget;
@@ -474,7 +539,7 @@
         answer=demoAnswer(q,language);
       }
       pending.textContent=answer;pending.lang=language;completedReply(answer,language);
-      history.push({role:"user",content:q},{role:"assistant",content:answer});
+      remember(q,answer);
     }catch(error){
       console.error("Network & Security Assistant request failed",{
         endpoint:API_ENDPOINT,
