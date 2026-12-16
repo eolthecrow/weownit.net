@@ -88,6 +88,19 @@ class BriefingTests(unittest.TestCase):
         self.assertTrue(all(a['status']=='published' for a in selected))
         self.assertTrue(all(a not in archive for a in selected))
 
+    def test_latest_article_is_featured_on_listing_home_and_localized_feeds(self):
+        published=builder.published_articles(self.data,self.today)
+        _,current,_=builder.split_editions(published)
+        newest=current[0]
+        generated=builder.outputs(self.data,self.today)
+        self.assertIn('class="sb-card sb-feature" id="story-'+newest['slug']+'"',generated['briefing.html'])
+        self.assertIn('briefing/'+newest['slug']+'.html?lang=en',generated['index.html'])
+        for lang in ('en','ro','fr'):
+            feed=ET.fromstring(generated['briefing/feed-'+lang+'.xml'])
+            first=feed.find('channel/item')
+            self.assertEqual(first.findtext('title'),newest[lang]['title'])
+            self.assertTrue(first.findtext('link').endswith('/'+newest['slug']+'.html?lang='+lang))
+
     def test_latest_edition_rolls_over_without_losing_history(self):
         data=copy.deepcopy(self.data)
         next_week=self.today+timedelta(days=7)

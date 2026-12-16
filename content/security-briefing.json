@@ -2953,6 +2953,84 @@
         "help": "Recommandation indépendante de weownit.net",
         "support": "Planifier le changement HA et vérifier l’isolation de gestion et l’authentification."
       }
+    },
+    {
+      "id": "20261216-linux-dirty-wrap",
+      "slug": "20261216-linux-dirty-wrap",
+      "cat": 1,
+      "status": "published",
+      "date": "2026-12-16",
+      "reviewedAt": "2026-12-16",
+      "publishedAt": "2026-12-16",
+      "archive": false,
+      "cves": [
+        "CVE-2026-145930"
+      ],
+      "sources": [
+        [
+          "The Hacker News — 16 Dec 2026",
+          "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+        ],
+        [
+          "Original research — Juan Agustin Niccolini",
+          "https://agus.red/DirtyWrap"
+        ],
+        [
+          "Debian Security Tracker",
+          "https://security-tracker.debian.org/tracker/CVE-2026-145930"
+        ]
+      ],
+      "en": {
+        "title": "Linux Dirty Wrap (CVE-2026-145930): local root escalation and conditional container escape",
+        "desc": "A Linux kernel TLS vulnerability allows an unprivileged local user to gain root on affected systems. The researcher also demonstrated host compromise from Docker under specific conditions. Public exploit code exists; no in-the-wild exploitation was reported by The Hacker News at publication.",
+        "status": "Source verified · prioritize kernel updates",
+        "tech": "Linux kTLS · CVE-2026-145930 · CVSS 7.8 (researcher-reported). Distribution backports can affect applicability.",
+        "step": "Install a supported fixed kernel package from your distribution and schedule a controlled reboot. Upstream stable fixes are available, but downstream package availability varies.",
+        "facts": "The original research reports fixed upstream stable releases 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9. Its temporary module restriction can disrupt network bonding and kTLS-dependent applications, so prioritize vendor updates and review dependencies before any workaround.",
+        "context": "Local code execution is a prerequisite; this is not a standalone unauthenticated remote attack. Prioritize shared Linux hosts, Kubernetes nodes, CI/CD runners and systems executing untrusted workloads. The reported container escape depends on the host's kTLS state. Memory-only changes can evade disk-only integrity checks.",
+        "checks": [
+          "Inventory running kernel versions, distribution security advisories, kTLS dependencies and multi-tenant workloads.",
+          "Roll out vendor-supported kernel fixes in controlled waves; review bonding, TLS offload and service dependencies before any temporary mitigation.",
+          "After reboot, verify the running kernel against the applicable vendor advisory, validate service health, and investigate suspicious privilege changes or host activity."
+        ],
+        "take": "A reboot alone is not remediation: verify that a fixed kernel is actually running. Do not treat container isolation or disk integrity checks as sufficient evidence of safety.",
+        "help": "Independent weownit.net guidance",
+        "support": "Prioritize shared compute and container hosts, preserve relevant telemetry if compromise is suspected, and document patch verification and residual risk."
+      },
+      "ro": {
+        "title": "Linux Dirty Wrap (CVE-2026-145930): escaladare locală la root și evadare condiționată din containere",
+        "desc": "O vulnerabilitate TLS din kernelul Linux permite unui utilizator local fără privilegii să obțină acces root pe sistemele afectate. Cercetătorul a demonstrat și compromiterea gazdei din Docker în anumite condiții. Există cod public de exploatare; The Hacker News nu raporta exploatare activă la publicare.",
+        "status": "Sursă verificată · prioritizează actualizările kernelului",
+        "tech": "Linux kTLS · CVE-2026-145930 · CVSS 7,8 (raportat de cercetător). Backport-urile distribuțiilor pot modifica aplicabilitatea.",
+        "step": "Instalează un pachet de kernel corectat, suportat de distribuție, și planifică o repornire controlată. Corecțiile upstream sunt disponibile, dar disponibilitatea pachetelor diferă.",
+        "facts": "Cercetarea originală indică versiunile stabile upstream corectate 6.1.195, 6.6.165, 6.12.122, 6.18.68 și 7.3.9. Restricționarea temporară a modulului poate afecta bonding-ul și aplicațiile dependente de kTLS; prioritizează actualizările și verifică dependențele înaintea unei măsuri temporare.",
+        "context": "Este necesară execuția locală de cod; nu este un atac independent la distanță, fără autentificare. Prioritizează gazdele Linux partajate, nodurile Kubernetes, runner-ele CI/CD și sistemele cu sarcini neîncrezătoare. Evadarea raportată din containere depinde de starea kTLS a gazdei. Modificările exclusiv în memorie pot evita verificările de integritate bazate doar pe disc.",
+        "checks": [
+          "Inventariază versiunile kernelului activ, advisory-urile distribuțiilor, dependențele kTLS și sarcinile multi-tenant.",
+          "Aplică actualizările suportate în etape controlate; verifică bonding-ul, descărcarea TLS și dependențele serviciilor înaintea oricărei măsuri temporare.",
+          "După repornire, verifică kernelul activ conform advisory-ului, funcționarea serviciilor și eventualele modificări suspecte de privilegii sau activități pe gazdă."
+        ],
+        "take": "Repornirea singură nu este remediere: confirmă că rulează un kernel corectat. Izolarea containerelor și verificările pe disc nu sunt suficiente pentru a demonstra siguranța.",
+        "help": "Recomandare independentă weownit.net",
+        "support": "Prioritizează infrastructura partajată și gazdele containerelor, păstrează telemetria relevantă dacă suspectezi compromiterea și documentează validarea patch-urilor și riscul rezidual."
+      },
+      "fr": {
+        "title": "Linux Dirty Wrap (CVE-2026-145930) : élévation locale vers root et évasion conditionnelle de conteneur",
+        "desc": "Une faille TLS du noyau Linux permet à un utilisateur local sans privilèges d’obtenir les droits root sur les systèmes vulnérables. Le chercheur a également démontré une compromission de l’hôte depuis Docker dans certaines conditions. Un exploit public existe ; The Hacker News ne signalait pas d’exploitation réelle lors de la publication.",
+        "status": "Source vérifiée · prioriser les mises à jour du noyau",
+        "tech": "Linux kTLS · CVE-2026-145930 · CVSS 7,8 (selon le chercheur). Les correctifs rétroportés par les distributions modifient l’applicabilité.",
+        "step": "Installer un paquet de noyau corrigé pris en charge par la distribution et planifier un redémarrage contrôlé. Les correctifs stables amont sont disponibles, mais les paquets des distributions ne le sont pas tous.",
+        "facts": "La recherche originale indique les versions stables amont corrigées 6.1.195, 6.6.165, 6.12.122, 6.18.68 et 7.3.9. La restriction temporaire du module peut perturber l’agrégation réseau et les applications dépendant de kTLS ; privilégier les mises à jour et vérifier les dépendances avant tout contournement.",
+        "context": "L’exécution locale de code est un prérequis ; il ne s’agit pas d’une attaque distante autonome sans authentification. Prioriser les hôtes Linux partagés, les nœuds Kubernetes, les agents CI/CD et les systèmes exécutant des charges non fiables. L’évasion de conteneur rapportée dépend de l’état kTLS de l’hôte. Des modifications uniquement en mémoire peuvent échapper aux contrôles d’intégrité sur disque.",
+        "checks": [
+          "Recenser les versions de noyau en cours d’exécution, les avis des distributions, les dépendances kTLS et les charges multi-locataires.",
+          "Déployer les correctifs pris en charge par vagues contrôlées ; examiner l’agrégation réseau, le traitement TLS et les dépendances des services avant toute mesure temporaire.",
+          "Après redémarrage, vérifier le noyau actif selon l’avis applicable, le fonctionnement des services et les activités suspectes sur l’hôte ou les changements de privilèges."
+        ],
+        "take": "Un redémarrage seul ne constitue pas une remédiation : confirmer qu’un noyau corrigé est réellement actif. L’isolation des conteneurs et les contrôles sur disque ne suffisent pas à démontrer la sécurité.",
+        "help": "Recommandation indépendante de weownit.net",
+        "support": "Prioriser les hôtes partagés et les plateformes de conteneurs, préserver la télémétrie pertinente en cas de suspicion de compromission et documenter la validation des correctifs et les risques résiduels."
+      }
     }
   ]
 }
