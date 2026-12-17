@@ -11,3 +11,66 @@ test('catalogue availability does not promise active checkout',()=>{for(const la
 test('basic site introduction stays within published consulting',()=>{assert(facts.answer('What does weownit.net do?','en').includes('firewall review'));});
 test('technical questions still reach the technical assistant',()=>{for(const q of ['How do you configure a Fortinet service object?','What is a service object in Palo Alto?','How do you calculate OSPF cost?','Explain incident response and forensic evidence','What services does Cisco offer?'])assert.equal(facts.answer(q,'en'),null,q);});
 test('missing question is ignored and unsupported language falls back to English',()=>{assert.equal(facts.answer(null,'en'),null);assert(facts.answer('What services do you offer?','de').startsWith('weownit.net'));});
+
+for(const [q,lang,expected] of [
+ ['What is ServiceWatch?','en','servicewatch'],
+ ['Cum funcționează ServiceWatch?','ro','servicewatch'],
+ ['Comment fonctionne ServiceWatch ?','fr','servicewatch'],
+ ['What is CVE Risk Lens?','en','cve'],
+ ['What tools do you offer?','en','tools'],
+ ['Do you have a free sample?','en','sample'],
+ ['What are the latest security news?','en','briefing'],
+ ['What consulting services does weownit.net offer?','en','services'],
+ ['How do you configure a Fortinet service object?','en',null],
+ ['How do you calculate OSPF cost?','en',null],
+ ['What services does Cisco offer?','en',null]
+])test('contextual knowledge: '+q,()=>assert.equal(facts.reply(q,lang)?.actions[0]??null,expected));
+test('actions are closed to unknown or external destinations',()=>{
+ for(const id of ['__proto__','constructor','https://evil.example','../admin'])assert.equal(facts.action(id,'en'),null);
+ assert.equal(facts.action('cve','ro').path,'tools.html#cve-risk-lens');
+});
+test('published feed actions reject foreign URLs, deduplicate and sort by date',()=>{
+ const r=facts.feedReply([
+  {link:'https://evil.example/briefing/fake.html',title:'Fake',date:'2026-12-15'},
+  {link:'https://weownit.net/briefing/older.html?lang=en',title:'Older',date:'2026-12-12'},
+  {link:'https://weownit.net/briefing/newer.html?lang=en',title:'Newer',date:'2026-12-14'},
+  {link:'https://weownit.net/briefing/newer.html?lang=fr',title:'Duplicate',date:'2026-12-14'},
+  {link:'https://weownit.net/briefing/../admin.html',title:'Invalid',date:'2026-12-15'}
+ ],'en');
+ assert.deepEqual(r.articles.map(a=>a.path),['briefing/newer.html','briefing/older.html']);
+ assert(!r.text.includes('Fake'));assert.equal(facts.feedReply([],'en').articles.length,0);
+});
+
+test('guided FortiGate HA consultation preserves known scope and asks only for missing fields',()=>{
+ let r=facts.guided('I have two FortiGate firewalls running in HA and need a security review','en',null);
+ assert.equal(r.state.step,'version');assert.equal(r.state.topology,1);assert.match(r.text,/software version/);
+ r=facts.guided('7.4.8','en',r.state);assert.equal(r.state.step,'goal');
+ r=facts.guided('Hardening review','en',r.state);assert.equal(r.state,null);
+ assert.match(r.summary,/Fortinet \/ FortiGate/);assert.match(r.summary,/7\.4\.8/);assert.match(r.summary,/HA pair/);assert.match(r.summary,/Nothing has been submitted/);
+});
+for(const [lang,start,vendor,version,topology,goal] of [
+ ['ro','Am nevoie de un audit firewall','Fortinet','Necunoscut','Pereche HA','Review hardening'],
+ ['fr','Je souhaite une revue de pare-feu','Palo Alto Networks','Inconnue','Paire HA','Revue de durcissement']
+])test('localized guided workflow '+lang,()=>{
+ let r=facts.guided(start,lang,null);assert.equal(r.state.step,'vendor');
+ for(const q of [vendor,version,topology,goal])r=facts.guided(q,lang,r.state);
+ assert.equal(r.state,null);assert(r.summary.includes(vendor));assert(r.summary.includes(topology));
+});
+test('guided review rejects credentials and addresses, and supports cancellation',()=>{
+ let r=facts.guided('I need a FortiGate security review','en',null);const before=r.state;
+ for(const q of ['password is example','10.0.0.1','admin@example.test']){
+  r=facts.guided(q,'en',before);assert.equal(r.redacted,true);assert.equal(r.state,before);assert(!r.text.includes(q));
+ }
+ assert.equal(facts.guided('Cancel guided review','en',before).state,null);
+});
+test('general technical questions do not start or hijack guided consulting',()=>{
+ for(const q of ['How do I configure a FortiGate firewall?','How do I review firewall policies?','What services does Cisco offer?'])assert.equal(facts.guided(q,'en',null),null);
+ const r=facts.guided('I need a firewall review','en',null);
+ assert.equal(facts.guided('How does BGP work?','en',r.state),null);
+});
+
+test('already supplied version is reused and unexpected scope input stays local',()=>{
+ const r=facts.guided('I have a FortiGate running FortiOS 7.4.8 in HA and need a security review','en',null);
+ assert.equal(r.state.step,'goal');assert.equal(r.state.version,'7.4.8');
+ for(const q of ['unrecognized string','config system interface\nedit port1'])assert.equal(facts.guided(q,'en',r.state).redacted,true);
+});

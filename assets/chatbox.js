@@ -114,6 +114,40 @@
 
   const quickTargets=["index.html#services","tools.html","store.html","about.html","contact.html"];
 
+  // Explicit site navigation is handled locally, before commercial facts or AI.
+  // Match whole destinations, never arbitrary URLs or technical keyword fragments.
+  const explicitNavigationTarget=(value,language)=>{
+    let q=value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+      .replace(/[’']/g," ").replace(/[-–—]/g," ").replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+    q=q.replace(/^(?:(?:please|can you|could you|would you|poti sa|puteti sa|te rog|va rog|pouvez vous|peux tu|s il vous plait)\s+)+/,"");
+    const command=/^(?:show me|show|open|go to|take me to|navigate to|bring me to|display|where is|where can i find|i want to see|arata mi|arata|deschide mi|deschide|du ma la|mergi la|unde este|unde gasesc|vreau sa vad|montre moi|montrez moi|affiche|affichez|ouvre|ouvrez|aller a|emmene moi a|ou est|ou trouver|je veux voir)\s+/;
+    const explicit=command.test(q);
+    if(explicit)q=q.replace(command,"").replace(/^(?:the|your|our|la|le|les|l|votre|vos|pagina de|pagina|sectiunea de|sectiunea|page de|page des|page|rubrique)\s+/,"")
+      .replace(/^(?:the|your|la|le|les|l|votre|vos|de|des|du|page de|page|pagina de|pagina)\s+/,"")
+      .replace(/\s+(?:page|section|tab|pagina|sectiune|please|te rog|s il vous plait)$/,"").trim();
+    const routes=[
+      [/^(?:contact|contact us|contact page|contacte|contactez nous)$/, "contact.html"],
+      [/^(?:booking|booking page|book a call|book a consultation|schedule a call|programare|programari|rezervare|rendez vous|prise de rendez vous)$/, "contact.html#book"],
+      [/^(?:home|homepage|home page|acasa|pagina principala|accueil)$/, "index.html#top"],
+      [/^(?:briefing|security briefing|news|latest news|stiri|noutati|actualites|veille securite)$/, "briefing.html"],
+      [/^(?:services|servicii|serviciile|consulting|consultanta|conseil|prestations)$/, "index.html#services"],
+      [/^(?:tools|security tools|instrumente|instrumentele|unelte|outils|outils de securite)$/, "tools.html"],
+      [/^(?:products|products page|store|shop|resources|guides|toolkits|produse|produsele|magazin|resurse|produits|boutique|ressources)$/, "store.html"],
+      [/^(?:about|about us|about vladimir|despre|despre noi|despre vladimir|a propos|a propos de vladimir)$/, "about.html"],
+      [/^(?:privacy|privacy notice|privacy policy|confidentialitate|politica de confidentialitate|confidentialite|politique de confidentialite)$/, "privacy.html"],
+      [/^servicewatch$/, "servicewatch-how.html"],
+      [/^web check$/, "tools.html#web-check"],
+      [/^cve risk lens$/, "tools.html#cve-risk-lens"],
+      [/^firewall change review$/, "tools-existing.html#firewall-change-review"],
+      [/^incident evidence triage$/, "tools-existing.html#incident-evidence-triage"],
+      [/^(?:free sample|sample report|raport exemplu|rapport exemple)$/, "store.html#network-security-assessment-sample"]
+    ];
+    // Bare Home/Briefing are unambiguous. Other legacy shortcuts keep existing behavior.
+    if(!explicit&&!/^(?:home|homepage|home page|acasa|accueil|briefing|security briefing)$/.test(q))return null;
+    const match=routes.find(([pattern])=>pattern.test(q));
+    return match?routeWithLanguage(match[1],language):null;
+  };
+
   const localIntentTarget=(value,language)=>{
     const q=value.trim().toLowerCase();
     const patterns={
@@ -339,6 +373,68 @@
     messages.scrollTop=messages.scrollHeight;
     return el;
   };
+  // Render only known, first-party actions using the existing assistant styling.
+  const appendActions=(reply,language)=>{
+    const facts=window.WeownitSiteFacts;
+    const actions=(reply.actions||[]).map(id=>facts?.action?.(id,language)).filter(Boolean);
+    const articles=(reply.articles||[]).filter(a=>/^briefing\/[a-z0-9-]+\.html$/.test(a.path));
+    if(!actions.length&&!articles.length)return;
+    const group=document.createElement("div");group.className="va-chat-suggestions";
+    for(const action of [...articles,...actions]){
+      const button=document.createElement("button");button.type="button";button.textContent=action.label;
+      button.onclick=()=>{window.location.href=routeWithLanguage(action.path,language);};
+      group.appendChild(button);
+    }
+    messages.appendChild(group);messages.scrollTop=messages.scrollHeight;
+  };
+  // Guided scope is private to the current page and never enters model history.
+  let guidedState=null, guidedRevision=0;
+  const appendGuidedControls=(reply,language)=>{
+    if(!reply.choices?.length&&!reply.summary)return;
+    const group=document.createElement("div");group.className="va-chat-suggestions";
+    const revision=guidedRevision;
+    for(const choice of reply.choices||[]){
+      const button=document.createElement("button");button.type="button";button.textContent=choice;
+      button.onclick=()=>{
+        if(revision!==guidedRevision||send.disabled)return;
+        input.value=choice;form.requestSubmit();
+      };
+      group.appendChild(button);
+    }
+    if(reply.summary){
+      const button=document.createElement("button");button.type="button";button.textContent=reply.copyLabel;
+      const status=document.createElement("div");status.className="va-msg-note";status.setAttribute("role","status");status.lang=language;
+      button.onclick=async()=>{
+        try{await window.navigator.clipboard.writeText(reply.summary);status.textContent=reply.copied;}
+        catch(_){status.textContent=reply.copyFail;}
+      };
+      group.appendChild(button);messages.appendChild(group);messages.appendChild(status);
+    }else messages.appendChild(group);
+    messages.scrollTop=messages.scrollHeight;
+  };
+  const remember=(q,a)=>{
+    history.push({role:"user",content:q},{role:"assistant",content:a});
+    if(history.length>6)history.splice(0,history.length-6);
+  };
+  const latestBriefing=async language=>{
+    const facts=window.WeownitSiteFacts;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),5000);
+    try{
+      const response=await fetch("/briefing/feed-"+language+".xml",{cache:"no-cache",signal:controller.signal,redirect:"error",credentials:"same-origin"});
+      if(!response.ok)throw Error("Briefing unavailable");
+      const source=await response.text();
+      if(source.length>512000||/<!DOCTYPE|<!ENTITY/i.test(source))throw Error("Invalid briefing feed");
+      const xml=new DOMParser().parseFromString(source,"application/xml");
+      if(xml.querySelector("parsererror")||!xml.querySelector("rss > channel"))throw Error("Invalid briefing feed");
+      const records=Array.from(xml.querySelectorAll("rss > channel > item")).slice(0,80).map(item=>{
+        const date=new Date(item.querySelector("pubDate")?.textContent||"");
+        return {title:item.querySelector("title")?.textContent,link:item.querySelector("link")?.textContent,date:Number.isFinite(date.getTime())?date.toISOString().slice(0,10):""};
+      });
+      return facts.feedReply(records,language);
+    }catch(_){return facts.feedReply([],language);}
+    finally{clearTimeout(timeout);}
+  };
   let openingGreeting;
   let suggestions;
   let quickLabel;
@@ -399,7 +495,7 @@
   launcher.addEventListener("click",()=>openChat(true));
   panel.querySelector(".va-chat-close").onclick=close;
   panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();close();}});
-  document.addEventListener("site:languagechange",()=>{stopVoice();lastReply=null;refresh();});
+  document.addEventListener("site:languagechange",()=>{stopVoice();lastReply=null;guidedState=null;guidedRevision++;refresh();});
 
   panel.querySelector("form").addEventListener("submit",async e=>{
     e.preventDefault();
@@ -413,8 +509,43 @@
       add(greeting,"bot");completedReply(greeting,language);
       return;
     }
-    const siteAnswer=window.WeownitSiteFacts?.answer(q,language);
-    if(siteAnswer){input.value="";add(q,"user");add(siteAnswer,"bot");completedReply(siteAnswer,language);return;}
+    const explicitTarget=explicitNavigationTarget(q,language);
+    if(explicitTarget){guidedState=null;guidedRevision++;window.location.href=explicitTarget;return;}
+    const facts=window.WeownitSiteFacts;
+    const wasGuided=Boolean(guidedState);
+    const guided=facts?.guided?.(q,language,guidedState);
+    guidedRevision++;
+    if(guided){
+      guidedState=guided.state;input.value="";
+      // Do not echo a rejected sensitive entry or include guided details in AI history.
+      if(!guided.redacted)add(q,"user");
+      add(guided.text,"bot");appendActions(guided,language);appendGuidedControls(guided,language);
+      completedReply(guided.text,language);return;
+    }
+    if(wasGuided)guidedState=null;
+    const siteReply=facts?.reply?.(q,language);
+    if(siteReply){
+      input.value="";add(q,"user");
+      if(siteReply.feed){
+        send.disabled=true;mic.disabled=true;refreshStage();
+        const pending=add((copy[language]||copy.en).thinking,"bot");
+        try{
+          const reply=await latestBriefing(language);
+          pending.textContent=reply.text;pending.lang=language;
+          appendActions(reply,language);remember(q,reply.text);completedReply(reply.text,language);
+        }finally{
+          send.disabled=false;mic.disabled=false;resumeListening();refreshStage();
+          if(panel.classList.contains("is-open"))input.focus();
+        }
+      }else{
+        add(siteReply.text,"bot");appendActions(siteReply,language);
+        remember(q,siteReply.text);completedReply(siteReply.text,language);
+      }
+      return;
+    }
+    // Backward-compatible with cached copies of the previous knowledge script.
+    const siteAnswer=facts?.answer(q,language);
+    if(siteAnswer){input.value="";add(q,"user");add(siteAnswer,"bot");remember(q,siteAnswer);completedReply(siteAnswer,language);return;}
     const localTarget=localIntentTarget(q,language);
     if(localTarget){
       window.location.href=localTarget;
@@ -444,7 +575,7 @@
         answer=demoAnswer(q,language);
       }
       pending.textContent=answer;pending.lang=language;completedReply(answer,language);
-      history.push({role:"user",content:q},{role:"assistant",content:answer});
+      remember(q,answer);
     }catch(error){
       console.error("Network & Security Assistant request failed",{
         endpoint:API_ENDPOINT,

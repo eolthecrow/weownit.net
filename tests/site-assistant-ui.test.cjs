@@ -91,3 +91,43 @@ test('blocked microphone policy falls back without requesting microphone',async(
  assert.equal(requested,0);assert.equal(blocked.document.querySelector('.va-chat-mic').hidden,true);
  assert.match(blocked.document.querySelector('.va-stage-hint').textContent,/unavailable/);
 });
+
+// Natural-language navigation must not call the model or redirect technical requests.
+for(const [question,language,expected] of [["show me the contact page","en","/contact.html?lang=en"],["Could you open your products page?","en","/store.html?lang=en"],["Arată-mi pagina de contact!","ro","/contact.html?lang=ro"],["Deschide pagina de servicii","ro","/index.html?lang=ro#services"],["Montrez-moi la page de contact","fr","/contact.html?lang=fr"],["Ouvrez les outils","fr","/tools.html?lang=fr"],["take me to booking","en","/contact.html?lang=en#book"],["open the security briefing","en","/briefing.html?lang=en"],["home","en","/index.html?lang=en#top"],["show me how to configure a firewall","en",null],["show me the contact details for Cisco","en",null],["show me https://evil.example","en",null],["what services do you offer?","en",null],["where is the BGP next hop","en",null],["do not open contact","en",null]])test('navigation intent: '+question,async()=>{
+ const location={href:''};const h=setup(language,{location});await h.ask(question);
+ assert.equal(location.href,expected||'');
+ if(expected)assert.equal(h.requests.length,0);
+ if(question==='show me how to configure a firewall'||question==='where is the BGP next hop')assert.equal(h.requests.length,1);
+});
+
+test('ServiceWatch answer provides contextual first-party action without AI',async()=>{
+ const location={href:''};const h=setup('en',{location});const reply=await h.ask('What is ServiceWatch?');
+ assert.match(reply,/controlled private pilot/);assert.equal(h.requests.length,0);
+ const b=h.document.querySelectorAll('.va-chat-suggestions button').find(b=>b.textContent==='How ServiceWatch works');
+ assert(b);b.onclick();assert.equal(location.href,'/servicewatch-how.html?lang=en');
+});
+test('local public knowledge is included in bounded follow-up AI context',async()=>{
+ const h=setup('en');await h.ask('What is CVE Risk Lens?');await h.ask('How does BGP work?');
+ assert.equal(h.requests.length,1);assert.equal(h.requests[0].history[0].content,'What is CVE Risk Lens?');
+ assert.match(h.requests[0].history[1].content,/public vulnerability risk signals/);
+});
+test('explicit tool navigation preserves locale and avoids AI',async()=>{
+ const location={href:''};const h=setup('fr',{location});await h.ask('Ouvrez CVE Risk Lens');
+ assert.equal(location.href,'/tools.html?lang=fr#cve-risk-lens');assert.equal(h.requests.length,0);
+});
+
+test('guided consulting completes locally and does not send its context to the AI backend',async()=>{
+ const h=setup('en');
+ assert.match(await h.ask('I have two FortiGate firewalls running in HA and need a security review'),/software version/);
+ assert.match(await h.ask('7.4.8'),/main objective/);
+ const summary=await h.ask('Hardening review');assert.match(summary,/HA pair/);assert.match(summary,/Nothing has been submitted/);
+ assert.equal(h.requests.length,0);
+ assert(h.document.querySelectorAll('.va-chat-suggestions button').some(b=>b.textContent==='Copy consultation summary'));
+ await h.ask('How does BGP work?');assert.equal(h.requests.length,1);assert.equal(h.requests[0].history.length,0);
+});
+test('guided workflow does not echo rejected credentials or send them to the model',async()=>{
+ const h=setup('en');await h.ask('I need a firewall assessment');
+ assert.match(await h.ask('password is example'),/do not share/);
+ assert.equal(h.requests.length,0);assert(!h.document.querySelectorAll('.va-msg.user').some(n=>n.textContent.includes('password is example')));
+ assert.match(await h.ask('Cancel guided review'),/cancelled/);
+});
