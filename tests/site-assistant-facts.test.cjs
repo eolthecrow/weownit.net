@@ -68,3 +68,9 @@ test('general technical questions do not start or hijack guided consulting',()=>
  const r=facts.guided('I need a firewall review','en',null);
  assert.equal(facts.guided('How does BGP work?','en',r.state),null);
 });
+
+test('already supplied version is reused and unexpected scope input stays local',()=>{
+ const r=facts.guided('I have a FortiGate running FortiOS 7.4.8 in HA and need a security review','en',null);
+ assert.equal(r.state.step,'goal');assert.equal(r.state.version,'7.4.8');
+ for(const q of ['unrecognized string','config system interface\nedit port1'])assert.equal(facts.guided(q,'en',r.state).redacted,true);
+});
