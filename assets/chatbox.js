@@ -518,6 +518,7 @@
     if(guided){
       guidedState=guided.state;input.value="";
       // Do not echo a rejected sensitive entry or include guided details in AI history.
+      if(!guided.redacted)add(q,"user");
       add(guided.text,"bot");appendActions(guided,language);appendGuidedControls(guided,language);
       completedReply(guided.text,language);return;
     }
