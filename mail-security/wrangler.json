@@ -1,0 +1,13 @@
+{
+  "name": "weownit-mta-sts-testing",
+  "main": "policy.mjs",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "mta-sts.weownit.net",
+      "custom_domain": true
+    }
+  ]
+}
