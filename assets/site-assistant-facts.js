@@ -118,5 +118,55 @@
     return {text:selected.length?k.latest+'\n'+selected.map(a=>'- '+a.label+(a.date?' ('+a.date+')':'')).join('\n'):k.unavailable,articles:selected,actions:['briefing']};
   }
 
-  return Object.freeze({answer,reply,action,feedReply});
+
+  // Guided consulting is a deterministic, browser-local state machine.
+  // Keep only structured, non-sensitive fields; never accept configurations or credentials.
+  const guideCopy={
+    en:{intro:'A firewall security and hardening assessment may be suitable. Suggested review: management exposure and admin access, policies and NAT, software lifecycle, logging, backups, HA resilience and recovery. No assessment has been performed.',vendor:'Which firewall platform are you using?',version:'Which software version are you currently running? A version number is enough, or choose Unknown.',topology:'Is the firewall standalone, an HA pair, or part of a larger deployment?',goal:'What is your main objective?',finish:'Proposed consultation scope (editable; no assessment performed or price agreed):',fields:['Platform','Software version','Deployment','Objective'],unknown:'Unknown',cancel:'Cancel guided review',cancelled:'Guided review cancelled. You can ask another question.',sensitive:'Please do not share passwords, keys, private addresses or full configurations. Provide only the requested non-sensitive field, or cancel the guided review.',copy:'Copy consultation summary',copied:'Summary copied. Paste and edit it on Contact before sending.',copyFail:'Copy unavailable. Select the summary text and copy it manually.',notSent:'Nothing has been submitted. Confirm scope, access, availability and deliverables with Vladimir.',choices:['Standalone','HA pair','Multiple devices/sites','Unknown','Hardening review','Change validation','Compliance evidence','Troubleshooting','Other']},
+    ro:{intro:'O evaluare de securitate și hardening firewall poate fi potrivită. Propunere: management și administratori, politici și NAT, versiuni, logare, backup, reziliență HA și recuperare. Nu a fost efectuată nicio evaluare.',vendor:'Ce platformă firewall utilizezi?',version:'Ce versiune software rulează? Este suficient numărul versiunii sau alege Necunoscut.',topology:'Firewall-ul este standalone, într-o pereche HA sau într-un mediu mai mare?',goal:'Care este obiectivul principal?',finish:'Arie propusă pentru consultație (editabilă; fără evaluare efectuată sau preț agreat):',fields:['Platformă','Versiune software','Implementare','Obiectiv'],unknown:'Necunoscut',cancel:'Anulează evaluarea ghidată',cancelled:'Evaluarea ghidată a fost anulată. Poți pune altă întrebare.',sensitive:'Nu trimite parole, chei, adrese private sau configurații complete. Oferă doar informația nesensibilă cerută sau anulează evaluarea.',copy:'Copiază sumarul consultației',copied:'Sumar copiat. Lipește-l și editează-l în Contact înainte de trimitere.',copyFail:'Copiere indisponibilă. Selectează și copiază manual sumarul.',notSent:'Nu a fost trimis nimic. Confirmă aria, accesul, disponibilitatea și livrabilele cu Vladimir.',choices:['Standalone','Pereche HA','Mai multe dispozitive/sedii','Necunoscut','Review hardening','Validare schimbare','Dovezi de conformitate','Troubleshooting','Altul']},
+    fr:{intro:'Une revue de sécurité et de durcissement des pare-feu peut convenir. Périmètre proposé : administration, politiques et NAT, versions, journaux, sauvegardes, résilience HA et récupération. Aucune évaluation n’a été effectuée.',vendor:'Quelle plateforme de pare-feu utilisez-vous ?',version:'Quelle version logicielle utilisez-vous ? Un numéro suffit, ou choisissez Inconnue.',topology:'Le pare-feu est-il autonome, en paire HA ou dans un déploiement plus large ?',goal:'Quel est votre objectif principal ?',finish:'Périmètre de consultation proposé (modifiable ; aucune évaluation ni aucun prix convenu) :',fields:['Plateforme','Version logicielle','Déploiement','Objectif'],unknown:'Inconnue',cancel:'Annuler la revue guidée',cancelled:'Revue guidée annulée. Vous pouvez poser une autre question.',sensitive:'Ne partagez pas de mots de passe, clés, adresses privées ou configurations complètes. Indiquez uniquement le champ demandé ou annulez la revue.',copy:'Copier le résumé de consultation',copied:'Résumé copié. Collez-le et modifiez-le dans Contact avant envoi.',copyFail:'Copie indisponible. Sélectionnez et copiez le résumé manuellement.',notSent:'Rien n’a été envoyé. Confirmez le périmètre, les accès, la disponibilité et les livrables avec Vladimir.',choices:['Autonome','Paire HA','Plusieurs équipements/sites','Inconnue','Revue de durcissement','Validation de changement','Preuves de conformité','Dépannage','Autre']}
+  };
+  const platforms=['Fortinet / FortiGate','Palo Alto Networks','Check Point','Cisco','Other / Unknown'];
+  const norm=s=>typeof s==='string'?s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').replace(/[-–—]/g,' ').replace(/[?.!]+$/,'').replace(/\s+/g,' ').trim():'';
+  function platform(q){
+    const hits=[/\b(?:fortinet|fortigate|fortios)\b/,/\b(?:palo alto|pan os|panorama)\b/,/\b(?:check point|checkpoint|gaia)\b/,/\b(?:cisco|asa|ftd|firepower)\b/].map((p,i)=>p.test(q)?i:-1).filter(i=>i>=0);
+    return hits.length===1?platforms[hits[0]]:null;
+  }
+  const unknown=q=>/^(?:unknown|not sure|i don t know|skip|necunoscut|nu stiu|inconnu|inconnue|je ne sais pas|passer|other|altul|autre)$/.test(q);
+  const unsafe=q=>/\b(?:password|passwd|secret|api key|private key|parola|parole|mot de passe|cle privee|token)\b|-----begin|(?:\d{1,3}\.){3}\d{1,3}(?![\d.])|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(q);
+  const optionIndex=(q,indices)=>indices.find(i=>Object.values(guideCopy).some(c=>norm(c.choices[i])===q));
+  function guided(question,language,previous){
+    if(typeof question!=='string')return null;
+    const q=norm(question),c=guideCopy[language]||guideCopy.en;
+    const start=/\b(?:firewall|firewalls|pare feu|pare feux|fortigate|fortinet|palo alto|check point|checkpoint)\b/.test(q)&&/\b(?:review|assessment|audit|hardening|evaluare|auditare|revizuire|durcissement|revue|evaluation)\b/.test(q)&&/\b(?:i need|we need|i want|we want|looking for|i have|we have|need|vreau|am nevoie|avem nevoie|doresc|je souhaite|je veux|j ai besoin|nous avons besoin|nous souhaitons|nous avons)\b/.test(q)&&!/^(?:how|what|why|cum|ce|comment|pourquoi)\b/.test(q);
+    const active=previous?.step&&previous.step!=='done';
+    if(active&&/^(?:cancel|stop|exit|annule|annuler|anuleaza|opreste|renunta|cancel guided review|anuleaza evaluarea ghidata|annuler la revue guidee)$/.test(q))return {text:c.cancelled,actions:[],state:null};
+    if(!active&&!start)return null;
+    if(unsafe(question))return {text:c.sensitive,actions:[],state:active?previous:null,choices:active?[c.cancel]:[]};
+    const s=start?{step:'vendor',vendor:platform(q),version:null,topology:/\b(?:ha|high availability|ha pair|pereche ha|paire ha)\b/.test(q)?1:/\b(?:standalone|autonome)\b/.test(q)?0:null,goal:null}:{...previous};
+    const intro=start?c.intro+'\n\n':'';
+    if(!start){
+      if(s.step==='vendor'){
+        const v=platform(q);
+        if(v&&q.length<=70)s.vendor=v;else if(unknown(q)||q===norm(platforms[4]))s.vendor=platforms[4];else return null;
+      }else if(s.step==='version'){
+        const v=/^(?:(?:fortios|pan os|gaia|version|versiunea|r)\s*)?(\d{1,3}(?:\.\d{1,3}){1,2}(?:-h\d{1,3})?)$/i.exec(question.trim().replace(/^(?:PAN-OS)\s+/i,'PAN OS '));
+        if(v)s.version=v[1];else if(unknown(q))s.version='?';else return null;
+      }else if(s.step==='topology'){
+        const i=optionIndex(q,[0,1,2,3]);
+        if(i!==undefined)s.topology=i;else if(/^(?:ha|high availability|active passive|active active|2 firewalls in ha)$/.test(q))s.topology=1;else if(unknown(q))s.topology=3;else return null;
+      }else if(s.step==='goal'){
+        const i=optionIndex(q,[4,5,6,7,8]);
+        if(i!==undefined)s.goal=i;else if(unknown(q))s.goal=8;else return null;
+      }
+    }
+    const next=!s.vendor?'vendor':!s.version?'version':s.topology===null?'topology':s.goal===null?'goal':'done';
+    s.step=next;
+    const choices=next==='vendor'?platforms:next==='version'?[c.unknown]:next==='topology'?c.choices.slice(0,4):next==='goal'?c.choices.slice(4):[];
+    if(next!=='done')return {text:intro+c[next],state:s,choices:[...choices,c.cancel],actions:['services','contact']};
+    const summary=c.finish+'\n'+c.fields.map((field,i)=>field+': '+[s.vendor,s.version==='?'?c.unknown:s.version,c.choices[s.topology],c.choices[s.goal]][i]).join('\n')+'\n'+c.notSent;
+    return {text:summary,state:null,summary,copyLabel:c.copy,copied:c.copied,copyFail:c.copyFail,actions:['services','contact','book']};
+  }
+
+  return Object.freeze({answer,reply,action,feedReply,guided});
 });
