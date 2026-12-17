@@ -40,3 +40,31 @@ test('published feed actions reject foreign URLs, deduplicate and sort by date',
  assert.deepEqual(r.articles.map(a=>a.path),['briefing/newer.html','briefing/older.html']);
  assert(!r.text.includes('Fake'));assert.equal(facts.feedReply([],'en').articles.length,0);
 });
+
+test('guided FortiGate HA consultation preserves known scope and asks only for missing fields',()=>{
+ let r=facts.guided('I have two FortiGate firewalls running in HA and need a security review','en',null);
+ assert.equal(r.state.step,'version');assert.equal(r.state.topology,1);assert.match(r.text,/software version/);
+ r=facts.guided('7.4.8','en',r.state);assert.equal(r.state.step,'goal');
+ r=facts.guided('Hardening review','en',r.state);assert.equal(r.state,null);
+ assert.match(r.summary,/Fortinet \/ FortiGate/);assert.match(r.summary,/7\.4\.8/);assert.match(r.summary,/HA pair/);assert.match(r.summary,/Nothing has been submitted/);
+});
+for(const [lang,start,vendor,version,topology,goal] of [
+ ['ro','Am nevoie de un audit firewall','Fortinet','Necunoscut','Pereche HA','Review hardening'],
+ ['fr','Je souhaite une revue de pare-feu','Palo Alto Networks','Inconnue','Paire HA','Revue de durcissement']
+])test('localized guided workflow '+lang,()=>{
+ let r=facts.guided(start,lang,null);assert.equal(r.state.step,'vendor');
+ for(const q of [vendor,version,topology,goal])r=facts.guided(q,lang,r.state);
+ assert.equal(r.state,null);assert(r.summary.includes(vendor));assert(r.summary.includes(topology));
+});
+test('guided review rejects credentials and addresses, and supports cancellation',()=>{
+ let r=facts.guided('I need a FortiGate security review','en',null);const before=r.state;
+ for(const q of ['password is example','10.0.0.1','admin@example.test']){
+  r=facts.guided(q,'en',before);assert.equal(r.redacted,true);assert.equal(r.state,before);assert(!r.text.includes(q));
+ }
+ assert.equal(facts.guided('Cancel guided review','en',before).state,null);
+});
+test('general technical questions do not start or hijack guided consulting',()=>{
+ for(const q of ['How do I configure a FortiGate firewall?','How do I review firewall policies?','What services does Cisco offer?'])assert.equal(facts.guided(q,'en',null),null);
+ const r=facts.guided('I need a firewall review','en',null);
+ assert.equal(facts.guided('How does BGP work?','en',r.state),null);
+});
