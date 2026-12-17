@@ -115,3 +115,19 @@ test('explicit tool navigation preserves locale and avoids AI',async()=>{
  const location={href:''};const h=setup('fr',{location});await h.ask('Ouvrez CVE Risk Lens');
  assert.equal(location.href,'/tools.html?lang=fr#cve-risk-lens');assert.equal(h.requests.length,0);
 });
+
+test('guided consulting completes locally and does not send its context to the AI backend',async()=>{
+ const h=setup('en');
+ assert.match(await h.ask('I have two FortiGate firewalls running in HA and need a security review'),/software version/);
+ assert.match(await h.ask('7.4.8'),/main objective/);
+ const summary=await h.ask('Hardening review');assert.match(summary,/HA pair/);assert.match(summary,/Nothing has been submitted/);
+ assert.equal(h.requests.length,0);
+ assert(h.document.querySelectorAll('.va-chat-suggestions button').some(b=>b.textContent==='Copy consultation summary'));
+ await h.ask('How does BGP work?');assert.equal(h.requests.length,1);assert.equal(h.requests[0].history.length,0);
+});
+test('guided workflow does not echo rejected credentials or send them to the model',async()=>{
+ const h=setup('en');await h.ask('I need a firewall assessment');
+ assert.match(await h.ask('password is example'),/do not share/);
+ assert.equal(h.requests.length,0);assert(!h.document.querySelectorAll('.va-msg.user').some(n=>n.textContent.includes('password is example')));
+ assert.match(await h.ask('Cancel guided review'),/cancelled/);
+});
