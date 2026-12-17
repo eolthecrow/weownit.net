@@ -74,3 +74,27 @@ test('already supplied version is reused and unexpected scope input stays local'
  assert.equal(r.state.step,'goal');assert.equal(r.state.version,'7.4.8');
  for(const q of ['unrecognized string','config system interface\nedit port1'])assert.equal(facts.guided(q,'en',r.state).redacted,true);
 });
+
+for(const [q,id] of [
+ ['I need a network security assessment','network'],['I need help with BGP','routing'],['We need an EVPN-VXLAN architecture review','fabric'],['I need IPsec VPN troubleshooting','vpn'],['We need incident response support','incident'],['I need Ansible automation','automation'],['We need external exposure review','exposure'],['I need to review CVE-2026-12345','cve']
+])test('multidomain local consultation '+id,()=>{
+ let r=facts.guided(q,'en',null);assert.equal(r.state.domain,id);
+ r=facts.guided(r.choices[0],'en',r.state);assert.equal(r.state.step,'objective');
+ r=facts.guided(r.choices[0],'en',r.state);assert.equal(r.state,null);assert(r.summary.includes('Nothing has been submitted'));assert(r.actions.includes('book'));
+ if(id==='cve')assert(r.summary.includes('CVE-2026-12345'));
+});
+test('domain selector and localization',()=>{
+ let r=facts.guided('start guided consultation','en',null);assert.equal(r.choices.length,10);
+ r=facts.guided('Data center architecture and segmentation','en',r.state);assert.equal(r.state.domain,'fabric');
+ for(const [q,l,id] of [['Am nevoie de un audit rețea','ro','network'],['Je souhaite une revue VPN','fr','vpn']]){
+  let x=facts.guided(q,l,null);assert.equal(x.state.domain,id);x=facts.guided(x.choices[0],l,x.state);x=facts.guided(x.choices[0],l,x.state);assert(x.summary);
+ }
+});
+test('multidomain privacy, cancellation and educational fallback',()=>{
+ const r=facts.guided('I need BGP help','en',null);
+ for(const q of ['10.0.0.1','unknown free form','password test'])assert(facts.guided(q,'en',r.state).redacted);
+ assert.equal(facts.guided('How does BGP work?','en',r.state),null);
+ assert.equal(facts.guided('cancel','en',r.state).state,null);
+ assert.equal(facts.guided('How does BGP work?','en',null),null);
+ assert.equal(facts.guided('I need a Cisco ASA review','en',null).state.vendor,'Cisco');
+});
