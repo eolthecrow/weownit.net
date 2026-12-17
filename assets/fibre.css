@@ -1,3 +1,5 @@
+.rd-root{--f-artwork-scale:.85}
+.rd-hero .rack img{transform:scale(var(--f-artwork-scale))}
 .f-ready .rd-header{position:sticky;top:0;background:#06131afc;border-color:#263941}
 .f-ready .skip:focus{z-index:60}
 .f-ready #rd-top>:not(.check-band){display:none}
@@ -18,8 +20,8 @@
 .image2{background-position:99.68% .31%}
 .image3{background-position:.32% 99.69%}
 .image4{background-position:99.68% 99.69%}
-.f-image{position:absolute;top:51%;left:69.5%;width:min(65%, calc((var(--room) - var(--bar)) * 1.53),1190px);aspect-ratio:1.5;transform:translate(-50%,-46%) scale(.91);opacity:0;transition:opacity .5s ease,transform .85s cubic-bezier(.15,.65,.25,1);mask-image:linear-gradient(to right,transparent,#000 24%,#000 95%,#000),linear-gradient(to bottom,transparent,#000 9%,#000 79%,transparent 99%);mask-composite:intersect}
-.f-image.on{transform:translate(-50%,-50%);opacity:1}
+.f-image{position:absolute;top:51%;left:69.5%;width:min(65%, calc((var(--room) - var(--bar)) * 1.53),1190px);aspect-ratio:1.5;transform:translate(-50%,-46%) scale(calc(.91 * var(--f-artwork-scale)));opacity:0;transition:opacity .5s ease,transform .85s cubic-bezier(.15,.65,.25,1);mask-image:linear-gradient(to right,transparent,#000 24%,#000 95%,#000),linear-gradient(to bottom,transparent,#000 9%,#000 79%,transparent 99%);mask-composite:intersect}
+.f-image.on{transform:translate(-50%,-50%) scale(var(--f-artwork-scale));opacity:1}
 .f-image svg{display:block;width:100%;height:100%;stroke-linecap:round}
 .f-filament,.f-loop,.f-ring{stroke:white;stroke-width:1.75;filter:drop-shadow(0 0 3px #4affd4) drop-shadow(0 0 6px #29ffc6);stroke-dasharray:1 125 15 145}
 .f-image.on :is(.f-filament,.f-loop,.f-ring){animation:travel 3.9s linear infinite}
