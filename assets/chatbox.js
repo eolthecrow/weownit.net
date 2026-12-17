@@ -387,6 +387,31 @@
     }
     messages.appendChild(group);messages.scrollTop=messages.scrollHeight;
   };
+  // Guided scope is private to the current page and never enters model history.
+  let guidedState=null, guidedRevision=0;
+  const appendGuidedControls=(reply,language)=>{
+    if(!reply.choices?.length&&!reply.summary)return;
+    const group=document.createElement("div");group.className="va-chat-suggestions";
+    const revision=guidedRevision;
+    for(const choice of reply.choices||[]){
+      const button=document.createElement("button");button.type="button";button.textContent=choice;
+      button.onclick=()=>{
+        if(revision!==guidedRevision||send.disabled)return;
+        input.value=choice;form.requestSubmit();
+      };
+      group.appendChild(button);
+    }
+    if(reply.summary){
+      const button=document.createElement("button");button.type="button";button.textContent=reply.copyLabel;
+      const status=document.createElement("div");status.className="va-msg-note";status.setAttribute("role","status");status.lang=language;
+      button.onclick=async()=>{
+        try{await window.navigator.clipboard.writeText(reply.summary);status.textContent=reply.copied;}
+        catch(_){status.textContent=reply.copyFail;}
+      };
+      group.appendChild(button);messages.appendChild(group);messages.appendChild(status);
+    }else messages.appendChild(group);
+    messages.scrollTop=messages.scrollHeight;
+  };
   const remember=(q,a)=>{
     history.push({role:"user",content:q},{role:"assistant",content:a});
     if(history.length>6)history.splice(0,history.length-6);
@@ -470,7 +495,7 @@
   launcher.addEventListener("click",()=>openChat(true));
   panel.querySelector(".va-chat-close").onclick=close;
   panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();close();}});
-  document.addEventListener("site:languagechange",()=>{stopVoice();lastReply=null;refresh();});
+  document.addEventListener("site:languagechange",()=>{stopVoice();lastReply=null;guidedState=null;guidedRevision++;refresh();});
 
   panel.querySelector("form").addEventListener("submit",async e=>{
     e.preventDefault();
@@ -485,8 +510,18 @@
       return;
     }
     const explicitTarget=explicitNavigationTarget(q,language);
-    if(explicitTarget){window.location.href=explicitTarget;return;}
+    if(explicitTarget){guidedState=null;guidedRevision++;window.location.href=explicitTarget;return;}
     const facts=window.WeownitSiteFacts;
+    const wasGuided=Boolean(guidedState);
+    const guided=facts?.guided?.(q,language,guidedState);
+    guidedRevision++;
+    if(guided){
+      guidedState=guided.state;input.value="";
+      // Do not echo a rejected sensitive entry or include guided details in AI history.
+      add(guided.text,"bot");appendActions(guided,language);appendGuidedControls(guided,language);
+      completedReply(guided.text,language);return;
+    }
+    if(wasGuided)guidedState=null;
     const siteReply=facts?.reply?.(q,language);
     if(siteReply){
       input.value="";add(q,"user");
