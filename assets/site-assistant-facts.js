@@ -142,7 +142,7 @@
     const active=previous?.step&&previous.step!=='done';
     if(active&&/^(?:cancel|stop|exit|annule|annuler|anuleaza|opreste|renunta|cancel guided review|anuleaza evaluarea ghidata|annuler la revue guidee)$/.test(q))return {text:c.cancelled,actions:[],state:null};
     if(!active&&!start)return null;
-    if(unsafe(question))return {text:c.sensitive,actions:[],state:active?previous:null,choices:active?[c.cancel]:[]};
+    if(unsafe(question))return {text:c.sensitive,actions:[],state:active?previous:null,choices:active?[c.cancel]:[],redacted:true};
     const s=start?{step:'vendor',vendor:platform(q),version:null,topology:/\b(?:ha|high availability|ha pair|pereche ha|paire ha)\b/.test(q)?1:/\b(?:standalone|autonome)\b/.test(q)?0:null,goal:null}:{...previous};
     const intro=start?c.intro+'\n\n':'';
     if(!start){
