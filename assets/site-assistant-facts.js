@@ -133,7 +133,7 @@
     return hits.length===1?platforms[hits[0]]:null;
   }
   const unknown=q=>/^(?:unknown|not sure|i don t know|skip|necunoscut|nu stiu|inconnu|inconnue|je ne sais pas|passer|other|altul|autre)$/.test(q);
-  const unsafe=q=>/\b(?:password|passwd|secret|api key|private key|parola|parole|mot de passe|cle privee|token)\b|-----begin|(?:\d{1,3}\.){3}\d{1,3}(?![\d.])|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(q);
+  const unsafe=q=>/[\r\n]|\b(?:passwords?|passwd|secrets?|api[ _-]?key|private[ _-]?key|parola|parole|mot de passe|cle privee|tokens?|bearer|set password|config system|show running-config)\b|-----begin|(?:\d{1,3}\.){3}\d{1,3}(?![\d.])|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(q);
   const optionIndex=(q,indices)=>indices.find(i=>Object.values(guideCopy).some(c=>norm(c.choices[i])===q));
   function guided(question,language,previous){
     if(typeof question!=='string')return null;
@@ -143,21 +143,23 @@
     if(active&&/^(?:cancel|stop|exit|annule|annuler|anuleaza|opreste|renunta|cancel guided review|anuleaza evaluarea ghidata|annuler la revue guidee)$/.test(q))return {text:c.cancelled,actions:[],state:null};
     if(!active&&!start)return null;
     if(unsafe(question))return {text:c.sensitive,actions:[],state:active?previous:null,choices:active?[c.cancel]:[],redacted:true};
-    const s=start?{step:'vendor',vendor:platform(q),version:null,topology:/\b(?:ha|high availability|ha pair|pereche ha|paire ha)\b/.test(q)?1:/\b(?:standalone|autonome)\b/.test(q)?0:null,goal:null}:{...previous};
+    const knownVersion=/\b(?:fortios|pan os|gaia|version|versiunea)\s+(\d{1,3}(?:\.\d{1,3}){1,2})\b/i.exec(q)?.[1]||null;
+    const s=start?{step:'vendor',vendor:platform(q),version:knownVersion,topology:/\b(?:ha|high availability|ha pair|pereche ha|paire ha)\b/.test(q)?1:/\b(?:standalone|autonome)\b/.test(q)?0:null,goal:null}:{...previous};
     const intro=start?c.intro+'\n\n':'';
+    const unmatched=()=>/^(?:how (?:do|does|can|is|to)|what (?:is|are|does)|why|explain|cum|ce este|comment|pourquoi|explique)\b/.test(q)?null:{text:c[s.step],state:s,choices:[c.cancel],actions:[],redacted:true};
     if(!start){
       if(s.step==='vendor'){
         const v=platform(q);
-        if(v&&q.length<=70)s.vendor=v;else if(unknown(q)||q===norm(platforms[4]))s.vendor=platforms[4];else return null;
+        if(v&&q.length<=70)s.vendor=v;else if(unknown(q)||q===norm(platforms[4]))s.vendor=platforms[4];else return unmatched();
       }else if(s.step==='version'){
         const v=/^(?:(?:fortios|pan os|gaia|version|versiunea|r)\s*)?(\d{1,3}(?:\.\d{1,3}){1,2}(?:-h\d{1,3})?)$/i.exec(question.trim().replace(/^(?:PAN-OS)\s+/i,'PAN OS '));
-        if(v)s.version=v[1];else if(unknown(q))s.version='?';else return null;
+        if(v)s.version=v[1];else if(unknown(q))s.version='?';else return unmatched();
       }else if(s.step==='topology'){
         const i=optionIndex(q,[0,1,2,3]);
-        if(i!==undefined)s.topology=i;else if(/^(?:ha|high availability|active passive|active active|2 firewalls in ha)$/.test(q))s.topology=1;else if(unknown(q))s.topology=3;else return null;
+        if(i!==undefined)s.topology=i;else if(/^(?:ha|high availability|active passive|active active|2 firewalls in ha)$/.test(q))s.topology=1;else if(unknown(q))s.topology=3;else return unmatched();
       }else if(s.step==='goal'){
         const i=optionIndex(q,[4,5,6,7,8]);
-        if(i!==undefined)s.goal=i;else if(unknown(q))s.goal=8;else return null;
+        if(i!==undefined)s.goal=i;else if(unknown(q))s.goal=8;else return unmatched();
       }
     }
     const next=!s.vendor?'vendor':!s.version?'version':s.topology===null?'topology':s.goal===null?'goal':'done';
