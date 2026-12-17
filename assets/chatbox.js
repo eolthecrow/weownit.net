@@ -438,6 +438,7 @@
   let openingGreeting;
   let suggestions;
   let quickLabel;
+  let consultationButton;
   let quickHint;
   let privacyHint;
   const refresh=()=>{
@@ -468,6 +469,9 @@
         b.onclick=()=>{window.location.href=routeWithLanguage(target);};
         suggestions.appendChild(b);
       });
+      consultationButton=document.createElement("button");consultationButton.type="button";
+      consultationButton.onclick=()=>{if(send.disabled)return;input.value=({en:"Start guided consultation",ro:"Consultație ghidată",fr:"Consultation guidée"}[lang()]);form.requestSubmit();};
+      suggestions.appendChild(consultationButton);
       quickHint=document.createElement("div");
       quickHint.className="va-chat-quick-hint";
       privacyHint=document.createElement("div");
@@ -479,7 +483,7 @@
     quickLabel.textContent=t.quickLabel;
     quickHint.textContent=t.quickHint;
     privacyHint.textContent=t.privacyHint;
-    [...suggestions.children].forEach((button,index)=>button.textContent=t.quickActions[index]);
+    [...suggestions.children].forEach((button,index)=>button.textContent=t.quickActions[index]||({en:"Guided consultation",ro:"Consultație ghidată",fr:"Consultation guidée"}[lang()]));
   };
   const close=()=>{
     stopVoice();voiceMode=false;panel.classList.remove("is-open");dock.hidden=false;

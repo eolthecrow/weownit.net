@@ -135,10 +135,10 @@
   const unknown=q=>/^(?:unknown|not sure|i don t know|skip|necunoscut|nu stiu|inconnu|inconnue|je ne sais pas|passer|other|altul|autre)$/.test(q);
   const unsafe=q=>/[\r\n]|\b(?:passwords?|passwd|secrets?|api[ _-]?key|private[ _-]?key|parola|parole|mot de passe|cle privee|tokens?|bearer|set password|config system|show running-config)\b|-----begin|(?:\d{1,3}\.){3}\d{1,3}(?![\d.])|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(q);
   const optionIndex=(q,indices)=>indices.find(i=>Object.values(guideCopy).some(c=>norm(c.choices[i])===q));
-  function guided(question,language,previous){
+  function firewallGuided(question,language,previous){
     if(typeof question!=='string')return null;
     const q=norm(question),c=guideCopy[language]||guideCopy.en;
-    const start=/\b(?:firewall|firewalls|pare feu|pare feux|fortigate|fortinet|palo alto|check point|checkpoint)\b/.test(q)&&/\b(?:review|assessment|audit|hardening|evaluare|auditare|revizuire|durcissement|revue|evaluation)\b/.test(q)&&/\b(?:i need|we need|i want|we want|looking for|i have|we have|need|vreau|am nevoie|avem nevoie|doresc|je souhaite|je veux|j ai besoin|nous avons besoin|nous souhaitons|nous avons)\b/.test(q)&&!/^(?:how|what|why|cum|ce|comment|pourquoi)\b/.test(q);
+    const start=/\b(?:firewall|firewalls|pare feu|pare feux|fortigate|fortinet|fortios|palo alto|pan os|panorama|check point|checkpoint|gaia|cisco asa|ftd|firepower)\b/.test(q)&&/\b(?:review|assessment|audit|hardening|evaluare|auditare|revizuire|durcissement|revue|evaluation)\b/.test(q)&&/\b(?:i need|we need|i want|we want|looking for|i have|we have|need|vreau|am nevoie|avem nevoie|doresc|je souhaite|je veux|j ai besoin|nous avons besoin|nous souhaitons|nous avons)\b/.test(q)&&!/^(?:how|what|why|cum|ce|comment|pourquoi)\b/.test(q);
     const active=previous?.step&&previous.step!=='done';
     if(active&&/^(?:cancel|stop|exit|annule|annuler|anuleaza|opreste|renunta|cancel guided review|anuleaza evaluarea ghidata|annuler la revue guidee)$/.test(q))return {text:c.cancelled,actions:[],state:null};
     if(!active&&!start)return null;
@@ -168,6 +168,78 @@
     if(next!=='done')return {text:intro+c[next],state:s,choices:[...choices,c.cancel],actions:['services','contact']};
     const summary=c.finish+'\n'+c.fields.map((field,i)=>field+': '+[s.vendor,s.version==='?'?c.unknown:s.version,c.choices[s.topology],c.choices[s.goal]][i]).join('\n')+'\n'+c.notSent;
     return {text:summary,state:null,summary,copyLabel:c.copy,copied:c.copied,copyFail:c.copyFail,actions:['services','contact','book']};
+  }
+
+
+  // Each journey uses approved choices, not arbitrary configuration input.
+  // Localized fields are indexed by stable IDs and never sent to the model.
+  const domains={
+    network:{match:/\b(?:network security|network assessment|network audit|security assessment|securitatea retelei|securitate retea|audit retea|evaluare retea|securite reseau|audit reseau|evaluation reseau)\b/,actions:['services','sample','contact'],en:['Network security assessment','Review exposure, segmentation, access controls, management and monitoring evidence.','Environment?','Enterprise network|Service-provider network|Hybrid / cloud|Unknown','Primary objective?','Security baseline|Segmentation review|Compliance evidence|Remediation validation|Unknown'],ro:['Evaluare securitate rețea','Verificarea expunerii, segmentării, accesului, managementului și monitorizării.','Ce mediu?','Rețea enterprise|Rețea service-provider|Hibrid / cloud|Necunoscut','Obiectiv principal?','Baseline de securitate|Review segmentare|Dovezi conformitate|Validare remediere|Necunoscut'],fr:['Évaluation sécurité réseau','Revue de l’exposition, segmentation, accès, administration et supervision.','Quel environnement ?','Réseau entreprise|Réseau opérateur|Hybride / cloud|Inconnu','Objectif principal ?','Référentiel de sécurité|Revue segmentation|Preuves conformité|Validation remédiation|Inconnu']},
+    routing:{match:/\b(?:bgp|ospf|isis|is is|mpls|routing|switching|juniper|cisco routers?|routage|commutation|rutare|switchuri)\b/,actions:['services','contact'],en:['Routing and switching','Review topology, routing adjacencies, policy, reachability and convergence.','Platform?','Cisco|Juniper|Mixed / other|Unknown','Main issue or objective?','BGP / route policy|OSPF / IS-IS|VLAN / switching|MPLS / VRF|Resilience / convergence|Unknown'],ro:['Rutare și switching','Verificarea topologiei, vecinătăților, politicilor, conectivității și convergenței.','Ce platformă?','Cisco|Juniper|Mixt / altul|Necunoscut','Problemă sau obiectiv?','BGP / politici rutare|OSPF / IS-IS|VLAN / switching|MPLS / VRF|Reziliență / convergență|Necunoscut'],fr:['Routage et commutation','Revue de la topologie, adjacences, politiques, connectivité et convergence.','Quelle plateforme ?','Cisco|Juniper|Mixte / autre|Inconnu','Problème ou objectif ?','BGP / politique de routage|OSPF / IS-IS|VLAN / commutation|MPLS / VRF|Résilience / convergence|Inconnu']},
+    fabric:{match:/\b(?:data cent(?:er|re)|datacenter|centre de donnees|ip fabric|evpn|vxlan|leaf spine|spine leaf|segmentation|segmentare)\b/,actions:['services','sample','contact'],en:['Data center architecture and segmentation','Review underlay and overlay, routing, tenant boundaries, redundancy and migration validation.','Architecture?','EVPN-VXLAN / IP Fabric|Traditional VLAN / VRF|Mixed / migration|Unknown','Main objective?','Architecture review|Segmentation|Migration planning|Connectivity / resilience|Unknown'],ro:['Arhitectură data center și segmentare','Verificarea underlay, overlay, rutării, separării, redundanței și migrării.','Ce arhitectură?','EVPN-VXLAN / IP Fabric|VLAN / VRF tradițional|Mixt / migrare|Necunoscut','Obiectiv principal?','Review arhitectură|Segmentare|Planificare migrare|Conectivitate / reziliență|Necunoscut'],fr:['Architecture data center et segmentation','Revue underlay, overlay, routage, cloisonnement, redondance et migration.','Quelle architecture ?','EVPN-VXLAN / IP Fabric|VLAN / VRF traditionnel|Mixte / migration|Inconnu','Objectif principal ?','Revue architecture|Segmentation|Planification migration|Connectivité / résilience|Inconnu']},
+    vpn:{match:/\b(?:vpn|ipsec|ikev[12]|remote access|acces distant|acces la distanta|tunnel)\b/,actions:['services','contact'],en:['VPN and secure connectivity','Review negotiation, routing, selectors, authentication, reachability and logging.','Connectivity type?','Site-to-site IPsec|Remote access|Multiple tunnels / hub-spoke|Unknown','Main issue or objective?','Tunnel establishment|Intermittent connectivity|Access / routing|Design / hardening|Unknown'],ro:['VPN și conectivitate securizată','Verificarea negocierii, rutării, selectorilor, autentificării și logării.','Tip conectivitate?','IPsec site-to-site|Acces la distanță|Mai multe tuneluri / hub-spoke|Necunoscut','Problemă sau obiectiv?','Stabilire tunel|Conectivitate intermitentă|Acces / rutare|Design / hardening|Necunoscut'],fr:['VPN et connectivité sécurisée','Revue de la négociation, routage, sélecteurs, authentification et journaux.','Type de connectivité ?','IPsec site-à-site|Accès distant|Plusieurs tunnels / hub-spoke|Inconnu','Problème ou objectif ?','Établissement tunnel|Connectivité intermittente|Accès / routage|Design / durcissement|Inconnu']},
+    incident:{match:/\b(?:incident response|security incident|incident de securite|incident de securitate|incident triage|incident readiness|suspected breach|compromise|compromission|ransomware|incident diagnostics|raspuns la incidente|pregatire incidente)\b/,actions:['incident','services','contact'],en:['Incident readiness and scoped response','Preserve evidence and coordinate with your incident response team. For an active incident, follow your emergency escalation procedure now; this chat is not a 24/7 response channel.','Current situation?','Readiness exercise|Suspected active incident|Post-incident review|Unknown','Support required?','Evidence triage|Timeline / root-cause review|Containment planning|Recovery validation|Unknown'],ro:['Pregătire și răspuns delimitat la incidente','Păstrează dovezile și coordonează echipa de răspuns. Pentru incidente active urmează acum procedura de escaladare; chatul nu este un canal de urgență 24/7.','Situația actuală?','Exercițiu de pregătire|Incident activ suspectat|Review post-incident|Necunoscut','Sprijin necesar?','Triere dovezi|Cronologie / cauză|Planificare izolare|Validare recuperare|Necunoscut'],fr:['Préparation et réponse aux incidents','Préservez les preuves et coordonnez votre équipe de réponse. Pour un incident actif, appliquez immédiatement votre procédure d’escalade ; ce chat n’est pas un canal d’urgence 24/7.','Situation actuelle ?','Exercice de préparation|Incident actif suspecté|Revue post-incident|Inconnu','Assistance requise ?','Tri des preuves|Chronologie / cause|Plan de confinement|Validation reprise|Inconnu']},
+    automation:{match:/\b(?:ansible|automation|automatisation|automatizare|configuration validation|config validation|validation de configuration|validare configuratii|ci cd|molecule|testinfra)\b/,actions:['services','firewall','contact'],en:['Network automation and control validation','Review inventory boundaries, repeatable checks, change approval, secrets handling and rollback.','Automation environment?','Ansible / Python|CI/CD validation|Manual workflow|Mixed / other|Unknown','Main objective?','Baseline validation|Configuration change review|Automated regression tests|Workflow design|Unknown'],ro:['Automatizare rețea și validare controale','Verificarea inventarului, testelor repetabile, aprobărilor, secretelor și rollback-ului.','Mediu de automatizare?','Ansible / Python|Validare CI/CD|Proces manual|Mixt / altul|Necunoscut','Obiectiv principal?','Validare baseline|Review schimbări|Teste regresie automate|Design proces|Necunoscut'],fr:['Automatisation réseau et validation','Revue de l’inventaire, tests reproductibles, approbation, secrets et retour arrière.','Environnement ?','Ansible / Python|Validation CI/CD|Processus manuel|Mixte / autre|Inconnu','Objectif principal ?','Validation baseline|Revue changements|Tests de régression|Design processus|Inconnu']},
+    exposure:{match:/\b(?:servicewatch|external exposure|attack surface|internet exposure|exposition externe|surface d attaque|expunere externa|suprafata de atac)\b/,actions:['servicewatch','web','contact'],en:['External exposure review — ServiceWatch pilot','Scope must be authorized and agreed. Review public-facing services, DNS/TLS evidence and remediation priorities. No scan is launched by this chat.','Asset scope?','Public websites / domains|Internet-facing gateways|Multiple public assets|Unknown','Main objective?','Initial exposure review|Remediation verification|Discuss monitoring pilot|Unknown'],ro:['Expunere externă — pilot ServiceWatch','Aria trebuie autorizată și agreată. Verificarea serviciilor publice, DNS/TLS și priorităților de remediere. Chatul nu pornește scanări.','Aria activelor?','Site-uri / domenii publice|Gateway-uri expuse|Mai multe active publice|Necunoscut','Obiectiv principal?','Evaluare expunere|Verificare remediere|Discuție pilot monitorizare|Necunoscut'],fr:['Exposition externe — pilote ServiceWatch','Le périmètre doit être autorisé et convenu. Revue des services publics, DNS/TLS et priorités de remédiation. Aucun scan lancé par ce chat.','Périmètre ?','Sites / domaines publics|Passerelles exposées|Plusieurs actifs publics|Inconnu','Objectif principal ?','Revue exposition|Vérification remédiation|Discussion pilote supervision|Inconnu']},
+    cve:{match:/\b(?:cve(?: \d{4} \d+)?|vulnerability management|vulnerability assessment|vulnerability remediation|gestion des vulnerabilites|gestionarea vulnerabilitatilor|remediere vulnerabilitati|remediation des vulnerabilites)\b/,actions:['cve','briefing','contact'],en:['Vulnerability applicability and remediation','A CVE or risk score alone does not establish exposure. Confirm affected product, deployed version, prerequisites and vendor guidance.','Product family?','Fortinet|Palo Alto Networks|Check Point|Cisco|Other / unknown','Main objective?','Applicability review|Patch prioritization|Mitigation / validation|Unknown'],ro:['Aplicabilitate CVE și remediere','Un CVE sau scor nu confirmă expunerea. Verifică produsul, versiunea, precondițiile și recomandările vendorului.','Familie de produse?','Fortinet|Palo Alto Networks|Check Point|Cisco|Altul / necunoscut','Obiectiv principal?','Review aplicabilitate|Prioritizare patch|Mitigare / validare|Necunoscut'],fr:['Applicabilité CVE et remédiation','Un CVE ou score ne prouve pas l’exposition. Vérifiez produit, version, prérequis et avis fournisseur.','Famille de produits ?','Fortinet|Palo Alto Networks|Check Point|Cisco|Autre / inconnu','Objectif principal ?','Revue applicabilité|Priorisation correctifs|Mitigation / validation|Inconnu']}
+  };
+  const domainOrder=['incident','cve','vpn','automation','exposure','fabric','routing','network'];
+  const domainIntent=/\b(?:i need|we need|i want|we want|looking for|i have|we have|need|help me|help us|vreau|am nevoie|avem nevoie|doresc|ajuta ma|je souhaite|je veux|j ai besoin|nous avons besoin|nous souhaitons|nous avons|aidez moi)\b/;
+  const educational=/^(?:how (?:do|does|can|is|to)|what (?:is|are|does)|why|explain|cum|ce este|comment|pourquoi|explique)\b/;
+  const cancelGuide=/^(?:cancel|stop|exit|annule|annuler|anuleaza|opreste|renunta|cancel guided review|anuleaza evaluarea ghidata|annuler la revue guidee)$/;
+  const domainCopy=(id,l)=>domains[id][l]||domains[id].en;
+  const menuNames={en:'Choose a technical consultation area:',ro:'Alege aria consultației tehnice:',fr:'Choisissez le domaine de consultation technique :'};
+  const firewallNames={en:'Firewall security review',ro:'Review securitate firewall',fr:'Revue sécurité pare-feu'};
+  const domainLabels={en:['Environment / platform','Objective'],ro:['Mediu / platformă','Obiectiv'],fr:['Environnement / plateforme','Objectif']};
+  function guideMenu(l,c){
+    return {text:menuNames[l]||menuNames.en,state:{domain:'menu',step:'menu'},choices:[firewallNames[l],...domainOrder.map(id=>domainCopy(id,l)[0]),c.cancel],actions:[]};
+  }
+  function domainStep(id,l,c,s,intro){
+    const d=domains[id], t=domainCopy(id,l);
+    if(s.step==='environment'||s.step==='objective'){
+      const i=s.step==='environment'?2:4;
+      return {text:(intro?t[0]+'\n'+t[1]+'\n\n':'')+t[i],state:s,choices:[...t[i+1].split('|'),c.cancel],actions:d.actions};
+    }
+    const fields=domainLabels[l]||domainLabels.en;
+    const cveLine=s.cve?'\nCVE: '+s.cve:'';
+    const summary=c.finish+'\n'+t[0]+cveLine+'\n'+fields[0]+': '+t[3].split('|')[s.environment]+'\n'+fields[1]+': '+t[5].split('|')[s.objective]+'\n'+c.notSent;
+    return {text:summary,state:null,summary,copyLabel:c.copy,copied:c.copied,copyFail:c.copyFail,actions:[...new Set([...d.actions,'book'])]};
+  }
+  function guided(question,language,previous){
+    if(typeof question!=='string')return null;
+    const l=guideCopy[language]?language:'en', c=guideCopy[l], q=norm(question);
+    if(previous&&cancelGuide.test(q))return {text:c.cancelled,actions:[],state:null};
+    const menu=/^(?:start (?:a )?(?:guided )?(?:technical )?consultation|guided consultation|technical consultation|consultatie ghidata|incepe consultatia|consultation guidee|demarrer une consultation)$/.test(q);
+    if(menu)return guideMenu(l,c);
+    if(previous?.domain==='menu'){
+      if(unsafe(question))return {...guideMenu(l,c),text:c.sensitive,redacted:true};
+      if(Object.values(firewallNames).some(v=>norm(v)===q))return firewallGuided(l==='ro'?'Am nevoie de un audit firewall':l==='fr'?'Je souhaite une revue de pare-feu':'I need a firewall assessment',l,null);
+      const id=domainOrder.find(id=>['en','ro','fr'].some(loc=>norm(domainCopy(id,loc)[0])===q));
+      if(id)return domainStep(id,l,c,{domain:id,step:'environment',environment:null,objective:null},true);
+      return educational.test(q)?null:{...guideMenu(l,c),redacted:true};
+    }
+    if(previous?.domain&&domains[previous.domain]){
+      const id=previous.domain,s={...previous}, t=domainCopy(id,l);
+      if(unsafe(question))return {...domainStep(id,l,c,s,false),text:c.sensitive,redacted:true};
+      const index=s.step==='environment'?3:5;
+      const i=t[index].split('|').findIndex(v=>norm(v)===q);
+      if(i<0){if(educational.test(q))return null;return {...domainStep(id,l,c,s,false),redacted:true};}
+      if(s.step==='environment'){s.environment=i;s.step='objective';}
+      else{s.objective=i;s.step='done';}
+      return domainStep(id,l,c,s,false);
+    }
+    // Preserve the established firewall journey and avoid stealing its follow-ups.
+    if(previous?.step)return firewallGuided(question,l,previous);
+    if(domainIntent.test(q)&&!educational.test(q)){
+      // Prefer explicit operational problem categories over generic firewall assessment.
+      const id=domainOrder.find(id=>domains[id].match.test(q));
+      if(id){
+        if(unsafe(question))return {text:c.sensitive,actions:[],state:null,redacted:true};
+        const cv=id==='cve'&&/\bCVE-\d{4}-\d{4,8}\b/i.exec(question)?.[0].toUpperCase();
+        return domainStep(id,l,c,{domain:id,step:'environment',environment:null,objective:null,cve:cv||null},true);
+      }
+    }
+    return firewallGuided(question,l,previous);
   }
 
   return Object.freeze({answer,reply,action,feedReply,guided});

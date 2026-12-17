@@ -131,3 +131,13 @@ test('guided workflow does not echo rejected credentials or send them to the mod
  assert.equal(h.requests.length,0);assert(!h.document.querySelectorAll('.va-msg.user').some(n=>n.textContent.includes('password is example')));
  assert.match(await h.ask('Cancel guided review'),/cancelled/);
 });
+
+test('guided multidomain journeys stay local and offer contextual resource links',async()=>{
+ const h=setup('en');
+ assert.match(await h.ask('Start guided consultation'),/Choose a technical consultation area/);
+ assert.match(await h.ask('Routing and switching'),/Platform/);
+ assert.match(await h.ask('Juniper'),/Main issue or objective/);
+ assert.match(await h.ask('BGP / route policy'),/Nothing has been submitted/);
+ assert.equal(h.requests.length,0);
+ assert(h.document.querySelectorAll('.va-chat-suggestions button').some(b=>b.textContent==='Copy consultation summary'));
+});
