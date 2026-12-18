@@ -173,6 +173,8 @@ def shell(path, content, title, description, article=None):
     canonical = PUBLIC + path + '?lang=en'
     header = re.search(r'<header class="global-header">.*?</header>', (ROOT/'tools.html').read_text(), re.S).group()
     header = header.replace(' aria-current="page"', '')
+    if article is None:
+        header = header.replace('        <a href="tools.html" data-nav-label="tools">Tools</a>\n', '')
     # The source header already includes the new link when the builder is rerun.
     if 'data-nav-label="briefing"' not in header:
         header = header.replace('<a href="about.html"', '<a href="briefing.html" data-nav-label="briefing">Briefing</a>\n        <a href="about.html"')
