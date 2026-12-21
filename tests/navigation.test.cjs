@@ -37,6 +37,7 @@ test('primary pages and generated briefing articles include a static Home link',
   const html=fs.readFileSync(path.join(root,name),'utf8');
   const nav=html.match(/<nav class="global-nav-links"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav,name);
+  if (name==='briefing.html'||name==='contact.html') assert.ok(!nav.includes('data-nav-label="tools"'),name+': unexpected Tools tab');
   assert.match(nav,/<a href="(?:\.\.\/)?index\.html#top" data-nav-label="home">Home<\/a>/,name);
   for(const key of ['services','resources','briefing','contact'])assert.ok(nav.includes('data-nav-label="'+key+'"'),name+': '+key);
  }

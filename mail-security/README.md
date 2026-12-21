@@ -49,3 +49,6 @@ References:
 - https://developers.cloudflare.com/ssl/edge-certificates/caa-records/
 - https://developers.cloudflare.com/email-service/reference/troubleshooting/
 - https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages
+
+## GitHub Actions option
+After merge, open Actions → Mail security rollout → Run workflow on main. Choose inventory first (read-only; no private DNS values printed). Existing protected Cloudflare credentials must have zone/DNS read and Worker read access. For deploy-testing, confirm the owner preflight after privately backing up DNS, reviewing certificate/hostname inventory and verifying that the host is unused. The action fails closed on detected conflicts and deploys only the dedicated testing Worker, without publishing any TXT marker, modifying SPF/CAA or creating report routing. If deployment succeeds but HTTPS validation fails, stop and inspect the new dedicated Worker; do not publish the marker until verified. The token must also have the required Worker/custom-domain write permissions. No new credential values should be pasted into a chat or public log.
