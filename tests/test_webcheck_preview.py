@@ -89,6 +89,14 @@ class PreviewEvidenceTests(unittest.TestCase):
         self.assertEqual(result["records"], [])
         self.assertFalse(result["authenticated"])
 
+    def test_records_include_resend_selector(self):
+        def answer(name, record_type):
+            return {"state": "ok", "source": name, "records": ["p=YWJjZA=="] if name == "resend._domainkey.weownit.net" else []}
+        with patch.object(preview, "dns_query", side_effect=answer) as query:
+            result = preview.capture_records()
+        query.assert_any_call("resend._domainkey.weownit.net", 16)
+        self.assertEqual(result["data"]["dkim:resend"]["records"], ["p=YWJjZA=="])
+
     def test_partial_failure_does_not_become_a_configuration_removal(self):
         old = {"domain": preview.DOMAIN, "generatedAt": "2026-10-07T00:00:00Z", "checks": {"dns": {"state": "ok", "data": {"ipv4": ["1.1.1.1"]}}}}
         current = {"checks": {"dns": {"state": "unavailable", "data": None}}}
