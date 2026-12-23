@@ -183,7 +183,7 @@ def dns_query(name, record_type):
 def capture_records():
     queries = {"mx": (DOMAIN, 15), "txt": (DOMAIN, 16), "dmarc": ("_dmarc." + DOMAIN, 16), "caa": (DOMAIN, 257), "dnskey": (DOMAIN, 48), "ds": (DOMAIN, 43), "validatedA": (DOMAIN, 1), "aaaa": (DOMAIN, 28), "ns": (DOMAIN, 2), "mtaSts": ("_mta-sts." + DOMAIN, 16), "tlsRpt": ("_smtp._tls." + DOMAIN, 16)}
     # Selectors are explicitly scoped. A negative result is never "no DKIM".
-    queries.update({"dkim:" + selector: (selector + "._domainkey." + DOMAIN, 16) for selector in ["selector1", "selector2", "google", "default", "dkim"]})
+    queries.update({"dkim:" + selector: (selector + "._domainkey." + DOMAIN, 16) for selector in ["selector1", "selector2", "google", "default", "dkim", "resend"]})
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         results = dict(zip(queries, pool.map(lambda q: dns_query(*q), queries.values())))
     caa = results["caa"]
