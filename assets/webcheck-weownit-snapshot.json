@@ -1,7 +1,7 @@
 {
   "schema": "weownit.webcheck.preview.v2",
   "domain": "weownit.net",
-  "generatedAt": "2026-12-23T08:53:02Z",
+  "generatedAt": "2026-12-23T13:38:12Z",
   "checks": {
     "dns": {
       "state": "ok",
@@ -19,13 +19,13 @@
           "braden.ns.cloudflare.com."
         ]
       },
-      "checkedAt": "2026-12-23T08:53:02Z",
+      "checkedAt": "2026-12-23T13:38:12Z",
       "source": "https://dns.google/resolve?name=weownit.net&type=1&do=true&cd=false",
       "method": "dns-over-https"
     },
     "tls": {
       "state": "ok",
-      "checkedAt": "2026-12-23T08:53:02Z",
+      "checkedAt": "2026-12-23T13:38:12Z",
       "source": "https://weownit.net/",
       "data": {
         "subject": "weownit.net",
@@ -38,7 +38,7 @@
     },
     "headers": {
       "state": "ok",
-      "checkedAt": "2026-12-23T08:53:02Z",
+      "checkedAt": "2026-12-23T13:38:12Z",
       "source": "https://weownit.net/",
       "data": {
         "server": "cloudflare",
@@ -55,7 +55,7 @@
     },
     "connection": {
       "state": "ok",
-      "checkedAt": "2026-12-23T08:53:02Z",
+      "checkedAt": "2026-12-23T13:38:12Z",
       "source": "https://weownit.net/",
       "data": {
         "protocol": "TLSv1.3",
@@ -70,11 +70,11 @@
     },
     "records": {
       "state": "ok",
-      "checkedAt": "2026-12-23T08:53:02Z",
+      "checkedAt": "2026-12-23T13:38:12Z",
       "data": {
         "mx": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=15&do=true&cd=false",
           "records": [
             "18 route3.mx.cloudflare.net.",
@@ -85,7 +85,7 @@
         },
         "txt": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=16&do=true&cd=false",
           "records": [
             "google-site-verification=KNw5ar0ef6tF_bVhIZKsSq0X-RNl5XXZEhjuNvXgPZY",
@@ -95,7 +95,7 @@
         },
         "dmarc": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=_dmarc.weownit.net&type=16&do=true&cd=false",
           "records": [
             "v=DMARC1; p=quarantine; rua=mailto:dmarc@weownit.net"
@@ -104,7 +104,7 @@
         },
         "caa": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=257&do=true&cd=false",
           "records": [
             "0 issue \"comodoca.com\"",
@@ -125,7 +125,7 @@
         },
         "dnskey": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=48&do=true&cd=false",
           "records": [
             "256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA==",
@@ -135,7 +135,7 @@
         },
         "ds": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=43&do=true&cd=false",
           "records": [
             "2371 13 2 BE9640C1B78C227080763358843C52B5AD222D55196385CD7C31DF54D86F5247"
@@ -144,7 +144,7 @@
         },
         "validatedA": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=1&do=true&cd=false",
           "records": [
             "104.21.85.173",
@@ -154,7 +154,7 @@
         },
         "aaaa": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=28&do=true&cd=false",
           "records": [
             "2606:4700:3033::6815:55ad",
@@ -164,7 +164,7 @@
         },
         "ns": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=weownit.net&type=2&do=true&cd=false",
           "records": [
             "ainsley.ns.cloudflare.com.",
@@ -174,7 +174,7 @@
         },
         "mtaSts": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=_mta-sts.weownit.net&type=16&do=true&cd=false",
           "records": [
             "v=STSv1; id=20261222T01"
@@ -183,7 +183,7 @@
         },
         "tlsRpt": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=_smtp._tls.weownit.net&type=16&do=true&cd=false",
           "records": [
             "v=TLSRPTv1; rua=mailto:tlsrpt@weownit.net"
@@ -192,44 +192,53 @@
         },
         "dkim:selector1": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=selector1._domainkey.weownit.net&type=16&do=true&cd=false",
           "records": [],
           "authenticated": true
         },
         "dkim:selector2": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=selector2._domainkey.weownit.net&type=16&do=true&cd=false",
           "records": [],
           "authenticated": true
         },
         "dkim:google": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=google._domainkey.weownit.net&type=16&do=true&cd=false",
           "records": [],
           "authenticated": true
         },
         "dkim:default": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=default._domainkey.weownit.net&type=16&do=true&cd=false",
           "records": [],
           "authenticated": true
         },
         "dkim:dkim": {
           "state": "ok",
-          "checkedAt": "2026-12-23T08:53:02Z",
+          "checkedAt": "2026-12-23T13:38:12Z",
           "source": "https://dns.google/resolve?name=dkim._domainkey.weownit.net&type=16&do=true&cd=false",
           "records": [],
+          "authenticated": true
+        },
+        "dkim:resend": {
+          "state": "ok",
+          "checkedAt": "2026-12-23T13:38:12Z",
+          "source": "https://dns.google/resolve?name=resend._domainkey.weownit.net&type=16&do=true&cd=false",
+          "records": [
+            "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCzQaDb1TuiVaAzuhPPzsJNnK3P5dB8MgPQFhZk/44C3MSek7Iis1/fY25oHWakyhR+QAsBgcwi/0DKcSbmHBOnDOimz6mJJgJM1Vl07aXZ+odxi7vHnl+nQF5py/NthtbS9JdU+RADi/jYb3BUD1rzVvx07fTbNQh6+vwbjdKbOQIDAQAB"
+          ],
           "authenticated": true
         }
       }
     },
     "mtaPolicy": {
       "state": "ok",
-      "checkedAt": "2026-12-23T08:53:02Z",
+      "checkedAt": "2026-12-23T13:38:12Z",
       "source": "https://mta-sts.weownit.net/.well-known/mta-sts.txt",
       "data": {
         "mode": "testing",
@@ -320,6 +329,9 @@
     "dkim:google": [],
     "dkim:default": [],
     "dkim:dkim": [],
+    "dkim:resend": [
+      "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCzQaDb1TuiVaAzuhPPzsJNnK3P5dB8MgPQFhZk/44C3MSek7Iis1/fY25oHWakyhR+QAsBgcwi/0DKcSbmHBOnDOimz6mJJgJM1Vl07aXZ+odxi7vHnl+nQF5py/NthtbS9JdU+RADi/jYb3BUD1rzVvx07fTbNQh6+vwbjdKbOQIDAQAB"
+    ],
     "mtaPolicy": {
       "mode": "testing",
       "maxAge": 86400,
@@ -329,6 +341,67 @@
     }
   },
   "history": [
+    {
+      "capturedAt": "2026-12-23T08:53:02Z",
+      "changes": [
+        {
+          "check": "tls",
+          "before": {
+            "issuer": "Google Trust Services",
+            "validTo": "2027-02-11T08:28:14Z",
+            "verifiedAtCapture": true
+          },
+          "after": {
+            "issuer": "Google Trust Services",
+            "validTo": "2027-02-20T13:49:14Z",
+            "verifiedAtCapture": true
+          }
+        },
+        {
+          "check": "txt",
+          "before": [
+            "google-site-verification=KNw5ar0ef6tF_bVhIZKsSq0X-RNl5XXZEhjuNvXgPZY",
+            "v=spf1 include:_spf.mx.cloudflare.net ~all"
+          ],
+          "after": [
+            "google-site-verification=KNw5ar0ef6tF_bVhIZKsSq0X-RNl5XXZEhjuNvXgPZY",
+            "v=spf1 include:_spf.mx.cloudflare.net -all"
+          ]
+        },
+        {
+          "check": "caa",
+          "before": [],
+          "after": [
+            "0 issue \"comodoca.com\"",
+            "0 issue \"digicert.com; cansignhttpexchanges=yes\"",
+            "0 issue \"letsencrypt.org\"",
+            "0 issue \"pki.goog; cansignhttpexchanges=yes\"",
+            "0 issue \"sectigo.com\"",
+            "0 issue \"ssl.com\"",
+            "0 issuewild \"comodoca.com\"",
+            "0 issuewild \"digicert.com; cansignhttpexchanges=yes\"",
+            "0 issuewild \"letsencrypt.org\"",
+            "0 issuewild \"pki.goog; cansignhttpexchanges=yes\"",
+            "0 issuewild \"sectigo.com\"",
+            "0 issuewild \"ssl.com\""
+          ]
+        },
+        {
+          "check": "mtaSts",
+          "before": [],
+          "after": [
+            "v=STSv1; id=20261222T01"
+          ]
+        },
+        {
+          "check": "tlsRpt",
+          "before": [],
+          "after": [
+            "v=TLSRPTv1; rua=mailto:tlsrpt@weownit.net"
+          ]
+        }
+      ]
+    },
     {
       "capturedAt": "2026-12-22T09:07:23Z",
       "changes": []
@@ -352,73 +425,12 @@
     {
       "capturedAt": "2026-12-17T08:34:19Z",
       "changes": []
-    },
-    {
-      "capturedAt": "2026-12-16T13:33:26Z",
-      "changes": []
     }
   ],
   "comparison": {
     "state": "compared",
-    "previousAt": "2026-12-22T09:07:23Z",
-    "changes": [
-      {
-        "check": "tls",
-        "before": {
-          "issuer": "Google Trust Services",
-          "validTo": "2027-02-11T08:28:14Z",
-          "verifiedAtCapture": true
-        },
-        "after": {
-          "issuer": "Google Trust Services",
-          "validTo": "2027-02-20T13:49:14Z",
-          "verifiedAtCapture": true
-        }
-      },
-      {
-        "check": "txt",
-        "before": [
-          "google-site-verification=KNw5ar0ef6tF_bVhIZKsSq0X-RNl5XXZEhjuNvXgPZY",
-          "v=spf1 include:_spf.mx.cloudflare.net ~all"
-        ],
-        "after": [
-          "google-site-verification=KNw5ar0ef6tF_bVhIZKsSq0X-RNl5XXZEhjuNvXgPZY",
-          "v=spf1 include:_spf.mx.cloudflare.net -all"
-        ]
-      },
-      {
-        "check": "caa",
-        "before": [],
-        "after": [
-          "0 issue \"comodoca.com\"",
-          "0 issue \"digicert.com; cansignhttpexchanges=yes\"",
-          "0 issue \"letsencrypt.org\"",
-          "0 issue \"pki.goog; cansignhttpexchanges=yes\"",
-          "0 issue \"sectigo.com\"",
-          "0 issue \"ssl.com\"",
-          "0 issuewild \"comodoca.com\"",
-          "0 issuewild \"digicert.com; cansignhttpexchanges=yes\"",
-          "0 issuewild \"letsencrypt.org\"",
-          "0 issuewild \"pki.goog; cansignhttpexchanges=yes\"",
-          "0 issuewild \"sectigo.com\"",
-          "0 issuewild \"ssl.com\""
-        ]
-      },
-      {
-        "check": "mtaSts",
-        "before": [],
-        "after": [
-          "v=STSv1; id=20261222T01"
-        ]
-      },
-      {
-        "check": "tlsRpt",
-        "before": [],
-        "after": [
-          "v=TLSRPTv1; rua=mailto:tlsrpt@weownit.net"
-        ]
-      }
-    ],
-    "comparableChecks": 18
+    "previousAt": "2026-12-23T08:53:02Z",
+    "changes": [],
+    "comparableChecks": 19
   }
 }
