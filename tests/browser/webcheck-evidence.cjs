@@ -5,6 +5,13 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
 const root=path.resolve(__dirname,'../..');
 async function verifyWebcheckEvidence(browser){
   const html=await fs.readFile(path.join(root,'tools.html'),'utf8');
+  // Both entry points must load the same explicitly versioned Web-Check script.
+  // A stale HTML entry point can otherwise keep the old assessment logic even with fresh evidence.
+  const legacy=await fs.readFile(path.join(root,'tools-existing.html'),'utf8');
+  const scriptVersion=markup=>markup.match(/<script\b[^>]*\bsrc="assets\/webcheck-preview\.js\?v=(\d+)"/)?.[1];
+  const version=scriptVersion(html);
+  assert.ok(version,'The Tools entry point must version the Web-Check script');
+  assert.equal(scriptVersion(legacy),version,'Tools entry points must agree on the Web-Check cache version');
   const section=html.match(/<section class="wc-preview"[\s\S]*?<\/section>/)[0];
   const base=JSON.parse(await fs.readFile(path.join(root,'assets/webcheck-weownit-snapshot.json'),'utf8'));
   const check=(records)=>({state:'ok',records,checkedAt:base.generatedAt,source:'https://dns.google/resolve'});
