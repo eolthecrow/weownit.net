@@ -1,3 +1,4 @@
+import { activeEditions, displayEditions, forCheckout, availableZip } from "./edition-release.js";
 import Stripe from "stripe";
 import { respond } from "./http.js";
 import { createStripeClient } from "./stripe-client.js";
@@ -176,10 +177,12 @@ export async function handleLiveCustomer(request, env, { checkoutStripe, fulfill
           !configured(env, "webhook") || !configured(env, "delivery")) throw new Denied("not_found", 404);
       const id = path.slice("/customer/product/".length);
       if (!UUID.test(id)) throw new Denied("not_found", 404);
-      const product = await db.prepare(`SELECT p.id,p.title,p.currency,p.unit_amount,${currencyJoin}
+      let product = await db.prepare(`SELECT p.*,${currencyJoin}
         FROM live_products p WHERE p.id = ? AND p.state = 'active' AND p.visibility = 'published'`).bind(id).first();
       if (!product || product.currency !== "ron") throw new Denied("not_found", 404);
+      const releases=await activeEditions(env,product);
       return finish(respond({ product: { id: product.id, title: product.title,
+        ...(releases.length?{editions:displayEditions(releases)}:{}),
         currency: product.currency, unit_amount: product.unit_amount, minor_units: 2, prices: variants(product) } }));
     }
     if (path.startsWith("/customer/recovery/") && request.method === "POST") {
@@ -282,16 +285,23 @@ export async function handleLiveCustomer(request, env, { checkoutStripe, fulfill
           env.LIVE_PUBLIC_CATALOG_ENABLED !== "true") throw new Denied("service_unavailable", 503, "checkout_gates_closed");
       originAllowed(url, env); sameOrigin(request);
       if (await clientLimited(request, env.LIVE_CHECKOUT_LIMITER, "checkout")) throw new Denied("checkout_limited", 429);
-      const data = await body(request, ["product_id", "quantity", "language", "currency"]);
+      const data = await body(request, ["product_id", "quantity", "language", "currency", "edition"]);
       if (!UUID.test(data.product_id || "") || !Number.isSafeInteger(data.quantity) ||
           data.quantity < 1 || data.quantity > 3 || !["ro","en","fr"].includes(data.language) ||
           (data.currency !== undefined && !SUPPORTED_CURRENCIES.has(data.currency))) throw new Denied("invalid_input");
       const owner = cookie(request) || randomSecret(); newCookie = owner;
       const ownerHash = await hash(owner);
-      const product = await db.prepare(`SELECT p.*,${currencyJoin} FROM live_products p
+      let product = await db.prepare(`SELECT p.*,${currencyJoin} FROM live_products p
         WHERE p.id = ? AND p.state = 'active' AND p.visibility = 'published'`)
         .bind(data.product_id).first();
       if (!product || product.currency !== "ron" || !validProductKey(product.object_key)) throw new Denied("product_unavailable", 404);
+      let selected;
+      if(data.edition!==undefined) {
+        const rows=await activeEditions(env,product);
+        selected=rows.find(r=>r.edition===data.edition);
+        if(!selected||data.quantity!==1)throw new Denied("invalid_input",400);
+        product=forCheckout(product,selected);
+      }
       const chosenCurrency = data.currency || "ron";
       const chosenPrice = variants(product).find(option => option.currency === chosenCurrency);
       if (!chosenPrice || !Number.isSafeInteger(chosenPrice.unit_amount * data.quantity)) throw new Denied("product_unavailable", 404);
@@ -309,7 +319,18 @@ export async function handleLiveCustomer(request, env, { checkoutStripe, fulfill
         throw new Denied("product_unavailable", 404);
       }
       const id = crypto.randomUUID();
-      const attempt = await db.prepare(`INSERT INTO live_checkout_attempts
+      const attempt = selected ? await db.prepare(`INSERT INTO live_checkout_attempts
+        (id,owner_hash,product_id,title,price_id,object_key,currency,unit_amount,quantity,created_at,expires_at,access_expires_at,language)
+        SELECT ?,?,p.id,e.title,e.price_id,e.object_key,?,?,?,?,?,?,? FROM live_products p
+        JOIN edition_rc2_offers e ON e.parent=p.id
+        JOIN edition_rc2_switch s ON s.id=1 AND s.enabled=1
+        WHERE p.id=? AND p.revision=? AND p.state='active' AND p.visibility='published'
+          AND e.edition=? AND e.price_id=? AND e.object_key=? AND e.ron=? AND e.eur=? AND e.usd=?
+          AND (SELECT COUNT(*) FROM live_checkout_attempts WHERE created_at > ?) < 30
+          AND (SELECT COUNT(*) FROM live_checkout_attempts WHERE owner_hash = ? AND created_at > ?) < 5 RETURNING id`)
+        .bind(id,ownerHash,chosenCurrency,chosenPrice.unit_amount,1,now,now+3600,now+86400,data.language,
+          product.id,product.revision,selected.edition,selected.price_id,selected.object_key,selected.ron,selected.eur,selected.usd,
+          now-60,ownerHash,now-3600).first() : await db.prepare(`INSERT INTO live_checkout_attempts
         (id,owner_hash,product_id,title,price_id,object_key,currency,unit_amount,quantity,created_at,expires_at,access_expires_at,language)
         SELECT ?,?,id,title,price_id,object_key,?,?,?,?,?,?,? FROM live_products
         WHERE id = ? AND revision = ? AND state = 'active' AND visibility = 'published'
@@ -322,11 +343,13 @@ export async function handleLiveCustomer(request, env, { checkoutStripe, fulfill
       // auto-presentment, which may disagree with the immutable D1 attempt.
       const session = await stripe.checkout.sessions.create({ mode: "payment", currency: chosenCurrency,
         integration_identifier: integrationIdentifier(),
+        ...(selected?{adaptive_pricing:{enabled:false}}:{}),
         line_items: [{ price: product.price_id, quantity: data.quantity }],
         client_reference_id: id, metadata: { weownit_flow: FLOW },
         payment_intent_data: { metadata: { weownit_flow: FLOW, weownit_attempt_id: id } },
         success_url: url.origin + "/complete?session_id={CHECKOUT_SESSION_ID}&lang=" + data.language,
-        cancel_url: url.origin + "/buy/" + product.id + "?cancelled=1&lang=" + data.language,
+        cancel_url: url.origin + "/buy/" + product.id + "?cancelled=1&lang=" + data.language +
+          (selected?"&edition="+selected.edition+"&currency="+chosenCurrency:""),
         expires_at: now + 3600, locale: data.language,
       }, { idempotencyKey: "weownit-live-" + id });
       let checkoutUrl; try { checkoutUrl = new URL(session.url); } catch { throw new Denied("service_unavailable", 503, "session_url_invalid"); }
@@ -404,15 +427,15 @@ export async function handleLiveCustomer(request, env, { checkoutStripe, fulfill
         throw new Denied("payment_unavailable", 403);
       }
       await reserveR2Operation(db, "B", new Date(now * 1000));
+      const object=await availableZip(env.LIVE_TOOLKITS_R2,grant.object_key);
+      if(!object)throw new Denied("file_unavailable",404);
       const claimed = await db.prepare(`UPDATE live_download_grants SET uses = uses + 1 WHERE ticket_hash = ? AND owner_hash = ?
         AND expires_at > ? AND uses < 3 AND revoked = 0
         AND NOT EXISTS (SELECT 1 FROM live_delivery_blocks b WHERE b.session_id = live_download_grants.session_id)
-        RETURNING session_id`).bind(ticketHash, ownerHash, now).first();
-      if (!claimed) throw new Denied("download_unavailable", 403);
-      const object = await env.LIVE_TOOLKITS_R2.get(grant.object_key);
-      if (!object?.body || !Number.isSafeInteger(object.size) || object.size <= 0) throw new Denied("file_unavailable", 404);
+        RETURNING session_id`).bind(ticketHash, ownerHash, clock()).first();
+      if (!claimed) { await object.body.cancel?.(); throw new Denied("download_unavailable", 403); }
       const response = new Response(object.body, { headers: { "Content-Type": "application/zip",
-        "Content-Length": String(object.size), "Content-Disposition": 'attachment; filename="weownit-toolkit.zip"',
+        "Content-Length": String(object.size), "Content-Disposition": 'attachment; filename="'+object.filename+'"',
         "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'" } });
       response.headers.set("X-Frame-Options", "SAMEORIGIN");
       return finish(response);
