@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-EfoN1J//ebdBMVwnaXW2aOcgmZjcs9O+mJNRQowHeII=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-EfoN1J//ebdBMVwnaXW2aOcgmZjcs9O+mJNRQowHeII=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com"><script data-theme-switch src="assets/theme.js?v=9e1966867f50"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a151c">
   <meta name="description" content="About Vladimir Arjoca — network and security engineer with 10+ years of experience across enterprise and service-provider networks.">
@@ -85,10 +85,51 @@
     @media(max-width:850px){.hero-grid{grid-template-columns:minmax(0,1fr) 180px;gap:1.75rem}.portrait-card{max-width:180px;margin-left:auto}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}.metric{border:0}.achievements{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{grid-template-columns:1fr;gap:.7rem}}
     @media(max-width:550px){.hero-grid{grid-template-columns:1fr;padding:2rem 1.4rem;gap:1.6rem}.portrait-card{width:190px;max-width:190px;margin:0}.metrics{grid-template-columns:1fr;gap:1.2rem}.metric{display:grid;grid-template-columns:80px minmax(0,1fr);gap:.75rem;align-items:center}.metric span{margin:0;max-width:none}.achievements{grid-template-columns:1fr}.section{padding:1.8rem 0}.section-head h2{font-size:1.75rem}}
     @media(prefers-reduced-motion:reduce){.training-track{width:auto}.training-group{flex-wrap:wrap;gap:1rem 1.5rem;padding:0 1.4rem}.training-group[aria-hidden="true"]{display:none}.training-marquee::before,.training-marquee::after{display:none}}
-  </style>
-  <link rel="stylesheet" href="assets/chatbox.css?v=11">
-  <link rel="stylesheet" href="assets/site.css?v=26">
-<link rel="stylesheet" href="assets/mobile-navigation.3572eac69606.css">
+  </style><style data-theme-light>:root[data-theme="light"]:root{color-scheme:light;--bg:#f6f8fa;--bg2:#f1f5f7;--panel:#edf3f5;--line:#d3e1e7;--line-strong:#9ab5bc;--ink:#292717;--muted:#4d6163;--quiet:#617579;--accent:#16715c;--amber:#90540c;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-theme="light"] body{background:var(--bg);color:var(--ink)}
+:root[data-theme="light"] a{color:inherit;text-decoration:none}
+:root[data-theme="light"] .mark{border:0;background:transparent;box-shadow:none;outline:none;color:var(--accent)}
+:root[data-theme="light"] .hero{border-bottom:1px solid var(--line);background:linear-gradient(135deg,#f6f8fa 0%,#f1f5f7 62%,#e9f3f2 100%)}
+:root[data-theme="light"] .eyebrow,:root[data-theme="light"] .micro{color:var(--accent)}
+:root[data-theme="light"] .lead{color:var(--muted)}
+:root[data-theme="light"] .button{border:1px solid var(--accent);background:var(--accent);color:#f6fafa}
+:root[data-theme="light"] .button.secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+:root[data-theme="light"] .portrait-frame{border:1px solid var(--line-strong);background:var(--bg2);box-shadow:14px 14px 0 rgba(4,12,15,0.099)}
+:root[data-theme="light"] .metrics{border-bottom:1px solid var(--line);background:var(--bg2)}
+:root[data-theme="light"] .metric{border-right:1px solid var(--line)}
+:root[data-theme="light"] .metric:last-child{border-right:0}
+:root[data-theme="light"] .metric strong{color:var(--ink)}
+:root[data-theme="light"] .metric span{color:var(--muted)}
+:root[data-theme="light"] .section{border-bottom:1px solid var(--line)}
+:root[data-theme="light"] .section-head p{color:var(--muted)}
+:root[data-theme="light"] .achievement{border:1px solid var(--line);background:var(--bg2)}
+:root[data-theme="light"] .achievement .number{color:var(--accent)}
+:root[data-theme="light"] .achievement p{color:var(--muted)}
+:root[data-theme="light"] .training-marquee{border:1px solid var(--line);background:var(--bg2)}
+:root[data-theme="light"] .training-marquee::before{background:linear-gradient(90deg,var(--bg2),transparent)}
+:root[data-theme="light"] .training-marquee::after{background:linear-gradient(270deg,var(--bg2),transparent)}
+:root[data-theme="light"] .training-item{color:var(--ink)}
+:root[data-theme="light"] .training-item::before{color:var(--accent)}
+:root[data-theme="light"] .education-card{border:1px solid var(--line);background:var(--bg2)}
+:root[data-theme="light"] .education-card span{color:var(--muted)}
+:root[data-theme="light"] .contact-strip{background:var(--accent);color:#f5f9f9}
+:root[data-theme="light"] .contact-inner p{color:#d0e6e3}
+:root[data-theme="light"] .contact-strip .button{background:var(--bg);border-color:var(--bg);color:var(--ink)}
+:root[data-theme="light"] footer{color:var(--quiet)}
+@media(max-width:850px){:root[data-theme="light"] .metric{border-right:0;border-bottom:1px solid var(--line)}
+:root[data-theme="light"] .metric:last-child{border-bottom:0}
+:root[data-theme="light"] .training-marquee{border-left:0;border-right:0}}
+:root[data-theme="light"] .profile-role{color:var(--accent)}
+:root[data-theme="light"] .lead{color:var(--ink)}
+:root[data-theme="light"] .hero-intro{color:var(--muted)}
+:root[data-theme="light"] .metrics{background:transparent}
+:root[data-theme="light"] .metric{border:0}
+:root[data-theme="light"] .achievement{border:0;border-top:1px solid var(--line);background:transparent}
+:root[data-theme="light"] .platforms,:root[data-theme="light"] .framework{color:var(--muted)}
+@media(max-width:850px){:root[data-theme="light"] .metric{border:0}}</style>
+  <link rel="stylesheet" href="assets/chatbox.css?v=11"><link rel="stylesheet" data-theme-light href="assets/light/chatbox.css?v=c0d201de3985">
+  <link rel="stylesheet" href="assets/site.css?v=26"><link rel="stylesheet" data-theme-light href="assets/light/site.css?v=0d2436e51583">
+<link rel="stylesheet" href="assets/mobile-navigation.3572eac69606.css"><link rel="stylesheet" data-theme-light href="assets/light/mobile-navigation.3572eac69606.css?v=24ddbe862b7e">
   <script src="assets/i18n.js?v=12"></script>
   <script type="application/ld+json">
   {

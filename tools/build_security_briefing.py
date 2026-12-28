@@ -20,6 +20,10 @@ _csp_spec = _ilu.spec_from_file_location('csp_meta', Path(__file__).resolve().pa
 csp_meta = _ilu.module_from_spec(_csp_spec)
 _csp_spec.loader.exec_module(csp_meta)
 
+_theme_spec = _ilu.spec_from_file_location('theme', Path(__file__).with_name('theme.py'))
+theme = _ilu.module_from_spec(_theme_spec)
+_theme_spec.loader.exec_module(theme)
+
 
 def data_cache_key():
     """Content-address the generated client data so caches cannot serve a stale edition."""
@@ -237,7 +241,7 @@ def outputs(data, today=None):
         for lang in LANGUAGES:urls.append(f'  <url><loc>{PUBLIC+path}?lang={lang}</loc>{links}</url>')
     out['sitemap.xml']=sitemap.replace('</urlset>','  <!-- security-briefing:sitemap -->\n'+'\n'.join(urls)+'\n  <!-- /security-briefing:sitemap -->\n</urlset>')
     # Every generated page carries hashes for its own inline scripts.
-    return {name:(csp_meta.apply(content) if name.endswith('.html') else content) for name,content in out.items()}
+    return {name:(csp_meta.apply(theme.apply(content)) if name.endswith('.html') else content) for name,content in out.items()}
 
 
 def main():
