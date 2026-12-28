@@ -29,6 +29,11 @@
 
   function mount() {
     if (window.top !== window) return; // embedded tool frames follow the parent
+    // Pages are also pre-rendered by scripts/build-multilingual.cjs, which saves
+    // whatever this script added. Replace that inert copy instead of adding another.
+    document.querySelectorAll('.theme-switch, style[data-theme-style]').forEach(function (old) {
+      if (old !== style) old.remove();
+    });
     button = document.createElement('button');
     button.type = 'button';
     button.className = 'theme-switch';
@@ -48,6 +53,7 @@
   }
 
   var style = document.createElement('style');
+  style.setAttribute('data-theme-style', '');
   style.textContent = '.theme-switch{display:inline-flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;margin:0 6px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;opacity:.8;cursor:pointer}' +
     '.theme-switch:hover{opacity:1}.theme-switch:focus-visible{outline:2px solid currentColor;outline-offset:3px}' +
     '.theme-switch-floating{position:fixed;top:12px;right:12px;z-index:50}@media print{.theme-switch{display:none}}' +
