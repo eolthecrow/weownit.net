@@ -17,6 +17,7 @@
     { "name": "LIVE_RECOVERY_LIMITER", "namespace_id": "4202", "simple": { "limit": 3, "period": 60 } }
   ],
   "vars": {
+    "EDITION_CATALOG_VERSION": "rc2",
     "LIVE_COMMERCIAL_SIGNOFF": "false",
     "LIVE_CHECKOUT_ENABLED": "false",
     "LIVE_WEBHOOK_ENABLED": "false",
