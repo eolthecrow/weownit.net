@@ -367,3 +367,50 @@ test("Delayed LIVE payment success opens a fresh 24-hour delivery window", async
     assert.equal(receipt.status, 200, await receipt.clone().text());
   } finally { await ctx.platform.dispose(); }
 });
+
+test("Edition release stays separate from the public catalog and can be switched off",async()=>{
+  const ctx=await fixture();
+  try{
+    const options={EDITION_CATALOG_VERSION:'rc2'};
+    const get=async path=>(await ctx.call(new Request(base+path),options)).json();
+    const before=await get('/catalog');
+    const schema=await readFile(new URL('../edition-release.sql',import.meta.url),'utf8');
+    for(const stmt of schema.split(';').map(s=>s.trim()).filter(Boolean))await ctx.db.prepare(stmt).run();
+    const labels=['essential','professional','business'];
+    for(const [i,name] of labels.entries()){
+      await ctx.db.prepare("INSERT INTO edition_rc2_offers VALUES(?,?,?,?,?,?,?,?,?,?)")
+        .bind(productId,name,'Sample '+name,i?'price_test'+i:priceId,i?'demo_catalog_'+i:'prod_livefixture1',
+          'products/editions/rc2/'+'b'.repeat(64)+'/example-'+name+'-rc2.zip',64,15000+i,3000+i,3500+i).run();
+    }
+    const route='/customer/product/'+productId;
+    assert.equal((await get(route)).product.editions,undefined);
+    await ctx.db.prepare("UPDATE edition_rc2_switch SET enabled=1").run();
+    const detail=(await get(route)).product;
+    assert.deepEqual(detail.editions.map(x=>x.edition),labels);
+    assert.deepEqual(await get('/catalog'),before);
+    assert(!JSON.stringify(detail).includes('products/editions/'));
+    const order={product_id:productId,quantity:1,language:'en',currency:'usd',edition:'business'};
+    for(const changes of [{edition:'invalid'},{quantity:2},{unit_amount:1}]){
+      assert.equal((await ctx.call(post('/customer/checkout',{...order,...changes}),options)).status,400);
+    }
+    await ctx.db.prepare("UPDATE edition_rc2_switch SET enabled=0").run();
+    assert.equal((await ctx.call(post('/customer/checkout',order),options)).status,400);
+    assert.equal(ctx.sessionCalls.length,0);
+    assert.deepEqual(await get('/catalog'),before);
+  }finally{await ctx.platform.dispose()}
+});
+
+test("Edition delivery refuses changed bytes and preserves legacy files",async()=>{
+  const {availableZip}=await import('../src/edition-release.js');
+  const bytes=new TextEncoder().encode('fixture');
+  const hash=Buffer.from(await crypto.subtle.digest('SHA-256',bytes)).toString('hex');
+  const key='products/editions/rc2/'+hash+'/sample-essential-rc2.zip';
+  let contents=bytes;
+  const bucket={get:async()=>contents?{body:new Response(contents).body,size:contents.length,arrayBuffer:async()=>contents.buffer}:null};
+  assert.equal((await availableZip(bucket,key)).filename,'sample-essential-rc2.zip');
+  contents=new TextEncoder().encode('changed');
+  assert.equal(await availableZip(bucket,key),null);
+  assert.equal((await availableZip(bucket,'products/legacy.zip')).filename,'weownit-toolkit.zip');
+  contents=null;
+  assert.equal(await availableZip(bucket,key),null);
+});
