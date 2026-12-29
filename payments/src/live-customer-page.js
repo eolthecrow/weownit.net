@@ -36,7 +36,40 @@ function replaceRequired(script, before, after) {
 }
 function liveJs(enabled) {
   let script = CUSTOMER_JS.slice(CUSTOMER_JS.indexOf(marker)).replaceAll("cs_test_", "cs_live_");
-  script = replaceRequired(script, "  function price() {", `  function chosenPrice() {
+  script = replaceRequired(script, "  function price() {", `  function editionControl(){
+    if(!product?.editions?.length)return;
+    const descriptions={
+      en:['Edition','PDF guides, editable workbooks and manual review.','Essential plus a local app, evidence checks, saved projects, reports and a Git bundle.','Professional plus separate client workspaces and branded reports.','English files'],
+      ro:['Ediție','Ghiduri PDF, registre editabile și verificare manuală.','Essential plus aplicație locală, verificarea dovezilor, proiecte salvate, rapoarte și arhivă Git.','Professional plus spații separate pentru clienți și rapoarte personalizate.','Fișiere în engleză'],
+      fr:['Édition','Guides PDF, classeurs modifiables et revue manuelle.','Essential avec application locale, contrôle des preuves, projets enregistrés, rapports et archive Git.','Professional avec espaces clients séparés et rapports personnalisés.','Fichiers en anglais']
+    }[language];
+    let choice=$('edition');
+    if(!choice){
+      choice=document.createElement('select');choice.id='edition';
+      const label=document.createElement('label');label.htmlFor='edition';label.id='editionLabel';
+      const note=document.createElement('p');note.className='hint';note.id='editionNote';
+      choice.setAttribute('aria-describedby',note.id);
+      for(const row of product.editions)choice.add(new Option(row.edition,row.edition));
+      if(product.editions.some(e=>e.edition===params.get('edition')))choice.value=params.get('edition');
+      $('checkoutForm').prepend(label,choice,note);
+      $('quantity').replaceChildren(new Option('1','1'));
+      choice.onchange=()=>{
+        const u=new URL(location.href);u.searchParams.set('edition',choice.value);
+        u.searchParams.delete('cancelled');history.replaceState(null,'',u.href);price();
+      };
+    }
+    $('editionLabel').textContent=descriptions[0];
+    const current=product.editions[choice.selectedIndex];
+    product.prices=current.prices;
+    const currency=$('currency').value;
+    product.editions.forEach((v,i)=>{
+      const item=v.prices.find(x=>x.currency===currency);
+      choice.options[i].textContent=v.edition[0].toUpperCase()+v.edition.slice(1)+' · '+money(item.unit_amount,currency,2);
+    });
+    $('editionNote').textContent=descriptions[1+choice.selectedIndex]+' '+descriptions[4]+'.';
+  }
+  function chosenPrice() {
+    editionControl();
     const desired = $('currency').value || 'ron';
     return product?.prices?.find(item => item.currency === desired) ||
       (desired === 'ron' && product ? { currency: 'ron', unit_amount: product.unit_amount } : null);
@@ -60,7 +93,7 @@ function liveJs(enabled) {
   });`);
   script = replaceRequired(script,
     "{ product_id: productId, quantity: Number($('quantity').value), language }",
-    "{ product_id: productId, quantity: Number($('quantity').value), language, currency: $('currency').value }");
+    "{ product_id: productId, quantity: Number($('quantity').value), language, currency: $('currency').value, ...($('edition') ? {edition: $('edition').value} : {}) }");
   script = replaceRequired(script,
     "product = data.product; $('productTitle').textContent = product.title; $('details').hidden = false; $('checkoutForm').hidden = false;",
     `product = data.product;
