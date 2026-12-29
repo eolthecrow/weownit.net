@@ -35,6 +35,5 @@ exclude:
   - tools/incident-evidence-triage.md
   - tools/refresh_webcheck_preview.py
   - tools/security-briefing-weekly.md
-  - tools/theme.py
   - tools/vendor-hardening.md
   - tools/webcheck-preview.md
