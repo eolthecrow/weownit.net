@@ -86,7 +86,7 @@ async function main(){
    await page.route(/briefing-cinematic\.[a-f0-9]+\.js$/,async r=>{await gate;await r.continue()});
    try{
     await page.goto(base+'/briefing.html?lang=en',{waitUntil:'commit'});
-    await page.waitForFunction(()=>document.querySelector('#main')&&getComputedStyle(document.querySelector('#main'),'::before').content!=='none'&&getComputedStyle(document.querySelector('#main'),'::before').visibility==='visible');
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').content!=='none'&&getComputedStyle(document.querySelector('#main'),'::before').visibility==='visible');
     assert.ok(await page.locator('.sb-heading').evaluate(el=>el.getBoundingClientRect().top>=innerHeight-1),'old listing must remain below the initial viewport');
    }finally{release()}
    await page.locator('#bc-journey').waitFor({state:'visible'});
