@@ -100,7 +100,7 @@
   q(".ei-hero-art").innerHTML='<svg viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path class="ei-hero-connection" d="'+heroConnection+'" stroke="#457b77" fill="none"/><path class="ei-packet ei-hero-pulse" d="'+heroConnection+'" stroke="#6ce2c7" stroke-width="2" fill="none"/>'+plinth()+heroDrawing+'<path class="ei-hero-outline" d="M260 32 464 129 260 226 56 129Z" stroke="#6ce2c7" stroke-width="1" stroke-dasharray="3 6" fill="none" opacity=".7"/></svg>';
   q(".ei-filters").innerHTML=keys.map(k=>'<button type="button" data-ei-filter="'+k+'"></button>').join("");
   q(".ei-currency").innerHTML=["USD","EUR","RON"].map(k=>'<button type="button" data-ei-currency="'+k+'">'+k+'</button>').join("");
-  q(".ei-items").innerHTML=entries.map(e=>'<article class="ei-row" id="ei-product-'+e.i+'" data-ei-row="'+e.i+'"><div class="ei-entry"><span class="ei-num">'+pad(e.i)+'</span><div><div class="ei-title"><h2></h2><span class="ei-price"></span></div><p class="ei-description"></p><p class="ei-format ei-caption"></p><details class="ei-details"><summary></summary><div class="ei-details-body"><h3 class="ei-delivery-title"></h3><ul class="ei-deliverables"></ul><h3 class="ei-scope-title"></h3><p class="ei-scope"></p><div class="ei-framework"></div><p class="ei-checkout-note"></p><a class="ei-link ei-purchase"></a><p class="ei-price-note"></p></div></details></div></div><div class="ei-mobile-scene"></div></article>').join("");
+  q(".ei-items").innerHTML=entries.map(e=>'<article class="ei-row" id="ei-product-'+e.i+'" data-ei-row="'+e.i+'"><div class="ei-entry"><span class="ei-num">'+pad(e.i)+'</span><div><div class="ei-title"><h2></h2><span class="ei-price"></span></div><p class="ei-description"></p><p class="ei-audience"></p><p class="ei-format ei-caption"></p><details class="ei-details"><summary></summary><div class="ei-details-body"><p class="ei-checkout-note"></p><a class="ei-link ei-purchase"></a><p class="ei-price-note"></p></div></details></div></div><div class="ei-mobile-scene"></div></article>').join("");
 
   // Owner-approved one-time price previews; this cannot create or authorize checkout.
   const editionPrices = [[{"eur":29,"ron":149,"usd":33},{"ron":536,"usd":119,"eur":107},{"ron":1571,"usd":349,"eur":314}],[{"eur":35,"ron":179,"usd":39},{"ron":536,"usd":119,"eur":107},{"ron":1571,"usd":349,"eur":314}],[{"eur":35,"ron":179,"usd":39},{"ron":536,"usd":119,"eur":107},{"ron":1571,"usd":349,"eur":314}],[{"eur":25,"ron":129,"usd":29},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":25,"ron":129,"usd":29},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":25,"ron":129,"usd":29},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":39,"ron":199,"usd":45},{"ron":671,"usd":149,"eur":134},{"ron":1796,"usd":399,"eur":359}],[{"eur":35,"ron":179,"usd":39},{"ron":581,"usd":129,"eur":116},{"ron":1706,"usd":379,"eur":341}],[{"eur":29,"ron":149,"usd":33},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":25,"ron":129,"usd":29},{"ron":401,"usd":89,"eur":80},{"ron":1256,"usd":279,"eur":251}],[{"eur":17,"ron":89,"usd":19},{"ron":356,"usd":79,"eur":71},{"ron":1121,"usd":249,"eur":224}]];
@@ -110,6 +110,7 @@
     fr:{heading:"Comparer les éditions",note:"Prix indicatifs uniques · Contenu en anglais · Clients professionnels Roumanie / UE. Lancement des éditions avancées en attente ; fiscalité et facturation à confirmer.",essential:"Guides PDF et classeurs modifiables",professional:"Essential + application interactive, validation des preuves, rapports, sauvegarde des projets et archive Git",business:"Professional + espaces multiclients et rapports personnalisés",ask:"Se renseigner sur les éditions"}
   };
   const editionLabels=["Essential","Professional","Business"];
+  const selectedEditions=Array(11).fill(0);
   const editionCompare=document.createElement("details");
   editionCompare.className="ei-edition-compare";
   editionCompare.innerHTML='<summary></summary><dl></dl>';
@@ -120,9 +121,40 @@
     price.hidden=true;
     const editions=document.createElement("div");
     editions.className="ei-edition-grid";
-    editions.innerHTML=editionLabels.map((label,i)=>'<div class="ei-edition" data-edition="'+label.toLowerCase()+'"><span>'+label+'</span><strong></strong></div>').join("");
+    editions.setAttribute("role","group");
+    editions.innerHTML=editionLabels.map((label,i)=>'<button type="button" class="ei-edition ei-edition-select" data-edition="'+label.toLowerCase()+'" data-edition-index="'+i+'" aria-pressed="false" aria-controls="edition-scope-'+e.i+'"><span>'+label+'</span><strong></strong><small class="ei-edition-hint"></small></button>').join("");
+    const details=r.querySelector(".ei-details");
+    details.id="edition-scope-"+e.i;
+    const body=details.querySelector(".ei-details-body");
+    const panel=document.createElement("section");panel.className="ei-edition-specific";
+    panel.innerHTML='<div class="ei-edition-includes"><p class="ei-edition-plan"></p><h3 class="ei-edition-included-title"></h3><ul class="ei-edition-included-list"></ul><div class="ei-edition-output"><h3></h3><p></p></div><div class="ei-edition-limits"><h3></h3><p class="ei-edition-level-limit"></p><p class="ei-edition-domain-limit"></p></div><details class="ei-coverage-detail"><summary></summary><p class="ei-coverage-summary"></p><ul class="ei-coverage-list"></ul><p class="ei-coverage-framework"></p></details></div>';
+    body.prepend(panel);
+    const choiceLabel=document.createElement("p");choiceLabel.className="ei-edition-choice-label";
+    r.querySelector(".ei-format").after(choiceLabel);
+    editions.querySelectorAll("button").forEach(button=>button.addEventListener("click",event=>{
+      stop();
+      selectedEditions[e.i]=Number(button.dataset.editionIndex);
+      renderEdition(e);
+      details.open=true;
+      if(event.isTrusted&&compact.matches)requestAnimationFrame(()=>{
+        const view=mobileViewport(),stage=q(".ei-stage").getBoundingClientRect(),card=editions.getBoundingClientRect(),summary=details.querySelector("summary").getBoundingClientRect();
+        const top=Math.max(view.top,Math.min(view.bottom-96,stage.bottom));
+        if(card.top<top||summary.bottom>view.bottom-90)scrollMobileTo(view.scroller.scrollTop+card.top-top-10);
+      });
+    }));
     const ask=document.createElement("a"); ask.className="ei-edition-enquire"; ask.href="contact.html";
-    r.querySelector(".ei-format").after(editions,ask);
+    r.querySelector(".ei-edition-choice-label").after(editions);
+    details.after(ask);
+    function prepareEnquiry(ev){
+      if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.defaultPrevented)return;
+      const code=document.documentElement.lang;
+      const ui=editionUI[code]||editionUI.en;
+      window.ReviewHandoff?.prepare(ui.enquire+" "+r.querySelector("h2").textContent+" ("+editionLabels[selectedEditions[e.i]]+").",code);
+    }
+    ask.addEventListener("click",prepareEnquiry);
+    r.querySelector(".ei-purchase").addEventListener("click",ev=>{
+      if(!purchase(e).live)prepareEnquiry(ev);
+    });
   });
   function syncEditions(code, currency) {
     const w=editionWords[code]||editionWords.en;
@@ -137,7 +169,7 @@
     entries.forEach(e=>{
       const r=q('[data-ei-row="'+e.i+'"]');
       r.querySelectorAll(".ei-edition strong").forEach((el,i)=>{el.textContent=format(editionPrices[e.i][i][c.toLowerCase()]);el.setAttribute("data-currency",c);});
-      const a=r.querySelector(".ei-edition-enquire");a.textContent=w.ask+" ↗";a.href="contact.html?lang="+encodeURIComponent(code);
+      r.querySelector(".ei-edition-enquire").href="contact.html?lang="+encodeURIComponent(code);
     });
   }
 
@@ -233,6 +265,190 @@
     if(sub)sub.textContent=t.swSub;
     if(method)method.replaceChildren(...t.method.map(x=>{const el=document.createElement("span");el.textContent=x;return el}));
   }
+  // Order follows entries and the approved edition price table.
+  const productCopy = {
+    en: [
+      ["Turn a network security review into a structured, evidence-based assessment. Evaluate controls, prioritize risks and produce a remediation roadmap with clear retest criteria.", "Security auditors, network engineers and consultants"],
+      ["Build repeatable network automation workflows with configuration checks, pre- and post-change validation, drift review and compliance evidence. Plan controlled changes before applying them to infrastructure.", "NetDevOps engineers, automation specialists and operations teams"],
+      ["Review firewall policies, access controls, NAT, VPNs and administrative security using a vendor-neutral hardening methodology. Record weaknesses, prioritize remediation and define repeatable validation checks.", "Firewall engineers, security consultants and infrastructure teams"],
+      ["Assess FortiGate firewall policies, management access, logging, firmware lifecycle and operational hardening. Combine a common firewall baseline with Fortinet-specific procedures and evidence requirements.", "Fortinet administrators and network security engineers"],
+      ["Evaluate PAN-OS security policies, management-plane controls, logging and targeted Panorama governance. Document gaps and build an actionable remediation plan for Palo Alto firewall environments.", "Palo Alto administrators, network security engineers and architects"],
+      ["Review Check Point Security Gateway, Management and Gaia configuration through structured checks of access policies, administrative controls, logging and operational security. Record findings and plan verification.", "Check Point engineers and security consultants"],
+      ["Translate network architecture into clear current- and target-state designs. Evaluate trust boundaries, security zones, segmentation and traffic flows, then document migration and validation decisions.", "Network architects and infrastructure design teams"],
+      ["Structure cybersecurity incident response from triage and evidence collection through containment planning, recovery and lessons learned. Keep decisions, actions and notification timelines organized.", "SOC teams, incident responders and security managers"],
+      ["Investigate complex infrastructure and connectivity issues using a repeatable diagnostic workflow. Track evidence, timelines and hypotheses, identify likely root causes and document corrective-action validation.", "NOC teams, network engineers and technical support specialists"],
+      ["Prepare evidence for a Romanian NIS2 self-assessment. Work through applicable measures, distinguish documented from implemented controls and prioritize gaps in a remediation register.", "IT managers, compliance officers and security leaders"],
+      ["Keep a practical reference for security architecture and engineering decisions. Use design review tables, read-only diagnostic guidance, change checklists and worked examples in day-to-day infrastructure work.", "Security architects, senior engineers and technical consultants"]
+    ],
+    ro: [
+      ["Transformă revizuirea securității rețelei într-o evaluare structurată, bazată pe dovezi. Evaluează controalele, prioritizează riscurile și construiește un plan de remediere cu criterii de retestare.", "Auditori de securitate, ingineri de rețea și consultanți"],
+      ["Construiește fluxuri repetabile de automatizare cu verificări de configurație, validare înainte și după schimbări, analiza abaterilor și dovezi de conformitate. Planifică schimbările controlate înainte de aplicare.", "Ingineri NetDevOps, specialiști în automatizare și echipe operaționale"],
+      ["Revizuiește politicile de firewall, controalele de acces, NAT, VPN și securitatea administrativă printr-o metodologie independentă de furnizor. Documentează punctele slabe, prioritizează remedierea și definește verificări repetabile.", "Ingineri firewall, consultanți de securitate și echipe de infrastructură"],
+      ["Evaluează politicile FortiGate, accesul de administrare, jurnalele, ciclul de viață firmware și măsurile operaționale de securizare. Combină controalele generale de firewall cu proceduri și dovezi specifice Fortinet.", "Administratori Fortinet și ingineri de securitate a rețelei"],
+      ["Evaluează politicile de securitate PAN-OS, controalele planului de administrare, jurnalele și guvernanța Panorama cu domeniu definit. Documentează lacunele și construiește un plan de remediere pentru infrastructura Palo Alto.", "Administratori Palo Alto, ingineri de securitate și arhitecți"],
+      ["Revizuiește configurația Check Point Security Gateway, Management și Gaia prin verificări structurate ale politicilor de acces, controalelor administrative, jurnalelor și securității operaționale. Documentează constatările și planifică verificarea.", "Ingineri Check Point și consultanți de securitate"],
+      ["Transformă arhitectura rețelei în proiecte clare de stare curentă și țintă. Evaluează limitele de încredere, zonele de securitate, segmentarea și fluxurile, apoi documentează deciziile de migrare și validare.", "Arhitecți de rețea și echipe de proiectare a infrastructurii"],
+      ["Structurează răspunsul la incidente de la triaj și colectarea dovezilor până la planificarea izolării, recuperare și lecții învățate. Organizează deciziile, acțiunile și termenele de notificare.", "Echipe SOC, specialiști în răspuns la incidente și manageri de securitate"],
+      ["Investighează probleme complexe de infrastructură și conectivitate printr-un flux de diagnostic repetabil. Urmărește dovezile, cronologia și ipotezele, identifică posibilele cauze și documentează validarea măsurilor corective.", "Echipe NOC, ingineri de rețea și specialiști de suport tehnic"],
+      ["Pregătește dovezile pentru autoevaluarea NIS2 în România. Parcurge măsurile aplicabile, diferențiază controalele documentate de cele implementate și prioritizează lacunele într-un registru de remediere.", "Manageri IT, responsabili de conformitate și lideri de securitate"],
+      ["Păstrează o referință practică pentru deciziile de arhitectură și inginerie de securitate. Utilizează tabele de revizuire, ghiduri de diagnostic read-only, liste de verificare a schimbărilor și exemple în activitatea curentă.", "Arhitecți de securitate, ingineri seniori și consultanți tehnici"]
+    ],
+    fr: [
+      ["Transformez une revue de sécurité réseau en évaluation structurée, fondée sur des preuves. Évaluez les contrôles, priorisez les risques et établissez un plan de remédiation avec des critères de retest.", "Auditeurs sécurité, ingénieurs réseau et consultants"],
+      ["Construisez des workflows d’automatisation reproductibles avec vérification des configurations, validation avant et après changement, analyse des écarts et preuves de conformité. Planifiez les changements avant leur exécution.", "Ingénieurs NetDevOps, spécialistes de l’automatisation et équipes d’exploitation"],
+      ["Examinez politiques de pare-feu, contrôles d’accès, NAT, VPN et sécurité administrative avec une méthode indépendante du fournisseur. Documentez les faiblesses, priorisez les corrections et définissez des vérifications reproductibles.", "Ingénieurs pare-feu, consultants sécurité et équipes infrastructure"],
+      ["Évaluez les politiques FortiGate, les accès d’administration, les journaux, le cycle de vie du firmware et le durcissement opérationnel. Associez une base de contrôles commune aux procédures et preuves spécifiques à Fortinet.", "Administrateurs Fortinet et ingénieurs sécurité réseau"],
+      ["Évaluez les politiques PAN-OS, les contrôles du plan de gestion, les journaux et la gouvernance ciblée de Panorama. Documentez les écarts et préparez un plan de remédiation pour les environnements Palo Alto.", "Administrateurs Palo Alto, ingénieurs sécurité et architectes"],
+      ["Examinez les configurations Check Point Security Gateway, Management et Gaia via des contrôles structurés des politiques d’accès, de l’administration, des journaux et de la sécurité opérationnelle. Documentez les constats et planifiez les vérifications.", "Ingénieurs Check Point et consultants sécurité"],
+      ["Traduisez l’architecture réseau en conceptions claires de l’état actuel et cible. Évaluez les frontières de confiance, les zones de sécurité, la segmentation et les flux, puis documentez les décisions de migration et de validation.", "Architectes réseau et équipes de conception infrastructure"],
+      ["Structurez la réponse aux incidents, du triage et de la collecte des preuves à la planification du confinement, à la reprise et au retour d’expérience. Organisez décisions, actions et délais de notification.", "Équipes SOC, intervenants et responsables de la sécurité"],
+      ["Analysez les problèmes complexes d’infrastructure et de connectivité avec une méthode de diagnostic reproductible. Suivez preuves, chronologies et hypothèses, identifiez les causes probables et documentez la validation des corrections.", "Équipes NOC, ingénieurs réseau et spécialistes du support"],
+      ["Préparez les preuves pour une autoévaluation NIS2 en Roumanie. Parcourez les mesures applicables, distinguez les contrôles documentés de ceux mis en œuvre et priorisez les écarts dans un registre de remédiation.", "Responsables IT, conformité et sécurité"],
+      ["Gardez une référence pratique pour les décisions d’architecture et d’ingénierie de sécurité. Utilisez des tableaux de revue, guides de diagnostic en lecture seule, checklists de changement et exemples dans vos activités quotidiennes.", "Architectes sécurité, ingénieurs seniors et consultants techniques"]
+    ]
+  };
+  const editionContent = {
+    en: [
+      [["68 checks across ten assessment domains, with PDF workflow and evidence-collection guides.", "Editable assessment, evidence and risk registers; blank report and synthetic completed example."], "Structured evidence checks, reviewer confirmation, likelihood × impact scoring and separate remediation status.", "An assessment report with confirmed findings, pending evidence, risk priorities and remediation actions.", "Review multiple client assessments and produce consistent, separately branded engagement reports.", "An assessment workbook with reviewed controls, evidence references, risk priorities and a remediation register."],
+      [["66 checks across 11 automation and compliance domains.", "Editable compliance workbook, blueprint, CI/CD examples and synthetic drift fixtures."], "Compare approved and observed snapshot keys, job outcomes and revisions; flag missing or conflicting evidence.", "A drift and compliance review documenting confirmed matches, reviewed differences and unresolved gaps.", "Manage repeat compliance reviews across client environments and export each client's results.", "A manually completed compliance review showing approved baselines, observed differences and remediation tasks."],
+      [["78 control questions covering firewall policy, NAT, VPN, administration and hardening.", "Editable policy, evidence, findings and remediation registers; fictional change-review example."], "Review retired and retained traffic paths separately, match evidence to the change ticket and flag incomplete handoff.", "A firewall review with evidence gaps, findings, remediation and a change-ticket handoff status for human approval.", "Maintain firewall review workspaces for different clients and produce client-branded change and hardening reports.", "A firewall control and policy review, with evidence references, findings and a manual change-review decision."],
+      [["108 FortiGate checks with a vendor-specific hardening and evidence guide.", "Editable review and remediation workbook; synthetic HA member comparison cases."], "Compare primary and peer HA records against the same approved cluster, VDOM and revision; detect mismatched or stale evidence.", "A FortiGate review and HA comparison status identifying issues that need reviewer follow-up.", "Organize FortiGate reviews by client and prepare branded reports for separate engagements.", "A FortiGate hardening register, independent HA evidence records and a list of follow-up actions."],
+      [["108 checks covering PAN-OS and targeted Panorama review, with hardening and evidence guidance.", "Editable control and evidence workbook plus synthetic deployment comparison cases."], "Link separate commit, push and running-state evidence to the intended deployment scope and flag mismatches.", "A PAN-OS/Panorama review with evidence gaps and deployment comparison status for human review.", "Manage PAN-OS and Panorama review projects by client, with consistent branded deliverables.", "A PAN-OS/Panorama review register with evidence of commit, push and running-state comparisons."],
+      [["108 checks for Check Point Gateway and Management with vendor-specific evidence guidance.", "Editable hardening workbook, review register and synthetic policy installation cases."], "Compare publication, installation and observed gateway-policy records against the same approved revision.", "A gateway and management review with policy-installation status and outstanding evidence gaps.", "Keep Check Point security reviews organized per client and export branded engagement reports.", "A Check Point hardening workbook with policy-installation evidence and open remediation actions."],
+      [["Design workbook, architecture report templates, eight indexed review topics and a worked example.", "Migration, implementation and validation guides for zones, directional flows and enforcement points."], "Check intended and observed allow/deny paths against separate evidence; export a directional zone matrix.", "A segmentation review with a directional matrix, confirmed outcomes and paths requiring further testing.", "Maintain separate client architecture and segmentation workspaces for repeat design reviews.", "A documented zone and flow design, evidence register and implementation and validation plan."],
+      [["40 indexed review items, an incident response plan, quick response guide and tabletop exercise pack.", "Editable operations workbook, evidence review and readiness validation guidance."], "Match incident evidence to scope, UTC time and phase; retain reviewed gaps and recovery acceptance checks.", "An incident review summary documenting evidence, open actions and recovery review status.", "Organize incident preparedness and post-incident reviews by client and produce branded handover reports.", "An incident plan and operating workbook with decisions, evidence and recovery follow-up actions."],
+      [["55 indexed diagnostic review items, quick diagnostic playbooks and packet-capture guidance.", "Editable diagnostic workbook, RCA/CAPA guidance, report template and fictional VPN incident example."], "Match diagnostic observations to distinct evidence, check retest records and flag unsupported restoration claims.", "A diagnostic report showing supported findings, conflicting evidence and retests still required.", "Maintain separate client incident-diagnostic workspaces and issue consistent RCA and follow-up reports.", "A diagnostic workbook documenting symptoms, hypotheses, test evidence, RCA and corrective actions."],
+      [["English self-assessment guide and editable register for 29 selected Romanian NIS2 measures.", "Manual documentation and implementation scoring, evidence references and remediation records."], "Check separate documentation and implementation references and scores for completeness; retain gaps for human review.", "A readiness review summarizing the selected measures, evidence gaps and actions—not an official compliance score.", "Organize readiness reviews for multiple clients and produce branded reports for management follow-up.", "A completed 29-measure self-assessment register and evidence-based remediation plan for internal review."],
+      [["PDF field guide with 34 indexed review topics, practical decision records and a worked example.", "Editable review register for alternatives, trade-offs, verification tests and review triggers."], "Check that design decisions have distinct evidence, alternatives, trade-offs and verification records.", "A design review summary with supported records, pending evidence and next review actions.", "Maintain architecture decision reviews by client and generate consistent branded review summaries.", "A design decision record documenting alternatives, trade-offs, verification tests and review actions."]
+    ],
+    ro: [
+      [["68 de verificări în zece domenii, cu ghiduri PDF pentru evaluare și colectarea dovezilor.", "Registre editabile de evaluare, dovezi și riscuri, model de raport și exemplu fictiv."], "Verificări structurate ale dovezilor, confirmare de către evaluator, scor probabilitate × impact și stare separată a remedierii.", "Raport de evaluare cu constatări confirmate, dovezi restante, priorități de risc și acțiuni de remediere.", "Gestionează evaluări pentru mai mulți clienți și generează rapoarte personalizate pentru fiecare.", "Registru de evaluare cu controale verificate, referințe de dovezi, priorități de risc și acțiuni de remediere."],
+      [["66 de verificări în 11 domenii de automatizare și conformitate.", "Registru editabil, arhitectură de automatizare, exemple CI/CD și scenarii fictive de abatere."], "Compară cheile configurațiilor aprobate și observate, rezultatele execuțiilor și reviziile; semnalează dovezile lipsă sau contradictorii.", "Raport de conformitate și abateri, cu potriviri confirmate, diferențe evaluate și lacune nerezolvate.", "Gestionează evaluări periodice de conformitate pentru mai mulți clienți și exportă rezultatele separat.", "Evaluare manuală a conformității cu configurații aprobate, diferențe observate și sarcini de remediere."],
+      [["78 de întrebări de control privind politicile firewall, NAT, VPN, administrarea și hardening-ul.", "Registre editabile pentru politici, dovezi, constatări și remediere; exemplu fictiv de schimbare."], "Verifică separat fluxurile eliminate și păstrate, corelează dovezile cu tichetul și semnalează predarea incompletă.", "Raport firewall cu lacune de dovezi, constatări, remediere și stare de predare a tichetului pentru aprobare umană.", "Organizează evaluările firewall pe clienți și generează rapoarte de hardening și schimbare cu identitate vizuală proprie.", "Evaluare a controalelor și politicilor firewall, cu dovezi, constatări și decizie manuală privind schimbarea."],
+      [["108 verificări FortiGate, cu ghid specific de hardening și dovezi.", "Registru editabil de evaluare și remediere; scenarii fictive de comparație HA."], "Compară dovezile nodurilor principal și secundar HA cu clusterul, VDOM-ul și revizia aprobate; semnalează dovezile vechi sau necorelate.", "Raport FortiGate și stare a comparației HA, cu elemente ce necesită verificarea evaluatorului.", "Organizează evaluările FortiGate pe clienți și pregătește rapoarte personalizate pentru fiecare contract.", "Registru de hardening FortiGate, dovezi HA independente și acțiuni ulterioare."],
+      [["108 verificări pentru PAN-OS și evaluare țintită Panorama, cu ghid de hardening și dovezi.", "Registru editabil de controale și dovezi, plus scenarii fictive de deploy."], "Corelează dovezi distincte de commit, push și configurație activă cu implementarea planificată și semnalează diferențele.", "Raport PAN-OS/Panorama cu lacune de dovezi și stare a implementării pentru evaluare umană.", "Gestionează proiectele PAN-OS și Panorama pe clienți, cu livrabile personalizate consecvente.", "Registru PAN-OS/Panorama cu dovezi ale comparațiilor între commit, push și configurația activă."],
+      [["108 verificări pentru Check Point Gateway și Management, cu ghid specific de dovezi.", "Registru editabil de hardening și evaluare, cu scenarii fictive de instalare a politicilor."], "Compară publicarea, instalarea și politica observată pe gateway cu aceeași revizie aprobată.", "Raport gateway și management cu starea instalării politicilor și dovezile lipsă.", "Organizează evaluările Check Point pe clienți și exportă rapoarte personalizate.", "Registru Check Point de hardening, dovezi de instalare a politicilor și acțiuni de remediere deschise."],
+      [["Registru de proiectare, modele de raport, opt teme de evaluare și exemplu completat.", "Ghiduri de migrare, implementare și validare pentru zone, fluxuri direcționale și puncte de control."], "Verifică fluxurile allow/deny intenționate și observate pe baza dovezilor distincte; exportă o matrice direcțională.", "Raport de segmentare cu matrice direcțională, rezultate confirmate și fluxuri ce necesită teste suplimentare.", "Păstrează spații de lucru separate pentru proiectele de arhitectură și segmentare ale clienților.", "Proiect documentat al zonelor și fluxurilor, registru de dovezi și plan de implementare și validare."],
+      [["40 de elemente de evaluare, plan de răspuns, ghid de intervenție rapidă și exerciții tabletop.", "Registru operațional editabil, evaluarea dovezilor și ghid de validare a pregătirii."], "Corelează dovezile incidentului cu domeniul, ora UTC și faza; menține lacunele și verificările de acceptare a recuperării.", "Raport de incident cu dovezi, acțiuni deschise și starea evaluării recuperării.", "Organizează evaluările de pregătire și post-incident pe clienți și generează rapoarte personalizate.", "Plan de răspuns și registru operațional cu decizii, dovezi și acțiuni de recuperare."],
+      [["55 de elemente de diagnostic, playbook-uri și ghid de captură a pachetelor.", "Registru editabil, ghid RCA/CAPA, model de raport și exemplu fictiv de incident VPN."], "Corelează observațiile cu dovezi distincte, verifică retestările și semnalează afirmațiile de restaurare nesusținute.", "Raport de diagnostic cu constatări susținute, dovezi contradictorii și retestări necesare.", "Păstrează proiecte de diagnostic separate pe clienți și livrează rapoarte RCA și de urmărire consecvente.", "Registru de diagnostic cu simptome, ipoteze, dovezi de testare, RCA și acțiuni corective."],
+      [["Ghid în engleză și registru editabil pentru 29 de măsuri NIS2 selectate din România.", "Scoruri manuale pentru documentație și implementare, referințe de dovezi și acțiuni de remediere."], "Verifică completitudinea referințelor și scorurilor separate pentru documentație și implementare; păstrează lacunele pentru evaluarea umană.", "Raport de pregătire privind măsurile selectate, lacunele și acțiunile — nu un scor oficial de conformitate.", "Organizează autoevaluările mai multor clienți și generează rapoarte personalizate pentru conducere.", "Registru completat pentru 29 de măsuri și plan de remediere bazat pe dovezi, pentru evaluare internă."],
+      [["Ghid PDF cu 34 de teme, înregistrări ale deciziilor și un exemplu completat.", "Registru editabil pentru alternative, compromisuri, teste de verificare și declanșatori de reevaluare."], "Verifică dacă deciziile de proiectare au dovezi, alternative, compromisuri și teste distincte.", "Raport de proiectare cu înregistrări susținute, dovezi restante și acțiuni de reevaluare.", "Organizează evaluările de arhitectură pe clienți și generează rapoarte personalizate consecvente.", "Înregistrare a deciziei de proiectare cu alternative, compromisuri, teste de verificare și acțiuni de reevaluare."]
+    ],
+    fr: [
+      [["68 vérifications réparties en dix domaines, avec guides PDF de procédure et de collecte des preuves.", "Registres modifiables d’évaluation, de preuves et de risques, modèle de rapport et exemple fictif."], "Contrôles structurés des preuves, confirmation humaine, notation probabilité × impact et suivi distinct des corrections.", "Rapport d’évaluation avec constats confirmés, preuves manquantes, priorités et mesures correctives.", "Gérez les évaluations de plusieurs clients et produisez des rapports distincts à votre image.", "Classeur d’évaluation avec contrôles examinés, références de preuves, priorités de risque et registre des corrections."],
+      [["66 vérifications réparties en 11 domaines d’automatisation et de conformité.", "Classeur modifiable, schéma d’architecture, exemples CI/CD et cas fictifs de dérive."], "Comparez les clés des configurations approuvées et observées, les résultats des tâches et les révisions ; signalez les preuves manquantes ou contradictoires.", "Rapport de conformité et de dérive avec correspondances confirmées, écarts examinés et lacunes non résolues.", "Gérez les revues périodiques de conformité par client et exportez les résultats séparément.", "Revue manuelle de conformité avec configurations approuvées, écarts observés et tâches correctives."],
+      [["78 questions de contrôle sur les politiques de pare-feu, NAT, VPN, administration et durcissement.", "Registres modifiables de politiques, preuves, constats et corrections ; exemple fictif de changement."], "Examinez séparément les flux supprimés et conservés, rapprochez les preuves du ticket et signalez les clôtures incomplètes.", "Rapport de pare-feu avec lacunes, constats, corrections et état du ticket pour approbation humaine.", "Organisez les revues de pare-feu par client et produisez des rapports de changement et de durcissement à votre image.", "Revue des contrôles et politiques de pare-feu, preuves, constats et décision manuelle de changement."],
+      [["108 vérifications FortiGate avec guide de durcissement et de preuves propre au constructeur.", "Classeur modifiable de revue et de correction ; cas fictifs de comparaison des membres HA."], "Comparez les preuves des membres HA principal et pair au cluster, VDOM et à la révision approuvés ; signalez les écarts et preuves obsolètes.", "Rapport FortiGate et état de comparaison HA avec points à examiner par un évaluateur.", "Organisez les revues FortiGate par client et préparez des rapports personnalisés pour chaque mission.", "Registre de durcissement FortiGate, preuves HA indépendantes et liste des actions de suivi."],
+      [["108 vérifications PAN-OS et revue ciblée Panorama, avec guide de durcissement et de preuves.", "Classeur modifiable de contrôles et preuves, avec cas fictifs de déploiement."], "Rapprochez les preuves distinctes de commit, push et configuration active du périmètre prévu et signalez les écarts.", "Rapport PAN-OS/Panorama avec lacunes et état de comparaison du déploiement pour revue humaine.", "Gérez les projets PAN-OS et Panorama par client avec des livrables personnalisés cohérents.", "Registre PAN-OS/Panorama avec preuves de comparaison du commit, push et de la configuration active."],
+      [["108 vérifications Check Point Gateway et Management, avec guide de preuves propre au constructeur.", "Classeur de durcissement modifiable, registre de revue et cas fictifs d’installation des politiques."], "Comparez publication, installation et politique observée sur la passerelle à la même révision approuvée.", "Rapport de passerelle et de management avec état de l’installation et lacunes de preuves.", "Organisez les revues Check Point par client et exportez des rapports personnalisés.", "Classeur de durcissement Check Point avec preuves d’installation des politiques et actions correctives ouvertes."],
+      [["Classeur de conception, modèles de rapport, huit thèmes de revue indexés et exemple complété.", "Guides de migration, mise en œuvre et validation des zones, flux directionnels et points de contrôle."], "Comparez les flux autorisés ou refusés prévus et observés à des preuves distinctes ; exportez une matrice directionnelle.", "Rapport de segmentation avec matrice directionnelle, résultats confirmés et flux à retester.", "Conservez des espaces distincts pour les revues d’architecture et de segmentation de vos clients.", "Conception documentée des zones et flux, registre de preuves et plan de mise en œuvre et de validation."],
+      [["40 éléments de revue, plan de réponse aux incidents, guide d’intervention rapide et exercices sur table.", "Classeur opérationnel modifiable, revue des preuves et guide de validation de la préparation."], "Rapprochez les preuves de l’incident du périmètre, de l’heure UTC et de la phase ; conservez les lacunes et les vérifications de reprise.", "Rapport d’incident avec preuves, actions ouvertes et état de revue de la reprise.", "Organisez les revues de préparation et de retour d’expérience par client et produisez des rapports personnalisés.", "Plan d’intervention et classeur opérationnel avec décisions, preuves et actions de suivi de la reprise."],
+      [["55 éléments de diagnostic, procédures rapides et guide de capture de paquets.", "Classeur de diagnostic modifiable, guide RCA/CAPA, modèle de rapport et incident VPN fictif."], "Rapprochez les observations de preuves distinctes, vérifiez les retests et signalez les restaurations non étayées.", "Rapport de diagnostic avec constats étayés, preuves contradictoires et retests nécessaires.", "Gérez des espaces de diagnostic distincts par client et produisez des rapports RCA et de suivi cohérents.", "Classeur de diagnostic avec symptômes, hypothèses, preuves des tests, RCA et actions correctives."],
+      [["Guide en anglais et registre modifiable pour 29 mesures NIS2 sélectionnées en Roumanie.", "Notation manuelle de la documentation et de la mise en œuvre, références de preuves et corrections."], "Vérifiez la complétude des références et notes distinctes de documentation et de mise en œuvre ; conservez les lacunes pour revue humaine.", "Rapport de préparation sur les mesures sélectionnées, les lacunes et les actions, sans score officiel de conformité.", "Organisez les autoévaluations de plusieurs clients et produisez des rapports personnalisés pour la direction.", "Registre complété des 29 mesures et plan de correction fondé sur les preuves, pour revue interne."],
+      [["Guide PDF avec 34 thèmes, fiches de décision pratiques et exemple complété.", "Registre modifiable des alternatives, compromis, tests de vérification et déclencheurs de revue."], "Vérifiez que les décisions de conception disposent de preuves, alternatives, compromis et tests distincts.", "Rapport de conception avec fiches étayées, preuves manquantes et prochaines actions de revue.", "Gérez les revues de décisions d’architecture par client et générez des rapports personnalisés cohérents.", "Fiche de décision de conception documentant alternatives, compromis, tests de vérification et actions de revue."]
+    ]
+  };
+  const editionUI={
+    en:{
+      select:"Choose an edition",hints:["Manual toolkit","Interactive app","Client workspaces"],
+      details:"What's included & scope",included:"What you receive",out:"What you can produce",limits:"Scope & limitations",coverage:"Full technical coverage",
+      plans:["Work through the review with the documentation and editable files, at your own pace.","A local review application for structured evidence work and repeatable reporting.","A multi-client local workspace for repeat engagements and branded deliverables."],
+      manual:"Manual evidence review form and source register; fictional practice material.",
+      existing:"Everything in Essential.",
+      proCore:"Interactive browser application with rule-based evidence checks and human reviewer confirmation.",
+      proFiles:"HTML reports / print to PDF, JSON project save and resume, CSV register import/export and versioned Git bundle.",
+      businessExisting:"Everything in Professional, including the original documentation and workbooks.",
+      clients:"Separate client workspaces with individual or combined JSON exports.",
+      branding:"Customize report wordmark, accent color and footer.",
+      audience:"Designed for",enquire:"I would like to know more about",view:"View buying options for",
+      levelLimits:["Manual assessment only. No interactive app, automatic report generator or Git bundle.","One project open at a time. Checks work on supplied records; a human must inspect original evidence. No live device testing or automatic approval.","Workspaces share one local session; separation is not an access-control boundary. Exports are plain text. Human review remains required."],
+      ask:"Ask about"
+    },
+    ro:{
+      select:"Alege o ediție",hints:["Kit manual","Aplicație","Spații pe clienți"],
+      details:"Conținut și domeniu",included:"Ce primești",out:"Ce poți produce",limits:"Domeniu și limitări",coverage:"Acoperire tehnică completă",
+      plans:["Parcurge evaluarea în ritmul tău, cu documentația și fișierele editabile.","Aplicație locală pentru evaluarea structurată a dovezilor și raportare repetabilă.","Spațiu local pentru mai mulți clienți, contracte recurente și livrabile personalizate."],
+      manual:"Formular manual de evaluare a dovezilor și registru de surse; materiale fictive de exercițiu.",
+      existing:"Tot ce include Essential.",
+      proCore:"Aplicație interactivă în browser, cu verificări ale dovezilor bazate pe reguli și confirmare umană.",
+      proFiles:"Rapoarte HTML / imprimare PDF, salvare și reluare JSON, import/export CSV și arhivă Git versionată.",
+      businessExisting:"Tot ce include Professional, inclusiv documentația și registrele originale.",
+      clients:"Spații separate pe clienți, cu export JSON individual sau combinat.",
+      branding:"Personalizează sigla textuală, culoarea de accent și subsolul raportului.",
+      audience:"Pentru",enquire:"Aș dori mai multe informații despre",view:"Vezi opțiunile de cumpărare pentru",
+      levelLimits:["Evaluare manuală. Fără aplicație interactivă, generator automat de rapoarte sau arhivă Git.","Un singur proiect deschis simultan. Verificările folosesc datele furnizate; un evaluator verifică dovezile originale. Fără testare live sau aprobare automată.","Spațiile folosesc aceeași sesiune locală; separarea nu este o barieră de acces. Exporturile sunt în text simplu. Evaluarea umană rămâne obligatorie."],
+      ask:"Întreabă despre"
+    },
+    fr:{
+      select:"Choisir une édition",hints:["Kit manuel","Application","Espaces clients"],
+      details:"Contenu et périmètre",included:"Ce que vous recevez",out:"Ce que vous pouvez produire",limits:"Périmètre et limites",coverage:"Périmètre technique complet",
+      plans:["Effectuez la revue à votre rythme avec la documentation et les fichiers modifiables.","Application locale pour structurer les preuves et produire des rapports reproductibles.","Espace local multiclient pour les missions récurrentes et les livrables personnalisés."],
+      manual:"Formulaire manuel de revue des preuves et registre des sources ; cas pratiques fictifs.",
+      existing:"Tout le contenu d’Essential.",
+      proCore:"Application interactive dans le navigateur, contrôles des preuves fondés sur des règles et confirmation humaine.",
+      proFiles:"Rapports HTML / impression PDF, sauvegarde et reprise JSON, import/export CSV et archive Git versionnée.",
+      businessExisting:"Tout le contenu de Professional, y compris les documents et classeurs d’origine.",
+      clients:"Espaces distincts par client, avec exports JSON individuels ou combinés.",
+      branding:"Personnalisez le nom affiché, la couleur d’accent et le pied de page du rapport.",
+      audience:"Conçu pour",enquire:"Je souhaite en savoir plus sur",view:"Voir les options d’achat pour",
+      levelLimits:["Revue manuelle. Sans application interactive, générateur automatique de rapports ni archive Git.","Un projet ouvert à la fois. Les contrôles utilisent les données fournies ; une personne examine les preuves originales. Sans test en direct ni approbation automatique.","Les espaces partagent une session locale ; leur séparation ne constitue pas un contrôle d’accès. Les exports sont en texte brut. La revue humaine reste nécessaire."],
+      ask:"Se renseigner sur"
+    }
+  };
+  // Each product retains its own selection when filtering or switching languages.
+  function renderEdition(e){
+    const r=row(e),s=e.source,code=document.documentElement.lang,u=editionUI[code]||editionUI.en,content=(editionContent[code]||editionContent.en)[e.i];
+    const i=selectedEditions[e.i], name=editionLabels[i];
+    const d=r.querySelector(".ei-details"),panel=r.querySelector(".ei-edition-specific"),grid=r.querySelector(".ei-edition-grid"),ask=r.querySelector(".ei-edition-enquire");
+    grid.setAttribute("aria-label",u.select+" · "+r.querySelector("h2").textContent);
+    r.querySelector(".ei-edition-choice-label").textContent=u.select;
+    grid.querySelectorAll("button").forEach((b,j)=>{
+      b.setAttribute("aria-pressed",String(j===i));
+      b.querySelector("small").textContent=u.hints[j];
+    });
+    d.querySelector("summary").textContent=u.details+" · "+name;
+    ask.textContent=u.ask+" "+name+" ↗";
+    panel.dataset.edition=name.toLowerCase();
+    panel.setAttribute("aria-label",name+" — "+u.details);
+    panel.querySelector(".ei-edition-plan").textContent=u.plans[i];
+    panel.querySelector(".ei-edition-included-title").textContent=u.included;
+    const bullets=i===0?[...content[0],u.manual]:i===1?[u.existing,u.proCore,content[1],u.proFiles]:[u.businessExisting,content[3],u.clients,u.branding];
+    panel.querySelector(".ei-edition-included-list").replaceChildren(...bullets.map(v=>{const el=document.createElement("li");el.textContent=v;return el}));
+    panel.querySelector(".ei-edition-output h3").textContent=u.out;
+    panel.querySelector(".ei-edition-output p").textContent=i===0?content[4]:content[2];
+    panel.querySelector(".ei-edition-limits h3").textContent=u.limits;
+    panel.querySelector(".ei-edition-level-limit").textContent=u.levelLimits[i];
+    panel.querySelector(".ei-edition-domain-limit").textContent=journeyLang().scope[e.i];
+    panel.querySelector(".ei-coverage-detail summary").textContent=u.coverage;
+    panel.querySelector(".ei-coverage-summary").textContent=s.querySelector(".desc").textContent;
+    panel.querySelector(".ei-coverage-list").replaceChildren(...Array.from(s.querySelectorAll(".features li"),x=>{const li=document.createElement("li");li.textContent=x.textContent;return li}));
+    const notice=s.querySelector(".notice");
+    const chips=notice?Array.from(notice.querySelectorAll(".framework-chip"),x=>x.textContent):[];
+    panel.querySelector(".ei-coverage-framework").textContent=chips.length?journeyLang().framework+": "+chips.join(" · "):notice?.textContent||"";
+    updatePurchase(e);
+  }
+
+  // The existing catalog remains the only source of approved buyer URLs.
+  function updatePurchase(e){
+    const r=row(e),p=purchase(e),link=r.querySelector(".ei-link");
+    const ui=editionUI[document.documentElement.lang]||editionUI.en;
+    const label=editionLabels[selectedEditions[e.i]];
+    link.classList.toggle("ei-contact",!p.live);
+    if(p.live){
+      const url=new URL(p.href);
+      url.searchParams.set("edition",label.toLowerCase());
+      const currency=r.querySelector(".ei-edition strong").dataset.currency;
+      if(["USD","EUR","RON"].includes(currency))url.searchParams.set("currency",currency.toLowerCase());
+      link.href=url.href;
+      link.textContent=ui.view+" "+label+" ↗";
+    }else{
+      link.href=p.href;
+      link.textContent=ui.ask+" "+label+" ↗";
+    }
+    r.querySelector(".ei-checkout-note").textContent=e.source.querySelector(".checkout-note")?.textContent||"";
+    r.querySelector(".ei-price-note").textContent=p.live?journeyLang().priceNote:"";
+  }
+
   function sync(){
     const t=lang(),j=journeyLang(),code=document.documentElement.lang,changed=code!==previousLanguage;previousLanguage=code;
     if(changed){stop();q(".ei-tagline").textContent=t.tag;q(".ei-heading h1").innerHTML=esc(t.heading[0])+"<br><em>"+esc(t.heading[1])+"</em>";q(".ei-intro").textContent=t.intro;q(".ei-explore").textContent=t.explore+" ↓";q(".ei-more").textContent=t.more+" ↓";q(".ei-stage-label").textContent=t.stage;q(".ei-caption").textContent=t.hint;q(".ei-filters").setAttribute("aria-label",t.filter);q(".ei-currency").setAttribute("aria-label",t.currency);qa("[data-ei-filter]").forEach((b,i)=>b.textContent=t.categories[i])}
@@ -243,22 +459,13 @@
       const r=row(e),s=e.source;
       r.querySelector("h2").textContent=s.querySelector(".product-title").textContent;
       r.querySelector(".ei-price").textContent=s.querySelector(".price").textContent;
-      r.querySelector(".ei-description").textContent=s.querySelector(".desc").textContent;
+      const content=(productCopy[code]||productCopy.en)[e.i], ui=editionUI[code]||editionUI.en;
+      r.querySelector(".ei-description").textContent=content[0];
+      const label=document.createElement("strong");
+      label.textContent=ui.audience+": ";
+      r.querySelector(".ei-audience").replaceChildren(label,document.createTextNode(content[1]));
       r.querySelector(".ei-format").textContent=s.querySelector(".status")?.textContent||j.format;
-      r.querySelector(".ei-details summary").textContent=j.details;
-      r.querySelector(".ei-delivery-title").textContent=t.deliver;
-      r.querySelector(".ei-scope-title").textContent=t.scope;
-      const list=r.querySelector(".ei-deliverables");list.setAttribute("aria-label",t.deliver);list.replaceChildren(...Array.from(s.querySelectorAll(".features li")).map(x=>{const li=document.createElement("li");li.textContent=x.textContent;return li}));
-      r.querySelector(".ei-scope").textContent=j.scope[e.i];
-      const framework=r.querySelector(".ei-framework"),notice=s.querySelector(".notice");
-      const chips=notice?Array.from(notice.querySelectorAll(".framework-chip"),x=>x.textContent):[];
-      framework.textContent=chips.length?j.framework+": "+chips.join(" · "):notice?.textContent||"";
-      const note=s.querySelector(".checkout-note");
-      r.querySelector(".ei-checkout-note").textContent=note?.textContent||"";
-      const link=r.querySelector(".ei-link"),p=purchase(e);
-      link.href=p.href;link.textContent=(p.live?j.buy:j.ask)+" ↗";
-      link.classList.toggle("ei-contact",!p.live);
-      r.querySelector(".ei-price-note").textContent=p.live?j.priceNote:"";
+      renderEdition(e);
       if(changed)r.querySelector(".ei-mobile-scene").innerHTML=mobileScene(e.i);
     });
     if(changed){lastActive=-1;q(".ei-mobile-sw").textContent=outcomeLang().explore+" ↓";syncOutcome();world();observeMotion()}
@@ -328,8 +535,9 @@
     if(d.open){stop();qa(".ei-details").forEach(other=>{if(other!==d)other.open=false})}
     focus();
   }));
-  entries.forEach(e=>row(e).querySelector(".ei-link").addEventListener("click",ev=>{
-    stop();const p=purchase(e),link=ev.currentTarget;link.href=p.href;
+  entries.forEach(e=>row(e).querySelector(".ei-link").addEventListener("click",()=>{
+    stop();
+    updatePurchase(e);
   }));
   sync();applyFilter();
   // Move the existing translated content and real links, not duplicates or simulated purchases.
