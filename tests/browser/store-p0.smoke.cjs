@@ -60,7 +60,7 @@ async function main(){
       assert.equal(await index.locator('[data-ei-row="10"] .ei-price').innerText(),'$19');
       assert.equal(await index.locator('[data-ei-row="9"] .ei-link').getAttribute('href'),'contact.html?lang='+lang);
       assert.equal(await index.locator('[data-ei-row="10"] .ei-link').getAttribute('href'),'contact.html?lang='+lang);
-      assert.equal(await index.locator('[data-ei-row="0"] .ei-description').textContent(),await page.locator('#network-security-assessment-toolkit .desc').textContent());
+      assert.equal(await index.locator('[data-ei-row="0"] .ei-coverage-summary').textContent(),await page.locator('#network-security-assessment-toolkit .desc').textContent());
       await index.locator('[data-ei-filter="firewall"]').click();
       assert.equal(await index.locator('[data-ei-row]:visible').count(),4);
       assert.equal(await index.locator('[data-ei-layer]').count(),6);
@@ -135,14 +135,18 @@ async function main(){
       assert.equal(await index.locator('.ei-details[open]').count(),0);
       const first=index.locator('[data-ei-row="0"]');
       const second=index.locator('[data-ei-row="1"]');
-      await first.locator('summary').click();
-      assert.equal(await first.locator('.ei-deliverables li').count(),4);
-      assert.ok(await first.locator('.ei-scope').isVisible());
+      assert.equal(await index.locator('.ei-edition-select').count(),33);
+      assert.equal(await index.locator('.ei-edition-select[aria-pressed=true]').count(),11);
+      assert.ok(await first.locator('.ei-description').isVisible());
+      assert.ok(await first.locator('.ei-audience').isVisible());
+      await first.locator('.ei-details > summary').click();
+      assert.equal(await first.locator('.ei-coverage-list li').count(),4);
+      assert.ok(await first.locator('.ei-edition-domain-limit').isVisible());
       assert.ok(await first.locator('.ei-purchase').isVisible());
       assert.equal(await first.locator('.ei-purchase').getAttribute('href'),'contact.html?lang='+lang);
-      await second.locator('summary').click();
+      await second.locator('.ei-details > summary').click();
       await page.waitForFunction(()=>document.querySelector('[data-ei-row="1"] details').open&&!document.querySelector('[data-ei-row="0"] details').open);
-      await second.locator('summary').click();
+      await second.locator('.ei-details > summary').click();
       assert.equal(await page.locator('#store-currency-picker button').count(),3);
       assert.deepEqual(await page.locator('#store-currency-picker button').allTextContents(),['RON','USD','EUR']);
       assert.equal(await first.locator('.ei-price').innerText(),'$33');
@@ -277,13 +281,23 @@ async function main(){
       }
       for(let i=0;i<11;i++){
         const link=index.locator('[data-ei-row="'+i+'"] .ei-purchase');
-        assert.equal(await link.getAttribute('href'),valid?'https://checkout.weownit.net/buy/'+fixture[i].id+'?lang=en':'contact.html?lang=en');
+        const row=index.locator('[data-ei-row="'+i+'"]');
+        const url='https://checkout.weownit.net/buy/'+fixture[i].id+'?lang=en&edition=';
+        for(const tier of ['essential','professional','business']){
+          await row.locator('.ei-edition-select[data-edition="'+tier+'"]').evaluate(el=>el.click());
+          assert.equal(await row.locator('.ei-edition-select[aria-pressed=true]').getAttribute('data-edition'),tier);
+          assert.equal(await row.locator('.ei-edition-specific').getAttribute('data-edition'),tier);
+          assert.ok(await row.locator('.ei-edition-level-limit').isVisible());
+          assert.equal(await link.getAttribute('href'),valid?url+tier+'&currency=usd':'contact.html?lang=en');
+        }
       }
       if(valid){
-        await index.locator('[data-ei-row="0"] summary').click();
+        await index.locator('[data-ei-row="0"] .ei-edition-select[data-edition="professional"]').evaluate(el=>el.click());
         assert.ok(await index.locator('[data-ei-row="0"] .ei-price-note').isVisible());
+        await index.locator('[data-ei-currency="EUR"]').click();
         await page.locator('.lang-switch [data-lang="fr"]').click();
-        await page.waitForFunction(()=>document.querySelector('[data-ei-row="0"] .ei-purchase').href.endsWith('?lang=fr'));
+        await page.waitForFunction(url=>document.querySelector('[data-ei-row="0"] .ei-purchase').href===url,
+          'https://checkout.weownit.net/buy/'+fixture[0].id+'?lang=fr&edition=professional&currency=eur');
       }
       await context.close();
     }

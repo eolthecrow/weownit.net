@@ -145,11 +145,15 @@
     const ask=document.createElement("a"); ask.className="ei-edition-enquire"; ask.href="contact.html";
     r.querySelector(".ei-edition-choice-label").after(editions);
     details.after(ask);
-    ask.addEventListener("click",ev=>{
+    function prepareEnquiry(ev){
       if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||ev.defaultPrevented)return;
       const code=document.documentElement.lang;
       const ui=editionUI[code]||editionUI.en;
       window.ReviewHandoff?.prepare(ui.enquire+" "+r.querySelector("h2").textContent+" ("+editionLabels[selectedEditions[e.i]]+").",code);
+    }
+    ask.addEventListener("click",prepareEnquiry);
+    r.querySelector(".ei-purchase").addEventListener("click",ev=>{
+      if(!purchase(e).live)prepareEnquiry(ev);
     });
   });
   function syncEditions(code, currency) {
@@ -429,7 +433,7 @@
     const r=row(e),p=purchase(e),link=r.querySelector(".ei-link");
     const ui=editionUI[document.documentElement.lang]||editionUI.en;
     const label=editionLabels[selectedEditions[e.i]];
-    link.hidden=!p.live;
+    link.classList.toggle("ei-contact",!p.live);
     if(p.live){
       const url=new URL(p.href);
       url.searchParams.set("edition",label.toLowerCase());
@@ -437,10 +441,12 @@
       if(["USD","EUR","RON"].includes(currency))url.searchParams.set("currency",currency.toLowerCase());
       link.href=url.href;
       link.textContent=ui.view+" "+label+" ↗";
-    }else link.removeAttribute("href");
+    }else{
+      link.href=p.href;
+      link.textContent=ui.ask+" "+label+" ↗";
+    }
     r.querySelector(".ei-checkout-note").textContent=e.source.querySelector(".checkout-note")?.textContent||"";
     r.querySelector(".ei-price-note").textContent=p.live?journeyLang().priceNote:"";
-    return p.live;
   }
 
   function sync(){
@@ -529,9 +535,9 @@
     if(d.open){stop();qa(".ei-details").forEach(other=>{if(other!==d)other.open=false})}
     focus();
   }));
-  entries.forEach(e=>row(e).querySelector(".ei-link").addEventListener("click",ev=>{
+  entries.forEach(e=>row(e).querySelector(".ei-link").addEventListener("click",()=>{
     stop();
-    if(!updatePurchase(e))ev.preventDefault();
+    updatePurchase(e);
   }));
   sync();applyFilter();
   // Move the existing translated content and real links, not duplicates or simulated purchases.
@@ -554,6 +560,5 @@
   document.documentElement.classList.remove("ei-loading");
   stageViewport();lastActive=-1;focus();if(frame)cancelAnimationFrame(frame);frame=0;cameraY=targetY;draw();queueFocus();
   addEventListener("hashchange",openLegacyProduct);
-  if(!location.hash)row(entries[0]).querySelector(".ei-details").open=true;
   openLegacyProduct();
 })();

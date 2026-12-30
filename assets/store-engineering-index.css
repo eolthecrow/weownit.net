@@ -287,7 +287,7 @@ html.ei-autoplay{scroll-behavior:auto!important}
 
 #engineering-index .ei-audience{font-size:12px;line-height:1.55;margin:.5rem 0 .75rem;color:var(--ei-muted);overflow-wrap:anywhere}
 #engineering-index .ei-audience strong{color:var(--ei-mint);font-weight:600}
-#engineering-index .ei-purchase[hidden]{display:none}
+#engineering-index .ei-details[open]:has(.ei-purchase.ei-contact) + .ei-edition-enquire{display:none}
 #engineering-index .ei-edition-select:focus-visible{outline-offset:1px}
 #engineering-index .ei-edition-select{scroll-margin-block:150px 88px}
 @media(max-width:850px){#engineering-index .ei-edition-select{scroll-margin-top:clamp(245px,50svh,410px)}}
