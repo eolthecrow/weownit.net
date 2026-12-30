@@ -101,6 +101,46 @@
   q(".ei-filters").innerHTML=keys.map(k=>'<button type="button" data-ei-filter="'+k+'"></button>').join("");
   q(".ei-currency").innerHTML=["USD","EUR","RON"].map(k=>'<button type="button" data-ei-currency="'+k+'">'+k+'</button>').join("");
   q(".ei-items").innerHTML=entries.map(e=>'<article class="ei-row" id="ei-product-'+e.i+'" data-ei-row="'+e.i+'"><div class="ei-entry"><span class="ei-num">'+pad(e.i)+'</span><div><div class="ei-title"><h2></h2><span class="ei-price"></span></div><p class="ei-description"></p><p class="ei-format ei-caption"></p><details class="ei-details"><summary></summary><div class="ei-details-body"><h3 class="ei-delivery-title"></h3><ul class="ei-deliverables"></ul><h3 class="ei-scope-title"></h3><p class="ei-scope"></p><div class="ei-framework"></div><p class="ei-checkout-note"></p><a class="ei-link ei-purchase"></a><p class="ei-price-note"></p></div></details></div></div><div class="ei-mobile-scene"></div></article>').join("");
+
+  // Owner-approved one-time price previews; this cannot create or authorize checkout.
+  const editionPrices = [[{"eur":29,"ron":149,"usd":33},{"ron":536,"usd":119,"eur":107},{"ron":1571,"usd":349,"eur":314}],[{"eur":35,"ron":179,"usd":39},{"ron":536,"usd":119,"eur":107},{"ron":1571,"usd":349,"eur":314}],[{"eur":35,"ron":179,"usd":39},{"ron":536,"usd":119,"eur":107},{"ron":1571,"usd":349,"eur":314}],[{"eur":25,"ron":129,"usd":29},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":25,"ron":129,"usd":29},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":25,"ron":129,"usd":29},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":39,"ron":199,"usd":45},{"ron":671,"usd":149,"eur":134},{"ron":1796,"usd":399,"eur":359}],[{"eur":35,"ron":179,"usd":39},{"ron":581,"usd":129,"eur":116},{"ron":1706,"usd":379,"eur":341}],[{"eur":29,"ron":149,"usd":33},{"ron":446,"usd":99,"eur":89},{"ron":1346,"usd":299,"eur":269}],[{"eur":25,"ron":129,"usd":29},{"ron":401,"usd":89,"eur":80},{"ron":1256,"usd":279,"eur":251}],[{"eur":17,"ron":89,"usd":19},{"ron":356,"usd":79,"eur":71},{"ron":1121,"usd":249,"eur":224}]];
+  const editionWords = {
+    en:{heading:"Compare editions",note:"One-time price previews · English-language packages · Romania / EU business customers. Upgraded edition launch pending; tax and invoicing subject to confirmation.",essential:"PDF guides + editable workbooks",professional:"Essential + interactive app, evidence validation, reports, project save/resume and Git bundle",business:"Professional + multiple client workspaces and custom-branded reports",ask:"Ask about editions"},
+    ro:{heading:"Compară edițiile",note:"Prețuri unice orientative · Pachete în limba engleză · Clienți business din România / UE. Lansarea edițiilor extinse este în așteptare; TVA și facturarea trebuie confirmate.",essential:"Ghiduri PDF și registre editabile",professional:"Essential + aplicație interactivă, validarea dovezilor, rapoarte, salvarea proiectelor și arhivă Git",business:"Professional + spații pentru mai mulți clienți și rapoarte personalizate",ask:"Întreabă despre ediții"},
+    fr:{heading:"Comparer les éditions",note:"Prix indicatifs uniques · Contenu en anglais · Clients professionnels Roumanie / UE. Lancement des éditions avancées en attente ; fiscalité et facturation à confirmer.",essential:"Guides PDF et classeurs modifiables",professional:"Essential + application interactive, validation des preuves, rapports, sauvegarde des projets et archive Git",business:"Professional + espaces multiclients et rapports personnalisés",ask:"Se renseigner sur les éditions"}
+  };
+  const editionLabels=["Essential","Professional","Business"];
+  const editionCompare=document.createElement("details");
+  editionCompare.className="ei-edition-compare";
+  editionCompare.innerHTML='<summary></summary><dl></dl>';
+  const editionNotice=document.createElement("p");editionNotice.className="ei-edition-notice";
+  q(".ei-toolbar").after(editionNotice,editionCompare);
+  entries.forEach(e=>{
+    const r=q('[data-ei-row="'+e.i+'"]'), price=r.querySelector(".ei-price");
+    price.hidden=true;
+    const editions=document.createElement("div");
+    editions.className="ei-edition-grid";
+    editions.innerHTML=editionLabels.map((label,i)=>'<div class="ei-edition" data-edition="'+label.toLowerCase()+'"><span>'+label+'</span><strong></strong></div>').join("");
+    const ask=document.createElement("a"); ask.className="ei-edition-enquire"; ask.href="contact.html";
+    r.querySelector(".ei-format").after(editions,ask);
+  });
+  function syncEditions(code, currency) {
+    const w=editionWords[code]||editionWords.en;
+    const c=["USD","EUR","RON"].includes(currency)?currency:"USD";
+    const format=v=>c==="EUR"?"€"+v:c==="RON"?v+" RON":"$"+v;
+    editionCompare.querySelector("summary").textContent=w.heading;
+    editionCompare.querySelector("dl").replaceChildren(...editionLabels.flatMap(label=>{
+      const dt=document.createElement("dt"),dd=document.createElement("dd");
+      dt.textContent=label;dd.textContent=w[label.toLowerCase()];return [dt,dd];
+    }));
+    editionNotice.textContent=w.note;
+    entries.forEach(e=>{
+      const r=q('[data-ei-row="'+e.i+'"]');
+      r.querySelectorAll(".ei-edition strong").forEach((el,i)=>{el.textContent=format(editionPrices[e.i][i][c.toLowerCase()]);el.setAttribute("data-currency",c);});
+      const a=r.querySelector(".ei-edition-enquire");a.textContent=w.ask+" ↗";a.href="contact.html?lang="+encodeURIComponent(code);
+    });
+  }
+
   q(".ei-items").insertAdjacentHTML("beforeend",'<section class="ei-continuation" id="terminal-scene" data-ei-ending="11"><div class="ei-cont-copy"><div class="ei-tag" data-ei-copy="index"></div><h2 class="ei-out-title" data-ei-pair="terminal"></h2><p data-ei-copy="intro"></p><div class="ei-actions"><a class="ei-action" href="#servicewatch-product" data-ei-copy="explore"></a><a class="ei-action secondary" href="#exposure-snapshot" data-ei-copy="free"></a></div></div><div class="ei-mobile-connection" data-ei-art="11"></div></section><section class="ei-continuation ei-sw-feature" id="servicewatch" data-ei-ending="12"><div class="ei-cont-copy"><div class="ei-tag" data-ei-copy="connected"></div><div class="ei-sw-slot"></div><p class="ei-caption" data-ei-copy="illustrative"></p></div><div class="ei-mobile-connection" data-ei-art="12"></div></section>');
   root.insertAdjacentHTML("beforeend",'<div class="ei-outcome"><section class="ei-outcome-row" id="free-checks"><div class="ei-outcome-copy"><div class="ei-tag" data-ei-copy="freeTag"></div><h2 class="ei-out-title" data-ei-copy="freeTitle"></h2><div class="ei-free-slot"></div></div><div class="ei-outcome-art" data-ei-art="13"></div></section><section class="ei-outcome-row" id="sample-evidence"><div class="ei-outcome-copy"><div class="ei-tag" data-ei-copy="sampleTag"></div><h2 class="ei-out-title" data-ei-copy="sampleTitle"></h2><div class="ei-sample-slot"></div></div><div class="ei-outcome-art" data-ei-art="14"></div></section><section class="ei-outcome-row ei-assessment" id="scoped-assessment"><div class="ei-outcome-copy"><div class="ei-tag" data-ei-copy="assessmentTag"></div><h2 class="ei-out-title" data-ei-copy="assessmentTitle"></h2><div class="ei-assessment-slot"></div></div><div class="ei-outcome-art" data-ei-art="15"></div></section><section class="ei-outcome-row" id="buyer-information"><div class="ei-outcome-copy"><div class="ei-tag" data-ei-copy="buyerTag"></div><h2 class="ei-out-title" data-ei-copy="buyerTitle"></h2><div class="ei-faq"></div></div><div class="ei-outcome-art" data-ei-art="16"></div></section><section class="ei-outcome-row ei-closing" id="final-node"><div class="ei-outcome-copy"><div class="ei-tag" data-ei-copy="endTag"></div><h2 class="ei-out-title" data-ei-pair="end"></h2><p data-ei-copy="endCopy"></p><div class="ei-actions"><a class="ei-action" href="#servicewatch-product" data-ei-copy="explore"></a><a class="ei-action secondary" href="#engineering-products" data-ei-copy="browse"></a></div><p><a href="#exposure-snapshot" data-ei-copy="free"></a> · <a class="ei-discuss" href="contact.html" data-ei-copy="discuss"></a></p><div class="ei-resources-slot"></div></div><div class="ei-outcome-art" data-ei-art="17"></div></section></div>');
   store.before(root);
@@ -197,6 +237,7 @@
     const t=lang(),j=journeyLang(),code=document.documentElement.lang,changed=code!==previousLanguage;previousLanguage=code;
     if(changed){stop();q(".ei-tagline").textContent=t.tag;q(".ei-heading h1").innerHTML=esc(t.heading[0])+"<br><em>"+esc(t.heading[1])+"</em>";q(".ei-intro").textContent=t.intro;q(".ei-explore").textContent=t.explore+" ↓";q(".ei-more").textContent=t.more+" ↓";q(".ei-stage-label").textContent=t.stage;q(".ei-caption").textContent=t.hint;q(".ei-filters").setAttribute("aria-label",t.filter);q(".ei-currency").setAttribute("aria-label",t.currency);qa("[data-ei-filter]").forEach((b,i)=>b.textContent=t.categories[i])}
     const pricing=archive.querySelector('#store-currency-picker button[aria-pressed="true"]');
+    syncEditions(code,pricing?.textContent);
     qa("[data-ei-currency]").forEach(b=>{b.disabled=!pricing;b.setAttribute("aria-pressed",String(!!pricing&&b.textContent===pricing.textContent))});
     entries.forEach(e=>{
       const r=row(e),s=e.source;
