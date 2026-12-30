@@ -63,10 +63,10 @@ async function main(){
           assert.equal(await index.locator('[data-ei-row="2"] .ei-price').innerText(),'€35');
           await index.locator('[data-ei-filter="all"]').tap();
           const item=index.locator('[data-ei-row="0"]');
-          await item.locator('summary').tap();
+          await item.locator('.ei-details > summary').tap();
           assert.ok(await item.locator('.ei-purchase').isVisible());
           assert.equal(await item.locator('.ei-purchase').getAttribute('href'),'contact.html?lang='+lang);
-          await item.locator('summary').tap();
+          await item.locator('.ei-details > summary').tap();
           await index.locator('.ei-mobile-play').tap();
           await page.waitForFunction(()=>document.querySelector('.ei-mobile-play').getAttribute('aria-pressed')==='true');
           const start=await page.evaluate(()=>document.body.scrollTop);
