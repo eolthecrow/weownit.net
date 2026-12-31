@@ -1,0 +1,63 @@
+/* Hybrid theme: only the cinematic introduction keeps the original dark palette.
+   The global header, article index, filters and detail articles retain the selected
+   site theme. Inherit the existing responsive scene rules (no global veil override). */
+.briefing-page[data-sb-view="listing"] .bc-journey {
+  color-scheme:dark;
+  --bg:#0a151c;--bg2:#0e1d25;--ink:#f2f1e8;--accent:#6ce2c7;
+  --muted:#a6b8ba;--quiet:#81969a;--line:#29404a;--amber:#f4bc79;
+  --wo-0a151c:#0a151c;
+  --wo-0a151c00:#0a151c00;
+  --wo-0a151c08:#0a151c08;
+  --wo-0a151c12:#0a151c12;
+  --wo-0a151c18:#0a151c18;
+  --wo-0a151c38:#0a151c38;
+  --wo-0a151c63:#0a151c63;
+  --wo-0a151c66:#0a151c66;
+  --wo-0a151c9c:#0a151c9c;
+  --wo-0a151cb8:#0a151cb8;
+  --wo-0a151cbd:#0a151cbd;
+  --wo-0a151cbf:#0a151cbf;
+  --wo-0a151cc9:#0a151cc9;
+  --wo-0a151ce0:#0a151ce0;
+  --wo-0a151ce8:#0a151ce8;
+  --wo-0a151cf5:#0a151cf5;
+  --wo-0a151cfa:#0a151cfa;
+  --wo-0e1d25:#0e1d25;
+  --wo-15302d:#15302d;
+  --wo-193631:#193631;
+  --wo-29404a:#29404a;
+  --wo-6ce2c7:#6ce2c7;
+  --wo-6ce2c780:#6ce2c780;
+  --wo-81969a:#81969a;
+  --wo-a6b8ba:#a6b8ba;
+  --wo-abc8cb33:#abc8cb33;
+  --wo-b9c9c9:#b9c9c9;
+  --wo-c3d0d0:#c3d0d0;
+  --wo-color-scheme:dark;
+  --wo-d4e5e3:#d4e5e3;
+  --wo-e5efee25:#e5efee25;
+  --wo-f2f1e8:#f2f1e8;
+  --wo-f4bc79:#f4bc79;
+  --wo-ffffff25:#ffffff25;
+  --wo-ffffff35:#ffffff35;
+  --wo-ffffff45:#ffffff45;
+}
+.briefing-page .bc-journey :is(a,button):focus-visible{
+  outline:2px solid #6ce2c7!important;outline-offset:3px;
+}
+.briefing-page .bc-journey ::selection{background:#6ce2c7;color:#0a151c}
+
+/* The initial poster lives in the article main element before the scene is inserted.
+   Keep the same dark first-paint image/gradient without applying dark tokens to main. */
+@supports selector(body:has(*)){
+  @media(scripting:enabled){
+    :root[data-theme=light] body[data-sb-view="listing"]:not(:has(#bc-journey:not([hidden]))):not(:has(:target)):not(:has(#main:focus-within)) #main::before{
+      background:linear-gradient(90deg,#0a151c 0%,#0a151ce0 26%,#0a151c38 70%),url("briefing-cinematic/ngfw.webp") center/cover no-repeat #0a151c;
+    }
+    @media(max-width:780px){
+      :root[data-theme=light] body[data-sb-view="listing"]:not(:has(#bc-journey:not([hidden]))):not(:has(:target)):not(:has(#main:focus-within)) #main::before{
+        background-image:linear-gradient(180deg,#0a151cfa 0%,#0a151ce0 28%,#0a151c38 55%,#0a151cf5 92%),url("briefing-cinematic/ngfw.webp");
+      }
+    }
+  }
+}

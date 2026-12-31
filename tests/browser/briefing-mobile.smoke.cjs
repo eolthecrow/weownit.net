@@ -120,6 +120,7 @@ async function main(){
    await page.locator('.bc-chapter[data-scene="2"]').click();await page.waitForFunction(()=>document.querySelector('.bc-chapter[data-scene="2"]').getAttribute('aria-current')==='step');
    console.log('PASS desktop cinematic invariants');await ctx.close();
   }finally{await browser.close()}
+  await require("./theme-v5.smoke.cjs")(base);
  }finally{server.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
