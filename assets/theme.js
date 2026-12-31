@@ -41,7 +41,12 @@
     if(select){const c=copy();select.setAttribute('aria-label',c.theme);select.title=c.theme;for(const opt of select.options)opt.textContent=c[opt.value];}
   }
   function setup() {
+    if(document.querySelector('[data-theme-select]'))return;
     const container=document.querySelector('.rd-nav,.global-nav-actions') || document.querySelector('header nav, header') || document.body;
+    if(!container){
+      if(document.readyState!=='complete')window.addEventListener('load',setup,{once:true});
+      return;
+    }
     const el=document.createElement('label');
     el.className='wo-theme-control';
     el.innerHTML='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg><select data-theme-select aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>';
