@@ -4,10 +4,10 @@ const {chromium,webkit,devices}=require(process.env.WIT_PLAYWRIGHT_MODULE||'play
 const root=path.resolve(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{try{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep))throw Error('outside root');const bytes=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes)}catch(_){res.writeHead(404);res.end('Not found')}});
-async function checkScale(page,selectors){
+async function checkScale(page,selectors,expected=.9){
  for(const selector of selectors){
   const scale=await page.locator(selector).evaluate(el=>parseFloat(getComputedStyle(el).zoom));
-  assert.ok(Math.abs(scale-.9)<.001,selector+' scale '+scale);
+  assert.ok(Math.abs(scale-expected)<.001,selector+' scale '+scale);
  }
 }
 async function main(){
@@ -113,7 +113,9 @@ async function main(){
   const browser=await chromium.launch({headless:true});
   try{const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());const page=await ctx.newPage();await page.goto(base+'/briefing.html?lang=en');await page.locator('#bc-journey').waitFor({state:'visible'});
    assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
-   await checkScale(page,['.bc-copy','main.sb-wrap','.sb-footer']);
+   // V5 keeps the 90% desktop body scale but removes double-zoom from editorial text.
+   await checkScale(page,['body','.bc-copy']);
+   await checkScale(page,['main.sb-wrap','.sb-footer'],1);
    assert.equal(await page.locator('.bc-copy').evaluate(el=>getComputedStyle(el).position),'absolute');
    assert.ok(await page.locator('.bc-play').isVisible());
    assert.equal(await page.locator('.bc-mobile-list').isVisible(),false);
