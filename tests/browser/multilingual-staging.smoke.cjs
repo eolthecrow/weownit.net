@@ -58,7 +58,7 @@ async function main(){
         }
         if(pathname==='/'){
           if(await page.locator('.rd-header .join').isVisible())await page.locator('.rd-header .join').click();
-          else await page.locator('#newsletter-form').scrollIntoViewIfNeeded();
+          else await page.locator('.dispatch-actions .join').click();
           await page.locator('#newsletter-form').waitFor({state:'visible'});
           await page.locator('#newsletter-form input[name="email"]').fill('seo-validation@example.com');
           await page.locator('#newsletter-form input[name="consent"]').check();
