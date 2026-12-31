@@ -4,10 +4,10 @@ const {chromium,webkit,devices}=require(process.env.WIT_PLAYWRIGHT_MODULE||'play
 const root=path.resolve(__dirname,'../..');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{try{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep))throw Error('outside root');const bytes=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(bytes)}catch(_){res.writeHead(404);res.end('Not found')}});
-async function checkScale(page,selectors,expected=.9){
+async function checkScale(page,selectors){
  for(const selector of selectors){
   const scale=await page.locator(selector).evaluate(el=>parseFloat(getComputedStyle(el).zoom));
-  assert.ok(Math.abs(scale-expected)<.001,selector+' scale '+scale);
+  assert.ok(Math.abs(scale-.9)<.001,selector+' scale '+scale);
  }
 }
 async function main(){
@@ -86,7 +86,6 @@ async function main(){
    await page.route(/briefing-cinematic\.[a-f0-9]+\.js$/,async r=>{await gate;await r.continue()});
    try{
     await page.goto(base+'/briefing.html?lang=en',{waitUntil:'commit'});
-    await page.locator('#main').waitFor({state:'attached'});
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('#main'),'::before').content!=='none'&&getComputedStyle(document.querySelector('#main'),'::before').visibility==='visible');
     assert.ok(await page.locator('.sb-heading').evaluate(el=>el.getBoundingClientRect().top>=innerHeight-1),'old listing must remain below the initial viewport');
    }finally{release()}
@@ -113,9 +112,7 @@ async function main(){
   const browser=await chromium.launch({headless:true});
   try{const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());const page=await ctx.newPage();await page.goto(base+'/briefing.html?lang=en');await page.locator('#bc-journey').waitFor({state:'visible'});
    assert.equal(await page.locator('.bc-screen').evaluate(el=>getComputedStyle(el).position),'sticky');
-   // V5 keeps the 90% desktop body scale but removes double-zoom from editorial text.
-   await checkScale(page,['body','.bc-copy']);
-   await checkScale(page,['main.sb-wrap','.sb-footer'],1);
+   await checkScale(page,['.bc-copy','main.sb-wrap','.sb-footer']);
    assert.equal(await page.locator('.bc-copy').evaluate(el=>getComputedStyle(el).position),'absolute');
    assert.ok(await page.locator('.bc-play').isVisible());
    assert.equal(await page.locator('.bc-mobile-list').isVisible(),false);
@@ -123,7 +120,6 @@ async function main(){
    await page.locator('.bc-chapter[data-scene="2"]').click();await page.waitForFunction(()=>document.querySelector('.bc-chapter[data-scene="2"]').getAttribute('aria-current')==='step');
    console.log('PASS desktop cinematic invariants');await ctx.close();
   }finally{await browser.close()}
-  await require("./theme-v5.smoke.cjs")(base);
  }finally{server.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

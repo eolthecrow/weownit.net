@@ -1,8 +1,8 @@
 /* Shared usability improvements, preserving each page's visual design. */
-:root{--bg2:var(--wo-0e1d25,#0e1d25);--line-strong:var(--wo-507078,#507078)}
-:focus-visible{outline:3px solid var(--wo-6ce2c7,#6ce2c7);outline-offset:4px}
-.content :focus-visible{outline-color:var(--wo-173cff,#173cff)}
-.site-skip{position:fixed;top:-100px;left:16px;z-index:2000;padding:12px 18px;background:var(--wo-6ce2c7,#6ce2c7);color:var(--wo-06201e,#06201e);font-weight:700}
+:root{--bg2:#0e1d25;--line-strong:#507078}
+:focus-visible{outline:3px solid #6ce2c7;outline-offset:4px}
+.content :focus-visible{outline-color:#173cff}
+.site-skip{position:fixed;top:-100px;left:16px;z-index:2000;padding:12px 18px;background:#6ce2c7;color:#06201e;font-weight:700}
 .site-skip:focus{top:12px}
 .site-privacy{display:inline-block;margin:1rem 1.4rem 0;text-decoration:underline;color:inherit;font-size:.7875rem}
 header .brand{min-width:0}
@@ -352,9 +352,9 @@ header .global-nav-shell{
   opacity:1;
   background:rgba(18,35,43,.82);
   border-color:rgba(108,226,199,.65);
-  color:var(--accent,var(--wo-6ce2c7,#6ce2c7));
+  color:var(--accent,#6ce2c7);
 }
-.site-back-to-top:focus-visible{outline:2px solid var(--accent,var(--wo-6ce2c7,#6ce2c7));outline-offset:3px}
+.site-back-to-top:focus-visible{outline:2px solid var(--accent,#6ce2c7);outline-offset:3px}
 .site-back-to-top svg{width:15px;height:15px;display:block}
 @media(max-width:640px){
   .site-back-to-top{bottom:18px;width:34px;height:34px}
@@ -394,7 +394,7 @@ header .global-nav-shell{
   gap:.75rem;
   flex:0 0 auto;
   min-width:0;
-  color:var(--wo-f2f1e8,#f2f1e8);
+  color:#f2f1e8;
   text-decoration:none;
   font:750 15px/1.65 var(--font,Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
   letter-spacing:-.035em;

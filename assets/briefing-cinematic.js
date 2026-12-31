@@ -102,8 +102,6 @@
     if(before&&!supported){stop();cancelAnimationFrame(frame);frame=0}
   }
   function openArticles(i){
-    const edition=document.getElementById('sb-edition-select');
-    if(edition&&edition.value){edition.value='';edition.dispatchEvent(new Event('change',{bubbles:true}))}
     const search=document.getElementById('sb-search');
     if(search){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}))}
     const filter=document.querySelector('[data-sb-cat="'+(i+1)+'"]');if(filter)filter.click();
@@ -112,19 +110,12 @@
   mobileSkip.addEventListener('click',e=>{e.preventDefault();goMain()});
   function offset(){return getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height:0}
   function top(){return window.scrollY+stage.getBoundingClientRect().top-offset()}
-  // Scroll positions and rects are rendered CSS pixels; offsetHeight is unscaled
-  // under the shared desktop body zoom. Use the same coordinate system throughout.
-  function span(){return Math.max(1,stage.getBoundingClientRect().height-screen.getBoundingClientRect().height)}
-  function sceneScale(){return stage.offsetWidth?stage.getBoundingClientRect().width/stage.offsetWidth:1}
+  function span(){return Math.max(1,stage.offsetHeight-screen.offsetHeight)}
   function paint(){const q=p*3,n=Math.round(q);images.forEach((img,i)=>{const a=Math.floor(q),b=Math.ceil(q);img.style.opacity=String(motion.matches?(i===n?1:0):i===a?1:i===b?q-a:0);img.style.transform=motion.matches?'none':'scale('+(1.03+.13*clamp(q-i+.5))+') translateX('+((i-q)*1.5)+'%)';});if(n!==active){active=n;labels()}$('.bc-progress span').style.width=(p*100)+'%'}
   function stop(){if(playing){playing=false;labels()}}
-  let lastTick=0;
-  function move(tick){frame=0;const elapsed=lastTick?Math.max(1,tick-lastTick):16.67;lastTick=tick;if(playing){target=clamp(from+(tick-started)/17000);window.scrollTo({top:top()+span()*target,behavior:'instant'});if(target>=1){stop();goMain(false);}}
-    // Time-based easing retains the original .18 blend at 60 fps but settles
-    // promptly when device or browser rendering runs at a lower frame rate.
-    const blend=1-Math.pow(.82,Math.max(1,elapsed/16.67));
-    p=motion.matches?target:p+(target-p)*blend;if(Math.abs(target-p)<.001)p=target;paint();if(playing||Math.abs(p-target)>.001)schedule();else lastTick=0;}
-  function schedule(){if(!frame){if(!lastTick)lastTick=performance.now();frame=requestAnimationFrame(move)}}
+  function move(tick){frame=0;if(playing){target=clamp(from+(tick-started)/17000);window.scrollTo({top:top()+span()*target,behavior:'instant'});if(target>=1){stop();goMain(false);}}
+    p=motion.matches?target:p+(target-p)*.18;if(Math.abs(target-p)<.001)p=target;paint();if(playing||Math.abs(p-target)>.001)schedule();}
+  function schedule(){if(!frame)frame=requestAnimationFrame(move)}
   function measure(){if(stage.hidden||(compact.matches&&!mobileCinema()))return;
     if(mobileCinema()){
       if(manual||playing)return;
@@ -134,15 +125,11 @@
       if(progress<.99&&document.activeElement===main)main.blur();
       p=target=progress;paint();return;
     }
-    if(!motion.matches&&!manual&&!playing){target=clamp((scrollY-top())/span());if(target<.99&&document.activeElement===main)main.blur();}schedule()
+    if(!motion.matches&&!manual&&!playing)target=clamp((scrollY-top())/span());schedule()
   }
-  function layout(){stage.style.setProperty('--bc-top',(offset()/Math.max(.01,sceneScale()))+'px');main.style.scrollMarginTop=(offset()+12)+'px';fitMobile();if(compact.matches&&!mobileCinema()){stop();cancelAnimationFrame(frame);frame=0;return;}measure()}
+  function layout(){stage.style.setProperty('--bc-top',offset()+'px');main.style.scrollMarginTop=(offset()+12)+'px';fitMobile();if(compact.matches&&!mobileCinema()){stop();cancelAnimationFrame(frame);frame=0;return;}measure()}
   function seek(i){stop();target=i/3;if(motion.matches){p=target;paint();return;}manual=true;const fraction=mobileCinema()?clamp(target,.02,.98):target;if(mobileCinema())phoneScrollTo(stage,span()*fraction-offset());else window.scrollTo({top:top()+span()*fraction,behavior:'instant'});manual=false;if(mobileCinema()){p=target=fraction;paint();return}schedule()}
-  function goMain(focus=true){stop();if(focus)main.focus({preventScroll:true});if(compact.matches){cancelAnimationFrame(frame);frame=0;lastTick=0;phoneScrollTo(main,-offset()-12);return}
-    // Category and skip controls are deliberate jumps, not animations. An
-    // outstanding smooth scroll must not win over the next chapter selection.
-    window.scrollTo({top:scrollY+main.getBoundingClientRect().top-offset()-12,behavior:'instant'});
-  }
+  function goMain(focus=true){stop();if(compact.matches){cancelAnimationFrame(frame);frame=0;if(focus)main.focus({preventScroll:true});phoneScrollTo(main,-offset()-12);return}main.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'start'});if(focus)main.focus({preventScroll:true});}
   buttons.forEach((b,i)=>b.addEventListener('click',()=>seek(i)));
   $('.bc-skip').addEventListener('click',event=>{event.preventDefault();goMain()});
   let phoneTappedScene=null;

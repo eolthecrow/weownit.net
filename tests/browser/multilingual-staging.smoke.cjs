@@ -44,9 +44,8 @@ async function main(){
           knownCloudflareCSP.push(...result.baseline.map(event=>({width,language:lang,path:pathname,...event})));
         }else assert.deepEqual(violations,[],pathname+' CSP');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),pathname+' overflow '+width);
-        const theme=page.locator('[data-theme-select]');
-        assert.equal(await theme.count(),1,pathname+' theme chooser is unique');
-        for(const mode of ['light','dark']){await theme.selectOption(mode);assert.equal(await page.locator('html').getAttribute('data-theme'),mode,pathname+' theme toggle');}
+        assert.equal(await page.locator('[data-theme-select]').count(),0,pathname+' no theme chooser');
+        assert.equal(await page.locator('script[src*="/theme.js"],link[href*="/theme-tokens.css"],link[href*="/theme.css"]').count(),0,pathname+' no theme assets');
         const menu=page.locator('[data-nav-toggle]');
         if(await menu.count()&&await menu.isVisible()){
           await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');
@@ -76,13 +75,6 @@ async function main(){
           await page.waitForFunction(()=>document.querySelector('#message').value==='');
         }
         if(pathname==='/briefing.html'){
-          assert.equal(await page.locator('#sb-edition-select').count(),1);
-          assert.equal(await page.locator('#sb-clear-filters').count(),1);
-          const edition=page.locator('#sb-edition-select');
-          await edition.selectOption({index:1});
-          assert.ok(await page.locator('#sb-results .sb-card:visible').count());
-          await page.locator('#sb-clear-filters').click();
-          assert.equal(await edition.inputValue(),'');
           await page.locator('#sb-search').fill('zzznomatch');assert.equal(await page.locator('#sb-results .sb-card').count(),0);
           await page.locator('#sb-search').fill('');assert((await page.locator('#sb-results .sb-card').count())>0);
         }

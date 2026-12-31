@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-q0ldr8OboPmajj76qd1YkRTiEqki9JiVpWnVMTdBi+U=' 'sha256-pGcK86Z3N42+qn1Vdo1EPt43tDyV4wyMLO1PHx8Vu60=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com"><script src="assets/theme.js?v=2"></script><link rel="stylesheet" href="assets/theme-tokens.css?v=1">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" data-csp="scripts" content="script-src 'self' 'sha256-q0ldr8OboPmajj76qd1YkRTiEqki9JiVpWnVMTdBi+U=' 'sha256-pGcK86Z3N42+qn1Vdo1EPt43tDyV4wyMLO1PHx8Vu60=' 'sha256-kEMB/ygjr6DF4zapXrdjUhvqcK4A2JomXz5KtpwIP9g=' https://static.cloudflareinsights.com https://challenges.cloudflare.com https://app.cal.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a151c">
   <meta name="description" content="Schedule a 30-minute Network & Security Consultation with Vladimir Arjoca.">
@@ -22,9 +22,9 @@
   <style>
     :root{
       color-scheme:light dark;
-      --bg:var(--wo-0a151c,#0a151c);--bg2:var(--wo-0e1d25,#0e1d25);--panel:var(--wo-12232b,#12232b);--line:var(--wo-29404a,#29404a);
-      --line-strong:var(--wo-507078,#507078);--ink:var(--wo-f2f1e8,#f2f1e8);--muted:var(--wo-a6b8ba,#a6b8ba);
-      --accent:var(--wo-6ce2c7,#6ce2c7);--light:#f7f8f7;--light-ink:var(--wo-162126,#162126);--light-muted:var(--wo-647277,#647277);
+      --bg:#0a151c;--bg2:#0e1d25;--panel:#12232b;--line:#29404a;
+      --line-strong:#507078;--ink:#f2f1e8;--muted:#a6b8ba;
+      --accent:#6ce2c7;--light:#f7f8f7;--light-ink:#162126;--light-muted:#647277;
       --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
       --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace
     }
@@ -47,7 +47,7 @@
     .booking-shell{display:grid;grid-template-columns:minmax(310px,.82fr) minmax(520px,1.35fr);min-height:calc(100vh - 69px)}
     .intro{display:flex;align-items:center;background:
       radial-gradient(circle at 0 100%,rgba(108,226,199,.15),transparent 36%),
-      linear-gradient(145deg,var(--wo-0a151c,#0a151c),var(--wo-0d1d24,#0d1d24) 70%,var(--wo-102c29,#102c29));border-right:1px solid var(--line)}
+      linear-gradient(145deg,#0a151c,#0d1d24 70%,#102c29);border-right:1px solid var(--line)}
     .intro-inner{width:min(100%,560px);padding:clamp(3rem,7vw,7rem) clamp(1.5rem,5vw,5rem);margin-left:auto}
     .eyebrow{font-family:var(--mono);font-size:.666rem;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}
     h1{font-size:clamp(1.935rem,2.88vw,3.015rem);line-height:1.02;letter-spacing:-.045em;margin:1rem 0 1.4rem;max-width:560px}
@@ -58,7 +58,7 @@
     .benefits strong{display:block;margin:.05rem 0 .2rem;font-size:.9rem}
     .benefits span{display:block;color:var(--muted);font-size:.81rem}
     .meta{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2rem}
-    .pill{border:1px solid var(--line-strong);padding:.48rem .7rem;color:var(--wo-cad8d6,#cad8d6);font-family:var(--mono);font-size:.648rem}
+    .pill{border:1px solid var(--line-strong);padding:.48rem .7rem;color:#cad8d6;font-family:var(--mono);font-size:.648rem}
     .fallback{margin-top:1.4rem;color:var(--muted);font-size:.738rem}
     .fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
     .scheduler{background:var(--light);color:var(--light-ink);display:flex;align-items:stretch;min-width:0}
@@ -66,7 +66,7 @@
     .scheduler-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1rem}
     .scheduler-head h2{margin:.3rem 0 0;font-size:clamp(1.35rem,2.25vw,1.98rem);letter-spacing:-.04em}
     .scheduler-head p{margin:0;color:var(--light-muted);font-size:.792rem}
-    .cal-wrap{height:760px;min-height:680px;width:100%;overflow:hidden;background:#fff;border:1px solid var(--wo-dfe5e3,#dfe5e3);box-shadow:0 22px 60px rgba(18,33,38,.08)}
+    .cal-wrap{height:760px;min-height:680px;width:100%;overflow:hidden;background:#fff;border:1px solid #dfe5e3;box-shadow:0 22px 60px rgba(18,33,38,.08)}
     #my-cal-inline-30min{width:100%;height:100%;overflow:auto}
     footer{display:none}
     @media(max-width:980px){
@@ -86,12 +86,12 @@
       .cal-wrap{height:830px;border-left:0;border-right:0}
     }
   </style>
-  <link rel="stylesheet" href="assets/chatbox.css?v=theme-v1">
-  <link rel="stylesheet" href="assets/site.css?v=theme-v1">
-<link rel="stylesheet" href="assets/mobile-navigation.182b368a830f.css">
+  <link rel="stylesheet" href="assets/chatbox.css?v=11">
+  <link rel="stylesheet" href="assets/site.css?v=26">
+<link rel="stylesheet" href="assets/mobile-navigation.3572eac69606.css">
   <script src="assets/i18n.js?v=12"></script>
 <script>const bookingLanguage=SiteI18n.getInitialLanguage();location.replace("contact.html?lang="+bookingLanguage+"#book");</script>
-<link rel="stylesheet" href="assets/theme.css?v=1"></head>
+</head>
 <body>
 <a class="site-skip" href="#main">Skip to content</a>
 <header class="global-header">
@@ -159,7 +159,7 @@
     <div class="scheduler-inner">
       <div class="scheduler-head">
         <div>
-          <div class="eyebrow" style="color:var(--wo-0f766e,#0f766e)" data-k="select">Select a time</div>
+          <div class="eyebrow" style="color:#0f766e" data-k="select">Select a time</div>
           <h2 data-k="calendarTitle">Choose a day and available slot</h2>
         </div>
         <p data-k="calendarNote">Availability is provided live by Cal.com.</p>
