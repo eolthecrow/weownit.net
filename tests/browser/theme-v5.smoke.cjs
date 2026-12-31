@@ -38,7 +38,7 @@ module.exports=async function themeV5(base){
     const details=row.locator('.ei-details');
     if(!await details.evaluate(e=>e.open))await details.locator('summary').click();
     for(const edition of ['essential','professional','business']){
-     const button=row.locator('[data-edition="'+edition+'"]');
+     const button=row.locator('button[data-edition="'+edition+'"]');
      await button.click();
      assert.equal(await button.getAttribute('aria-pressed'),'true');
      const panel=row.locator('.ei-edition-specific');
