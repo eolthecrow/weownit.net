@@ -36,13 +36,13 @@ module.exports=async function themeV5(base){
    for(let i=0;i<11;i++){
     const row=catalog.locator('[data-ei-row="'+i+'"]');
     const details=row.locator('.ei-details');
-    if(!await details.evaluate(e=>e.open))await details.locator('summary').click();
     for(const edition of ['essential','professional','business']){
      const button=row.locator('button[data-edition="'+edition+'"]');
      await button.click();
      assert.equal(await button.getAttribute('aria-pressed'),'true');
      const panel=row.locator('.ei-edition-specific');
      assert.equal(await panel.getAttribute('data-edition'),edition);
+     assert.ok(await panel.isVisible());
      assert.ok(await panel.locator('.ei-edition-included-list li').count()>=3);
      assert.ok((await panel.locator('.ei-edition-domain-limit').innerText()).trim());
      assert.ok((await button.locator('strong').innerText()).match(/\d/));
@@ -51,7 +51,7 @@ module.exports=async function themeV5(base){
      if(link.startsWith('https://checkout.weownit.net/'))assert.equal(new URL(link).searchParams.get('edition'),edition);
      editions++;
     }
-    await details.locator('summary').click();
+    await details.locator(':scope > summary').click();
    }
    assert.deepEqual(errors,[]);
    console.log('PASS V5 '+profile+' '+lang+' '+theme+' · 4 chapters, 33 editions');
