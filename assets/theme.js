@@ -40,8 +40,15 @@
     const select=document.querySelector('[data-theme-select]');
     if(select){const c=copy();select.setAttribute('aria-label',c.theme);select.title=c.theme;for(const opt of select.options)opt.textContent=c[opt.value];}
   }
+  let initialized=false;
   function setup() {
-    if(document.querySelector('[data-theme-select]'))return;
+    if(initialized)return;
+    const existing=document.querySelector('[data-theme-select]');
+    if(existing){
+      existing.addEventListener('change',()=>setMode(existing.value));
+      initialized=true;localize();apply();
+      document.addEventListener('site:languagechange',localize);return;
+    }
     const container=document.querySelector('.rd-nav,.global-nav-actions') || document.querySelector('header nav, header') || document.body;
     if(!container){
       if(document.readyState!=='complete')window.addEventListener('load',setup,{once:true});
@@ -54,7 +61,7 @@
     themeSelect.addEventListener('change',()=>setMode(themeSelect.value));
     if(container.matches('.rd-nav')) { const lang=container.querySelector('.rd-lang'); if(lang)lang.after(el);else container.append(el); }
     else container.append(el);
-    localize();apply();
+    initialized=true;localize();apply();
     document.addEventListener('site:languagechange',localize);
   }
   document.addEventListener('DOMContentLoaded',setup,{once:true});

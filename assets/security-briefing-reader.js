@@ -50,13 +50,16 @@
   function setupToolbar(){
     if(!results)return;
     const toolbar=document.querySelector('.sb-toolbar'),searchLabel=toolbar.querySelector('.sb-search-label');
+    let select=toolbar.querySelector('#sb-edition-select'),clear=toolbar.querySelector('#sb-clear-filters');
+    if(!select||!clear){
     const line=document.createElement('div');line.className='sb-discovery';
     searchLabel.classList.add('sb-reader-search');line.append(searchLabel);
     const editionLabel=document.createElement('label');editionLabel.className='sb-edition-label';
     const name=document.createElement('span');name.id='sb-edition-label';
-    const select=document.createElement('select');select.id='sb-edition-select';select.setAttribute('aria-labelledby',name.id);select.setAttribute('aria-controls','sb-results');
+    select=document.createElement('select');select.id='sb-edition-select';select.setAttribute('aria-labelledby',name.id);select.setAttribute('aria-controls','sb-results');
     editionLabel.append(name,select);line.append(editionLabel);
-    const clear=document.createElement('button');clear.type='button';clear.id='sb-clear-filters';clear.className='sb-clear-filters';clear.setAttribute('aria-controls','sb-results');line.append(clear);toolbar.append(line);
+    clear=document.createElement('button');clear.type='button';clear.id='sb-clear-filters';clear.className='sb-clear-filters';clear.setAttribute('aria-controls','sb-results');line.append(clear);toolbar.append(line);
+    }
     document.querySelectorAll('[data-sb-cat]').forEach(b=>b.setAttribute('aria-controls','sb-results'));
     document.querySelector('#sb-search').setAttribute('aria-controls','sb-results');
     select.addEventListener('change',()=>{selectedEdition=select.value;archiveExpanded=false;renderResults()});
